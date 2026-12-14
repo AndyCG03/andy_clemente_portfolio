@@ -3,7 +3,8 @@ import { Rail } from "./Rail";
 import Image from "next/image";
 import { useState } from "react";
 import { profile as p } from "@/content/profile";
-import { education, experiences, achievements } from "@/content/experience";
+import { education, experiences } from "@/content/experience";
+import { Honors } from "./Honors";
 import { skillGroups } from "@/content/skills";
 import { certifications } from "@/content/certifications";
 import { CotaMark } from "@/components/ui/CotaMark";
@@ -135,15 +136,7 @@ export function Profile() {
         >
           {es ? "Todas las certificaciones en LinkedIn" : "All certifications on LinkedIn"} ↗
         </a>
-        <h2 style={{ marginTop: 72 }}>{dict.experience.awards}</h2>
-        {achievements
-          .filter((a) => !["ai","school","research"].includes(a.icon))
-          .map((a) => (
-            <article key={a.title.en}>
-              <strong>{l(a.title)}</strong>
-              <span>{l(a.sub)}</span>
-            </article>
-          ))}
+        <Honors />
       </section>
       <div className="inverse">
         <section className="wrap blockC" id="stack">

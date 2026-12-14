@@ -55,24 +55,6 @@ export const certifications: Certification[] = [
     image: { src: "/certs/canva-docentes.webp", width: 900, height: 636 },
   },
   {
-    id: "icpc-2024",
-    title: { es: "ICPC · Clasificatoria del Caribe 2024 · Puesto 37", en: "ICPC Caribbean qualifying round 2024 · Rank 37" },
-    issuer: same("ICPC · GoldenTeam · 2024"),
-    image: { src: "/certs/icpc-2024.webp", width: 900, height: 636 },
-  },
-  {
-    id: "icpc-2025",
-    title: { es: "ICPC · Clasificatoria del Caribe 2025 · Puesto 70", en: "ICPC Caribbean qualifying round 2025 · Rank 70" },
-    issuer: same("ICPC · 2025"),
-    image: { src: "/certs/icpc-2025.webp", width: 900, height: 636 },
-  },
-  {
-    id: "icpc-2023",
-    title: { es: "ICPC · Clasificatoria del Caribe 2023 · Puesto 97", en: "ICPC Caribbean qualifying round 2023 · Rank 97" },
-    issuer: same("ICPC · 2023"),
-    image: { src: "/certs/icpc-2023.webp", width: 900, height: 636 },
-  },
-  {
     id: "google-ia-marketing",
     title: { es: "Google: IA Práctica para Marketing", en: "Google: Practical AI for Marketing" },
     issuer: same("Santander Open Academy · 2026"),
