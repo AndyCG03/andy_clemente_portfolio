@@ -2402,3 +2402,7 @@ html[data-booted] .loaderC {
   overflow: hidden;
   text-overflow: ellipsis;
 }
+.portfolioGrid .mediaC[data-project="Fogata"],
+.projectModalMedia[data-project="Fogata"] {
+  background: #fff;
+}
