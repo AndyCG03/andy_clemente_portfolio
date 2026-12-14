@@ -2,9 +2,9 @@ import type { Locale } from "./types";
 
 const en = {
   meta: {
-    title: "Andy Clemente Gago — Software Engineer & AI Developer",
+    title: "Andy Clemente Gago | Full Stack Developer & AI Engineer",
     description:
-      "Portfolio of Andy Clemente Gago, Software Engineer based in Mexico City (CDMX), Mexico. AI & RAG systems, Flutter mobile apps and fullstack SaaS products.",
+      "I’m Andy Clemente Gago, a full stack developer in Mexico City. Explore my SaaS platforms, Flutter apps and AI assistants, or download my résumé.",
   },
   nav: { experience: "Experience", about: "About", projects: "Projects", stack: "Stack", contact: "Contact", menu: "Menu", close: "Close" },
   boot: ["booting andy.dev", "loading modules: ai · mobile · fullstack", "mounting portfolio"],
@@ -66,7 +66,7 @@ const en = {
   },
   contact: {
     title: ["Let's build something", "meaningful", "together."],
-    desc: "Got a project in mind or just want to talk tech? I'm open to freelance work, collaborations and full-time roles.",
+    desc: "Got a project in mind or just want to talk tech? I'm open to new projects, collaborations and full-time roles.",
     cta: "Work with me",
     copy: "Copy email",
     copied: "Copied!",
@@ -95,9 +95,9 @@ export type Dictionary = typeof en;
 
 const es: Dictionary = {
   meta: {
-    title: "Andy Clemente Gago — Ingeniero Informático & AI Developer",
+    title: "Andy Clemente Gago | Desarrollador full stack e IA en CDMX",
     description:
-      "Portafolio de Andy Clemente Gago, Ingeniero Informático en CDMX, México. Sistemas de IA y RAG, apps móviles con Flutter y productos SaaS fullstack.",
+      "Soy Andy Clemente Gago, desarrollador full stack en Ciudad de México. Conoce mis plataformas SaaS, apps en Flutter y asistentes de IA o descarga mi CV.",
   },
   nav: { experience: "Experiencia", about: "Sobre mí", projects: "Proyectos", stack: "Stack", contact: "Contacto", menu: "Menú", close: "Cerrar" },
   boot: ["iniciando andy.dev", "cargando módulos: ia · mobile · fullstack", "montando portafolio"],
@@ -159,7 +159,7 @@ const es: Dictionary = {
   },
   contact: {
     title: ["Construyamos algo", "significativo", "juntos."],
-    desc: "¿Tienes un proyecto en mente o simplemente quieres hablar de tecnología? Estoy abierto a freelance, colaboraciones y empleo a tiempo completo.",
+    desc: "¿Tienes un proyecto en mente o simplemente quieres hablar de tecnología? Estoy abierto a nuevos proyectos, colaboraciones y empleo a tiempo completo.",
     cta: "Trabajemos juntos",
     copy: "Copiar email",
     copied: "¡Copiado!",

@@ -21,12 +21,12 @@ const keywords = {
 
 const projectsCopy = {
   en: {
-    title: "Projects — Andy Clemente · Apps, AI and web",
-    description: "Every project by Andy Clemente Gago: SaaS platforms, Flutter mobile apps, AI and RAG systems, games and business websites, with code, demos and downloads.",
+    title: "Software projects by Andy Clemente | SaaS, AI and apps",
+    description: "Explore Kursaly, Assists and Ritmografía. Browse Andy Clemente’s SaaS platforms, AI tools, mobile apps and games by technology, with demos and source code.",
   },
   es: {
-    title: "Proyectos — Andy Clemente · Apps, IA y web",
-    description: "Todos los proyectos de Andy Clemente Gago: plataformas SaaS, apps móviles con Flutter, sistemas de IA y RAG, juegos y sitios para negocios, con código, demos y descargas.",
+    title: "Proyectos de Andy Clemente | Software, IA y apps móviles",
+    description: "Explora Kursaly, Assists y Ritmografía. Filtra los proyectos de Andy Clemente por tecnología y consulta demos, código y descargas de apps, juegos y plataformas SaaS.",
   },
 } satisfies Record<Locale, { title: string; description: string }>;
 
@@ -34,6 +34,7 @@ export function buildMetadata(locale: Locale, page: Page = "home"): Metadata {
   const { title, description } = page === "home" ? dictionaries[locale].meta : projectsCopy[locale];
   const urls = pageUrls[page];
   const url = urls[locale];
+  const preview = { url: `${SITE_URL}/og-${locale}.jpg`, width: 1200, height: 630, alt: title };
   return {
     metadataBase: new URL(SITE_URL),
     title,
@@ -58,13 +59,13 @@ export function buildMetadata(locale: Locale, page: Page = "home"): Metadata {
       description,
       url,
       siteName: "Andy Clemente",
+      images: [preview],
       type: page === "home" ? "profile" : "website",
       locale: locale === "es" ? "es_MX" : "en_US",
       alternateLocale: locale === "es" ? ["en_US"] : ["es_MX"],
       ...(page === "home" ? { firstName: profile.firstName, lastName: "Clemente Gago", username: "AndyCG03" } : {}),
     },
-    // Share images come from opengraph-image.tsx / twitter-image.tsx in each locale folder.
-    twitter: { card: "summary_large_image", title, description, creator: "@AndyClemente6" },
+    twitter: { card: "summary_large_image", title, description, creator: "@AndyClemente6", images: [preview] },
     formatDetection: { telephone: false },
   };
 }
@@ -143,7 +144,7 @@ export function personJsonLd(locale: Locale) {
   };
 }
 
-/** ItemList for the project catalogue, so each project can surface as its own result. */
+/** The catalogue describes a collection, not a second profile page. */
 export function projectsJsonLd(locale: Locale, items: Project[]) {
   return {
     "@context": "https://schema.org",
@@ -151,8 +152,8 @@ export function projectsJsonLd(locale: Locale, items: Project[]) {
     url: pageUrls.projects[locale],
     name: projectsCopy[locale].title,
     inLanguage: locale,
-    isPartOf: { "@id": `${SITE_URL}/#website` },
-    author: { "@id": `${SITE_URL}/#person` },
+    isPartOf: website(locale),
+    author: { "@type": "Person", "@id": `${SITE_URL}/#person`, name: profile.name, url: pageUrls.home[locale] },
     mainEntity: {
       "@type": "ItemList",
       numberOfItems: items.length,
@@ -165,7 +166,7 @@ export function projectsJsonLd(locale: Locale, items: Project[]) {
           description: p.desc[locale],
           keywords: p.tags.join(", "),
           creator: { "@id": `${SITE_URL}/#person` },
-          ...(p.live ? { url: p.live } : p.repo ? { url: `https://github.com/AndyCG03/${p.repo}` } : {}),
+          ...(p.live ? { url: p.live } : p.repo && !p.privateSource ? { url: `${profile.socials.github}/${p.repo}` } : {}),
           ...(p.image && !p.image.animated ? { image: `${SITE_URL}${p.image.src}` } : {}),
         },
       })),

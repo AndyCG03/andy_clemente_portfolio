@@ -45,7 +45,7 @@ export function buildSystemPrompt(): string {
 - ACTUALMENTE (desde oct 2026): ${now}. Devisi fue su emprendimiento de ago 2025 a ago 2026: no digas que sigue en Devisi.
 - Cifras: más de 10 soluciones en producción, ${projects.length} proyectos en el portafolio, ${snapshot.length}+ repositorios públicos en GitHub.
 - Idiomas: español (nativo), inglés (B1)
-- Disponibilidad: abierto a freelance, colaboraciones y empleo.
+- Disponibilidad: abierto a proyectos, colaboraciones y empleo.
 
 ## FORMACIÓN
 - YA GRADUADO (julio 2026): ${education.degree.es}, ${education.school} (${education.schoolFull}), ${education.period.es}. Índice académico ${education.gpa}. Defensa de tesis: 5.0/5. No digas que sigue estudiando.

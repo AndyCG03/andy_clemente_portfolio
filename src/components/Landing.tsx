@@ -1,7 +1,7 @@
 import { profile } from "@/content/profile";
 import { education } from "@/content/experience";
 import { catalog, publicRepos } from "@/lib/github";
-import { projectsJsonLd } from "@/lib/seo";
+import { personJsonLd, projectsJsonLd } from "@/lib/seo";
 import { I18nProvider } from "@/i18n/I18nProvider";
 import type { Locale } from "@/i18n/types";
 import { AssistantWidget } from "./assistant/AssistantWidget";
@@ -33,28 +33,26 @@ export async function Landing({
     <I18nProvider locale={locale}>
       <MotionProvider>
         {!archive && <BootScreen />}
-        {archive && (
-          <script
-            type="application/ld+json"
-            dangerouslySetInnerHTML={{
-              __html: JSON.stringify(projectsJsonLd(locale, items)).replace(/</g, "\\u003c"),
-            }}
-          />
-        )}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(archive ? projectsJsonLd(locale, items) : personJsonLd(locale)).replace(/</g, "\\u003c"),
+          }}
+        />
         <ScrollProgress />
         <Navbar archive={archive} />
         <main id="top">
           {!archive && <Hero />}
           <div className="inverse">
             <Projects
-              items={archive ? items : items.slice(0, 6)}
+              items={archive ? items : items.slice(0, 8)}
               archive={archive}
               total={items.length}
             />
           </div>
           {!archive && (
             <>
-              <Stats years={years} repos={repos.length} gpa={education.gpa} />
+              <Stats years={years} projects={items.length} gpa={education.gpa} />
               <Profile />
             </>
           )}

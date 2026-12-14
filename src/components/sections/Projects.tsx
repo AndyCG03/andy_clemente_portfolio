@@ -34,12 +34,13 @@ export function Projects({
   const close = useCallback(() => show(null), []);
   const [opened, openProject] = useState<Project | null>(null);
   const closeProject = useCallback(() => openProject(null), []);
+  const term = normalize(query.trim());
   const visible = items.filter(
     (p) =>
       (filter === "all" || p.categories.includes(filter)) &&
-      normalize(
+      (!term || normalize(
         [p.name, p.repo, l(p.desc), p.lang, ...p.tags].join(" "),
-      ).includes(normalize(query.trim())),
+      ).includes(term)),
   );
   const Title = archive ? "h1" : "h2";
   return (
@@ -100,7 +101,7 @@ export function Projects({
         {visible.map((p) => (
           <article
             className="project"
-            key={[filter, query, p.repo || p.name].join("/")}
+            key={p.repo || p.name}
           >
             <button
               type="button"
@@ -112,10 +113,10 @@ export function Projects({
                 <span className="mediaC" data-project={p.name}>
                   <Image
                     src={p.image.src}
-                    alt=""
+                    alt={(es ? "Vista de " : "Preview of ") + p.name}
                     fill
                     unoptimized={p.image.animated}
-                    sizes="(max-width:760px) 90vw, 45vw"
+                    sizes="(max-width:760px) 90vw, min(45vw, 640px)"
                     style={{
                       objectFit: "contain",
                       objectPosition: "center",

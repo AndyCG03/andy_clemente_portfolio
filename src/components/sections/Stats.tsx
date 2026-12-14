@@ -6,16 +6,16 @@ import { useI18n } from "@/i18n/I18nProvider";
 import { CountUp } from "@/components/ui/CountUp";
 import { Reveal } from "@/components/ui/Reveal";
 
-type StatsProps = { years: number; repos: number; gpa: string };
+type StatsProps = { years: number; projects: number; gpa: string };
 
-export function Stats({ years, repos, gpa }: StatsProps) {
+export function Stats({ years, projects, gpa }: StatsProps) {
   const {locale}=useI18n();
   const es=locale==="es";
   const [score, scale] = gpa.split("/").map((n) => n.trim());
   const stats = [
     { value: <CountUp to={years} suffix="+" />, label: es ? "Años de experiencia" : "Years of experience" },
-    { value: <CountUp to={repos} />, label: es ? "Repositorios públicos" : "Public repositories" },
-    { value: <CountUp to={10} prefix="+" />, label: es ? "Soluciones en producción" : "Solutions in production" },
+    { value: <CountUp to={projects} />, label: es ? "Proyectos seleccionados" : "Selected projects" },
+    { value: <CountUp to={3} />, label: es ? "Finales del Caribe · ICPC" : "ICPC Caribbean finals" },
     {
       value: <CountUp to={Number(score)} decimals={2} suffix={"/" + scale} />,
       label: es ? "Índice académico · CUJAE" : "GPA · CUJAE",
@@ -26,10 +26,16 @@ export function Stats({ years, repos, gpa }: StatsProps) {
     <section id="stats" aria-label={es ? "Cifras" : "Key figures"} className="relative border-y border-white/5 bg-ink-800/60">
       {/* Tech marquee */}
       <div className="mask-fade-x overflow-hidden border-b border-white/5 py-5" aria-hidden>
-        <div className="flex w-max animate-marquee gap-10 hover:[animation-play-state:paused]">
+        <div className="flex w-max animate-marquee gap-10 pr-10 hover:[animation-play-state:paused]">
           {[...marqueeSkills, ...marqueeSkills].map(({ name, icon: Icon }, i) => (
             <span key={`${name}-${i}`} className="flex items-center gap-2.5 font-mono text-sm text-fg-subtle transition-colors hover:text-brand">
-              <Icon className="size-5" />
+              {i < marqueeSkills.length ? (
+                <Icon id={`tech-${i}`} className="size-5" />
+              ) : (
+                <svg className="size-5">
+                  <use href={`#tech-${i - marqueeSkills.length}`} />
+                </svg>
+              )}
               {name}
             </span>
           ))}

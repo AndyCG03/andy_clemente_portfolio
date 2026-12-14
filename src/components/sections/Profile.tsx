@@ -42,29 +42,17 @@ export function Profile() {
         <CotaMark className="aboutMark" />
       </section>
       <section className="wrap blockC" id="experience">
-        <Rail title={dict.nav.experience} pin>
-          {experiences.map((e, i) => (
-            <article key={e.company} className={"jobC" + (e.current ? " isCurrent" : "")}>
-              <header>
-                <span className="indexC">{String(i + 1).padStart(2, "0")}</span>
-                <small className="periodC">{l(e.period)}</small>
-              </header>
-              <div>
-                <h3>
-                  {e.company}
-                  {e.current && <em className="nowC">{es ? "Actual" : "Current"}</em>}
-                </h3>
-                <strong>{l(e.role)}</strong>
-                <p>{l(e.desc)}</p>
-              </div>
-              <ul className="chipsC" aria-label={es ? "Tecnologías" : "Technologies"}>
-                {e.stack.map((t) => (
-                  <li key={t}>{t}</li>
-                ))}
-              </ul>
-            </article>
-          ))}
-        </Rail>
+        <h2 id="career">{dict.nav.experience}</h2>
+<ol className="careerLine">
+{experiences.map(e=><li key={e.company+"-"+e.period.en} className={e.current?"presentJob":""}>
+<div className="careerDate">{l(e.period)}</div>
+<div className="careerEntry">
+<h3>{!es && e.company === "Estudio digital" ? "Digital studio" : e.company}</h3>
+<strong>{l(e.role)}</strong>
+<p>{l(e.desc)}</p>
+<ul className="chipsC" aria-label={es?"Tecnologías":"Technologies"}>{e.stack.map(t=><li key={t}>{t}</li>)}</ul>
+</div></li>)}
+</ol>
         <h2>{dict.experience.education}</h2>
         <div className="eduC">
           <article>
