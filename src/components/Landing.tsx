@@ -42,7 +42,12 @@ export async function Landing({
         <ScrollProgress />
         <Navbar archive={archive} />
         <main id="top">
-          {!archive && <Hero />}
+          {!archive && (
+            <>
+              <Hero />
+              <Stats years={years} repos={repos.length} gpa={education.gpa} />
+            </>
+          )}
           <div className="inverse">
             <Projects
               items={archive ? items : items.slice(0, 6)}
@@ -50,12 +55,7 @@ export async function Landing({
               total={items.length}
             />
           </div>
-          {!archive && (
-            <>
-              <Stats years={years} repos={repos.length} gpa={education.gpa} />
-              <Profile />
-            </>
-          )}
+          {!archive && <Profile />}
         </main>
         <Footer year={now.getFullYear()} />
         <AssistantWidget />
