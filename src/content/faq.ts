@@ -1,0 +1,116 @@
+import type { Localized } from "@/i18n/types";
+import { profile } from "./profile";
+
+export type FaqItem = { q: Localized; a: Localized };
+export type FaqCategory = { id: string; label: Localized; items: FaqItem[] };
+
+/** Instant answers — served locally, no API call needed. */
+export const faq: FaqCategory[] = [
+  {
+    id: "work",
+    label: { en: "Experience", es: "Experiencia" },
+    items: [
+      {
+        q: { en: "What is Andy doing right now?", es: "¿A qué se dedica Andy ahora?" },
+        a: {
+          en: "Andy co-founded Devisi in August 2025, a software studio building SaaS products, business websites and mobile apps for real clients. Before that he led a RAG-based virtual-assistant platform at eti_tecnologías.",
+          es: "Andy co-fundó Devisi en agosto de 2025, un estudio de software que construye productos SaaS, sitios de negocio y apps móviles para clientes reales. Antes lideró una plataforma de asistentes virtuales con RAG en eti_tecnologías.",
+        },
+      },
+      {
+        q: { en: "What did he build at eti_tecnologías?", es: "¿Qué construyó en eti_tecnologías?" },
+        a: {
+          en: "A unified platform for multiple virtual assistants on a RAG architecture: FastAPI with JWT, ChromaDB vector search, PDF/DOCX processing and Whisper for audio. He presented it at SIGESTIC 2025.",
+          es: "Una plataforma unificada para múltiples asistentes virtuales con arquitectura RAG: FastAPI con JWT, búsqueda vectorial con ChromaDB, procesamiento de PDF/DOCX y Whisper para audio. La presentó en SIGESTIC 2025.",
+        },
+      },
+      {
+        q: { en: "Has he taught programming?", es: "¿Ha dado clases de programación?" },
+        a: {
+          en: "Yes — as a Teaching Assistant at CUJAE (2025–2026) he taught Introductory Programming in C and OOP in Java to groups of 30+ students.",
+          es: "Sí — como Profesor Auxiliar en la CUJAE (2025–2026) impartió Programación Introductoria en C y POO en Java a grupos de más de 30 estudiantes.",
+        },
+      },
+    ],
+  },
+  {
+    id: "projects",
+    label: { en: "Projects", es: "Proyectos" },
+    items: [
+      {
+        q: { en: "What are his flagship projects?", es: "¿Cuáles son sus proyectos estrella?" },
+        a: {
+          en: "Mezia (an NFC/QR SaaS for local businesses), Assists (his RAG thesis platform), ai-api-service (self-hosted AI API), Zafra (a narrative Flutter game) and devisistore (multi-tenant catalogs).",
+          es: "Mezia (SaaS NFC/QR para negocios locales), Assists (su plataforma RAG de tesis), ai-api-service (API de IA autoalojada), Zafra (juego narrativo en Flutter) y devisistore (catálogos multiusuario).",
+        },
+      },
+      {
+        q: { en: "Where can I see his code?", es: "¿Dónde puedo ver su código?" },
+        a: {
+          en: `All public work lives on GitHub: ${profile.socials.github}. You can also try devisistore live at devisistore.devisisoft.com.`,
+          es: `Todo su trabajo público está en GitHub: ${profile.socials.github}. También puedes probar devisistore en vivo en devisistore.devisisoft.com.`,
+        },
+      },
+    ],
+  },
+  {
+    id: "skills",
+    label: { en: "Skills", es: "Habilidades" },
+    items: [
+      {
+        q: { en: "What's his main stack?", es: "¿Cuál es su stack principal?" },
+        a: {
+          en: "AI/Backend: Python, FastAPI, RAG, Whisper, NestJS. Mobile: Flutter & Dart. Web: TypeScript, Next.js, React. Data: PostgreSQL, Supabase, SQLite, ChromaDB.",
+          es: "IA/Backend: Python, FastAPI, RAG, Whisper, NestJS. Mobile: Flutter y Dart. Web: TypeScript, Next.js, React. Datos: PostgreSQL, Supabase, SQLite, ChromaDB.",
+        },
+      },
+      {
+        q: { en: "Does he know Flutter?", es: "¿Sabe Flutter?" },
+        a: {
+          en: "Very well — Flutter is his main mobile tool. He has shipped apps like al_toque_app, QRfri, Comprimimus, Zafra and Fogata, for both mobile and desktop.",
+          es: "Muy bien — Flutter es su herramienta principal en mobile. Ha publicado apps como al_toque_app, QRfri, Comprimimus, Zafra y Fogata, para móvil y escritorio.",
+        },
+      },
+    ],
+  },
+  {
+    id: "awards",
+    label: { en: "Achievements", es: "Logros" },
+    items: [
+      {
+        q: { en: "What competitions has he joined?", es: "¿En qué competencias ha participado?" },
+        a: {
+          en: "He qualified 3× for the ICPC Caribbean Finals (best rank #37), and competed in UNESCO, CNCEC and AVANCODE hackathons plus Global Game Jam 2025.",
+          es: "Clasificó 3 veces a la Final del Caribe de la ICPC (mejor posición #37) y compitió en hackathones de UNESCO, CNCEC y AVANCODE, además de la Global Game Jam 2025.",
+        },
+      },
+      {
+        q: { en: "Any academic distinctions?", es: "¿Tiene distinciones académicas?" },
+        a: {
+          en: "He graduated from CUJAE in 2026 with a 4.51 GPA, a Certificate of Excellence in AI (177 credits, 2,052 hours), the Scientific Merit Award and the Integral Student of the Faculty distinction.",
+          es: "Se graduó de la CUJAE en 2026 con índice 4.51, Certificado de Excelencia en IA (177 créditos, 2052 horas), Premio al Mérito Científico y la distinción de Estudiante Integral de la Facultad.",
+        },
+      },
+    ],
+  },
+  {
+    id: "contact",
+    label: { en: "Contact", es: "Contacto" },
+    items: [
+      {
+        q: { en: "How can I reach Andy?", es: "¿Cómo contacto a Andy?" },
+        a: {
+          en: `Email ${profile.email}, phone ${profile.phone}, or LinkedIn (/in/andy-clemente-gago).`,
+          es: `Email ${profile.email}, teléfono ${profile.phone} o LinkedIn (/in/andy-clemente-gago).`,
+        },
+      },
+      {
+        q: { en: "Is he open to work?", es: "¿Está disponible para trabajar?" },
+        a: {
+          en: "Yes! Andy is open to freelance projects, collaborations and full-time opportunities. Email is the fastest way.",
+          es: "¡Sí! Andy está abierto a proyectos freelance, colaboraciones y oportunidades a tiempo completo. El email es la vía más rápida.",
+        },
+      },
+    ],
+  },
+];

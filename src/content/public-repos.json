@@ -1,0 +1,289 @@
+[
+  {
+    "name": "ai-api-service",
+    "description": "AI API Service - API REST con FastAPI para servicios de IA locales: generación de texto, transcripción de audio, embeddings y OCR. Optimizado para bajos recursos, incluye autenticación por API Keys y control granular de permisos. Ejecución local sin dependencia de nube.",
+    "language": "Python",
+    "stargazers_count": 5,
+    "fork": false
+  },
+  {
+    "name": "al-tiro",
+    "description": "Hoy Circula MX: app Flutter con identidad de ajolote, calendario, reglas por zona, temas e idiomas.",
+    "language": "Dart",
+    "stargazers_count": 0,
+    "fork": false
+  },
+  {
+    "name": "al_toque_app",
+    "description": "La aplicación definitiva para consultar tasas de cambio en Cuba. Una herramienta esencial para cualquier cubano que necesite convertir entre monedas del mercado informal. Con datos actualizados directamente desde elTOQUE, el medio líder del mercado informal de divisas en Cuba.",
+    "language": "HTML",
+    "stargazers_count": 4,
+    "fork": false
+  },
+  {
+    "name": "AndyCG03",
+    "description": null,
+    "language": null,
+    "stargazers_count": 0,
+    "fork": false
+  },
+  {
+    "name": "AndyCG03.github.io",
+    "description": "Apps de AndyCG03: políticas de privacidad y app-ads.txt",
+    "language": "HTML",
+    "stargazers_count": 0,
+    "fork": false
+  },
+  {
+    "name": "andyclemente_portfolio",
+    "description": "Personal Portfolio",
+    "language": "HTML",
+    "stargazers_count": 0,
+    "fork": false
+  },
+  {
+    "name": "api-altoque-nestjs",
+    "description": null,
+    "language": "TypeScript",
+    "stargazers_count": 0,
+    "fork": false
+  },
+  {
+    "name": "ASIJAE",
+    "description": "Asistente de Consultas Cujae usando scikit-learn y algoritmos de TF-IDF para manipular los datos ",
+    "language": "Python",
+    "stargazers_count": 1,
+    "fork": false
+  },
+  {
+    "name": "Asteroid",
+    "description": "Desktop application for Tropos and i* modeling. Create interactive diagrams with actors, goals, dependencies, and resources. Cross-platform (Windows/Linux/macOS).",
+    "language": null,
+    "stargazers_count": 0,
+    "fork": true
+  },
+  {
+    "name": "backend-smart-task",
+    "description": "Backend para una solución de gestión de tickets para programadores con IA",
+    "language": "Python",
+    "stargazers_count": 2,
+    "fork": false
+  },
+  {
+    "name": "biocu",
+    "description": "Biocu es una plataforma desarrollada en Flutter y Nest js que cuenta con una aplicación móvil desde la cual se pueden reportar problemas medioambientales por parte de sus usuarios, estas peticiones son manejadas por una API",
+    "language": "Dart",
+    "stargazers_count": 0,
+    "fork": false
+  },
+  {
+    "name": "BotForger-Game",
+    "description": "BotForger: juego móvil para aprender programación orientada a objetos forjando robots. Descarga el APK en Releases.",
+    "language": null,
+    "stargazers_count": 7,
+    "fork": false
+  },
+  {
+    "name": "cerito-cruz",
+    "description": "Proyecto de programación web con vue de el juego cerito cruz",
+    "language": "Vue",
+    "stargazers_count": 0,
+    "fork": false
+  },
+  {
+    "name": "comprimimus",
+    "description": "Flutter aplicacion (Desktop y Mobile) de herramientas de compresión, conversión y edición de archivos (imágenes, video, PDF, audio).",
+    "language": "Dart",
+    "stargazers_count": 0,
+    "fork": false
+  },
+  {
+    "name": "devisistore",
+    "description": null,
+    "language": "EJS",
+    "stargazers_count": 1,
+    "fork": false
+  },
+  {
+    "name": "DistiNode",
+    "description": null,
+    "language": "TypeScript",
+    "stargazers_count": 1,
+    "fork": false
+  },
+  {
+    "name": "ena_beauty__salon",
+    "description": null,
+    "language": "TypeScript",
+    "stargazers_count": 0,
+    "fork": false
+  },
+  {
+    "name": "fogata-releases",
+    "description": "Descargas de Fogata - juegos que encienden la noche",
+    "language": null,
+    "stargazers_count": 3,
+    "fork": false
+  },
+  {
+    "name": "handful-recipes",
+    "description": "Some recipes were never written. Family recipes from video with Meta AI (Meta Global AI Developer Hackathon 2026)",
+    "language": "TypeScript",
+    "stargazers_count": 0,
+    "fork": false
+  },
+  {
+    "name": "ia-para-todos-cujae",
+    "description": null,
+    "language": "HTML",
+    "stargazers_count": 0,
+    "fork": false
+  },
+  {
+    "name": "la-hora-muerta",
+    "description": "Juego de terror psicológico en primera persona para Android y Windows. Explora la casa del abuelo, resuelve sus puzzles y sobrevive a la Sombra.",
+    "language": null,
+    "stargazers_count": 0,
+    "fork": false
+  },
+  {
+    "name": "La-Perreta",
+    "description": "Aplicación Flutter para la gestión de ventas en turnos para la Perreta, sencillo y local",
+    "language": "Dart",
+    "stargazers_count": 0,
+    "fork": false
+  },
+  {
+    "name": "Lupi-Pet",
+    "description": "Lupi Pet a basic Ecommerce for a Pets Store",
+    "language": "Handlebars",
+    "stargazers_count": 0,
+    "fork": false
+  },
+  {
+    "name": "piscina_elisa",
+    "description": "Web de la Piscina Elisa",
+    "language": "JavaScript",
+    "stargazers_count": 0,
+    "fork": false
+  },
+  {
+    "name": "pliegue-app",
+    "description": "Pliegue: tu clóset digital. Gratis, sin límites y en tu teléfono. Descarga el APK en Releases.",
+    "language": null,
+    "stargazers_count": 2,
+    "fork": false
+  },
+  {
+    "name": "premium-detailing",
+    "description": "Sitio web de Premium Auto & Trucks Detailing (React, Vite, Tailwind, Supabase)",
+    "language": "TypeScript",
+    "stargazers_count": 0,
+    "fork": false
+  },
+  {
+    "name": "qrfri",
+    "description": "QRfri es una aplicación Flutter para crear, personalizar, guardar y escanear códigos QR sin depender de una cuenta ni de un servidor. El contenido y la biblioteca se mantienen localmente en el dispositivo.",
+    "language": "Dart",
+    "stargazers_count": 0,
+    "fork": false
+  },
+  {
+    "name": "rejuvenece-zen",
+    "description": null,
+    "language": "TypeScript",
+    "stargazers_count": 0,
+    "fork": false
+  },
+  {
+    "name": "reyssi-travels",
+    "description": "Reyssi Travels — Sitio web para asesoría de viajes de aventura y naturaleza. Construido con Node.js + Express. Incluye landing page con diseño elegante y minimalista, formulario de consulta con API REST, botón de WhatsApp flotante y diseño mobile-first. ",
+    "language": "CSS",
+    "stargazers_count": 0,
+    "fork": false
+  },
+  {
+    "name": "ritmia",
+    "description": "Ritmia: tus suscripciones, a tu ritmo. Flutter subscription tracker.",
+    "language": "Dart",
+    "stargazers_count": 0,
+    "fork": false
+  },
+  {
+    "name": "ritmografia-releases",
+    "description": "Descargas de Ritmografía: aprende mecanografía al ritmo de la música",
+    "language": null,
+    "stargazers_count": 1,
+    "fork": false
+  },
+  {
+    "name": "russian_keyboard",
+    "description": null,
+    "language": null,
+    "stargazers_count": 0,
+    "fork": true
+  },
+  {
+    "name": "screen_tutorial_flutter",
+    "description": "Un sistema completo de tutorial/onboarding para aplicaciones Flutter con animaciones Lottie interactivas. Perfecto para mostrar las características de tu app de manera visual y atractiva.",
+    "language": "C++",
+    "stargazers_count": 1,
+    "fork": false
+  },
+  {
+    "name": "seguringo-releases",
+    "description": "Seguringo: aprende las NOM de seguridad industrial. Descargas para Android, por SISEM.",
+    "language": null,
+    "stargazers_count": 1,
+    "fork": false
+  },
+  {
+    "name": "stockfacil_web",
+    "description": "Sitio de promoción de la app StockFácil, con un panel de administración para generar y gestionar claves de acceso que se entregan manualmente.",
+    "language": "CSS",
+    "stargazers_count": 0,
+    "fork": false
+  },
+  {
+    "name": "the-king-professional-welding",
+    "description": "Bilingual welding business website for The King of Professional Welding in Katy, Texas. Static site ready for Vercel.",
+    "language": "TypeScript",
+    "stargazers_count": 0,
+    "fork": false
+  },
+  {
+    "name": "The-Last-Burble",
+    "description": "Game of the Global Game Jam 2025",
+    "language": "C#",
+    "stargazers_count": 1,
+    "fork": true
+  },
+  {
+    "name": "Trabajo_de_diploma-Andy_Clemente",
+    "description": "Assists como plataforma de gestión de asistentes virtuales bajo un enfoque de Generación Aumentada por Recuperación - Trabajo para optar por el título de Ingeniería Informática - Andy Clemente",
+    "language": "TeX",
+    "stargazers_count": 0,
+    "fork": false
+  },
+  {
+    "name": "VidCrush---Video-Compresor",
+    "description": "🎬 VIDCRUSH PRO - Compresor de video profesional vía terminal. Comprime videos y crea GIFs optimizados con FFmpeg. Modo Carpeta Mágica: arrastra una carpeta y procesa TODO automáticamente. 100% local, rápido y configurable.",
+    "language": "Shell",
+    "stargazers_count": 2,
+    "fork": false
+  },
+  {
+    "name": "winsnake_tools",
+    "description": "Widget de escritorio para Windows con una serpiente animada que camina libremente sobre la pantalla, siempre visible encima de otras ventanas, con menú contextual de utilidades del sistema.",
+    "language": "Dart",
+    "stargazers_count": 2,
+    "fork": false
+  },
+  {
+    "name": "zafra",
+    "description": "Un juego narrativo de decisiones para Flutter, inspirado en Reigns y Lapse. El jugador gobierna una isla caribeña ficticia y debe equilibrar las tensiones entre el pueblo, la economía, las relaciones exteriores y el aparato del Estado.",
+    "language": "Dart",
+    "stargazers_count": 3,
+    "fork": false
+  }
+]
