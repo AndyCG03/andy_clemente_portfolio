@@ -139,6 +139,7 @@ export const projects: Project[] = [
   },
   {
     name: "Fogata",
+    image: { src: "/projects/fogata.webp" },
     categories: ["mobile", "tools"],
     lang: "Dart",
     privateSource: true,
