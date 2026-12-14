@@ -25,6 +25,9 @@ export function Rail({
     const reduce = matchMedia("(prefers-reduced-motion: reduce)");
     let frame = 0;
     let current = el.scrollLeft;
+    // Sticky offset: under the header when the panel fits, otherwise high enough that
+    // its bottom stays on screen (long Spanish copy, short landscape screens).
+    let pinTop = 100;
     // Eased follow: the rail glides toward the scroll-driven target instead of
     // jumping 1:1, and the card closest to the reading line is marked active.
     function render() {
@@ -32,7 +35,7 @@ export function Rail({
       if (!box || !el) return;
       const max = el.scrollWidth - el.clientWidth;
       const target = box.dataset.pin
-        ? Math.max(0, Math.min(max, 100 - box.getBoundingClientRect().top))
+        ? Math.max(0, Math.min(max, pinTop - box.getBoundingClientRect().top))
         : el.scrollLeft;
       if (box.dataset.pin) {
         current += (target - current) * (reduce.matches ? 1 : 0.16);
@@ -59,12 +62,12 @@ export function Rail({
     function measure() {
       if (!inner || !box || !el) return;
       const distance = el.scrollWidth - el.clientWidth;
-      if (
-        !reduce.matches &&
-        inner.offsetHeight + 116 < window.innerHeight &&
-        distance > 0
-      ) {
+      const nav = document.querySelector(".navC")?.getBoundingClientRect().height ?? 82;
+      pinTop = Math.min(nav + 18, window.innerHeight - inner.offsetHeight - 12);
+      if (!reduce.matches && distance > 0 && pinTop > -inner.offsetHeight / 3) {
         box.dataset.pin = "yes";
+        box.style.setProperty("--pin-top", pinTop + "px");
+        box.dataset.top = String(pinTop);
         box.style.height = inner.offsetHeight + distance + "px";
       } else {
         delete box.dataset.pin;
@@ -102,7 +105,7 @@ export function Rail({
     );
     if (box.dataset.pin)
       window.scrollTo({
-        top: window.scrollY + box.getBoundingClientRect().top - 100 + target,
+        top: window.scrollY + box.getBoundingClientRect().top - Number(box.dataset.top || 100) + target,
       });
     else el.scrollTo({ left: target });
   }

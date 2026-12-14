@@ -45,7 +45,7 @@ const en = {
     statement: "I studied software engineering at CUJAE in Havana. These days I live in Mexico City.",
     p1: "I enjoy design as much as programming. Ritmografía let me bring both together with music. The idea was simple. What if you could practice typing to the beat of a song?",
     p2: "At CUJAE I taught C and Java to first-year students. I learned to find another way to explain something when the first one didn’t click. I still think about that when I design interfaces.",
-    p3: "I co-founded Devisi. Lately I’ve also been working on Kursaly, a way for institutions to run their own online academies. Away from the screen, I enjoy playing futsal and going hiking.",
+    p3: "I founded Ritmografía and co-founded Devisi. Lately I’ve also been working on Kursaly, a way for institutions to run their own online academies. Away from the screen, I enjoy playing futsal and going hiking.",
     cmd: "let's build something that matters",
   },
   projects: {
@@ -138,7 +138,7 @@ const es: Dictionary = {
     statement: "Soy ingeniero informático. Estudié en la CUJAE, en La Habana, y hoy vivo en Ciudad de México.",
     p1: "Me gusta tanto programar como diseñar. En Ritmografía junté esas dos cosas con la música. La idea era sencilla: practicar mecanografía siguiendo el ritmo de una canción.",
     p2: "En la CUJAE enseñé C y Java a estudiantes de primer año. Ahí aprendí a buscar otra forma de explicar algo cuando la primera no funciona. Esa costumbre se me quedó también al diseñar interfaces.",
-    p3: "Soy cofundador de Devisi. Últimamente también he estado trabajando en Kursaly, una plataforma para que las instituciones puedan montar su propia academia en línea. Fuera de la computadora, disfruto el fútbol sala y las excursiones.",
+    p3: "Fundé Ritmografía y cofundé Devisi. Últimamente también he estado trabajando en Kursaly, una plataforma para que las instituciones puedan montar su propia academia en línea. Fuera de la computadora, disfruto el fútbol sala y las excursiones.",
     cmd: "construyamos algo que valga la pena",
   },
   projects: {

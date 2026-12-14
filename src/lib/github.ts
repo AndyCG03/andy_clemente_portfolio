@@ -3,6 +3,7 @@ const demos: Record<string, string> = {
   "premium-detailing": "https://premium-detailing-seven.vercel.app",
   ena_beauty__salon: "https://ena-beauty-salon.vercel.app",
   "seguringo-releases": "https://seguringo.sisem.com.mx",
+  "ritmografia-releases": "https://www.ritmografia.com",
   "the-king-professional-welding":
     "https://the-king-professional-welding.vercel.app",
 };

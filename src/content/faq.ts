@@ -13,8 +13,8 @@ export const faq: FaqCategory[] = [
       {
         q: { en: "What is Andy doing right now?", es: "¿A qué se dedica Andy ahora?" },
         a: {
-          en: "Andy co-founded Devisi in August 2025, a software studio building SaaS products, business websites and mobile apps for real clients. Before that he led a RAG-based virtual-assistant platform at eti_tecnologías.",
-          es: "Andy co-fundó Devisi en agosto de 2025, un estudio de software que construye productos SaaS, sitios de negocio y apps móviles para clientes reales. Antes lideró una plataforma de asistentes virtuales con RAG en eti_tecnologías.",
+          en: "Since October 2026 Andy works part-time as a freelance personal assistant in Mexico City — social media, content (including AI-built reels) and websites built from scratch — and he is the founder and CEO of Ritmografía, a free app to learn typing to the beat of music (ritmografia.com). Before that he co-founded Devisi (2025–2026) and led a RAG-based virtual-assistant platform at eti_tecnologías.",
+          es: "Desde octubre de 2026 Andy trabaja a tiempo parcial como asistente personal freelance en la CDMX — redes sociales, contenido (incluidos reels hechos con IA) y sitios web desde cero — y es fundador y CEO de Ritmografía, una app gratuita para aprender mecanografía al ritmo de la música (ritmografia.com). Antes co-fundó Devisi (2025–2026) y lideró una plataforma de asistentes virtuales con RAG en eti_tecnologías.",
         },
       },
       {
