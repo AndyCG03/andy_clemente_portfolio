@@ -6,20 +6,24 @@ import { useI18n } from "@/i18n/I18nProvider";
 import { CountUp } from "@/components/ui/CountUp";
 import { Reveal } from "@/components/ui/Reveal";
 
-type StatsProps = { years: number; projects: number };
+type StatsProps = { years: number; repos: number; gpa: string };
 
-export function Stats({ years, projects }: StatsProps) {
+export function Stats({ years, repos, gpa }: StatsProps) {
   const {locale}=useI18n();
   const es=locale==="es";
-  const stats=[
-    {value:<CountUp to={years} suffix="+"/>,label:es?"Años de experiencia":"Years of experience"},
-    {value:<CountUp to={projects}/>,label:es?"Proyectos en el portafolio":"Portfolio projects"},
-    {value:<CountUp to={3}/>,label:es?"Finales del Caribe · ICPC":"ICPC Caribbean finals"},
-    {value:<CountUp to={5} suffix="/5"/>,label:es?"Defensa de tesis · CUJAE":"Thesis defense · CUJAE"},
+  const [score, scale] = gpa.split("/").map((n) => n.trim());
+  const stats = [
+    { value: <CountUp to={years} suffix="+" />, label: es ? "Años de experiencia" : "Years of experience" },
+    { value: <CountUp to={repos} />, label: es ? "Repositorios públicos" : "Public repositories" },
+    { value: <CountUp to={10} prefix="+" />, label: es ? "Soluciones en producción" : "Solutions in production" },
+    {
+      value: <CountUp to={Number(score)} decimals={2} suffix={"/" + scale} />,
+      label: es ? "Índice académico · CUJAE" : "GPA · CUJAE",
+    },
   ];
 
   return (
-    <section id="stats" aria-label="Stats" className="relative border-y border-white/5 bg-ink-800/60">
+    <section id="stats" aria-label={es ? "Cifras" : "Key figures"} className="relative border-y border-white/5 bg-ink-800/60">
       {/* Tech marquee */}
       <div className="mask-fade-x overflow-hidden border-b border-white/5 py-5" aria-hidden>
         <div className="flex w-max animate-marquee gap-10 hover:[animation-play-state:paused]">

@@ -21,13 +21,13 @@ export function RootShell({
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "try{if(localStorage.getItem('cota-theme')==='light')document.documentElement.dataset.theme='light'}catch{}",
+              "var d=document.documentElement;d.classList.add('js');try{if(localStorage.getItem('cota-theme')==='light')d.dataset.theme='light';if(sessionStorage.getItem('ac-boot'))d.dataset.booted='';sessionStorage.setItem('ac-boot','1')}catch{}",
           }}
         />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(personJsonLd(locale)),
+            __html: JSON.stringify(personJsonLd(locale)).replace(/</g, "\\u003c"),
           }}
         />
         {children}

@@ -1,10 +1,14 @@
 import { profile } from "@/content/profile";
+import { education } from "@/content/experience";
 import { catalog, publicRepos } from "@/lib/github";
+import { projectsJsonLd } from "@/lib/seo";
 import { I18nProvider } from "@/i18n/I18nProvider";
 import type { Locale } from "@/i18n/types";
 import { AssistantWidget } from "./assistant/AssistantWidget";
 import { MotionProvider } from "./effects/MotionProvider";
 import { ScrollProgress } from "./effects/ScrollProgress";
+import { BootScreen } from "./effects/BootScreen";
+import { ScrollReveal } from "./effects/ScrollReveal";
 import { Footer } from "./layout/Footer";
 import { Navbar } from "./layout/Navbar";
 import { Hero } from "./sections/Hero";
@@ -28,6 +32,15 @@ export async function Landing({
   return (
     <I18nProvider locale={locale}>
       <MotionProvider>
+        {!archive && <BootScreen />}
+        {archive && (
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify(projectsJsonLd(locale, items)).replace(/</g, "\\u003c"),
+            }}
+          />
+        )}
         <ScrollProgress />
         <Navbar archive={archive} />
         <main id="top">
@@ -40,13 +53,14 @@ export async function Landing({
           </div>
           {!archive && (
             <>
-              <Stats years={years} projects={items.length} />
+              <Stats years={years} repos={repos.length} gpa={education.gpa} />
               <Profile />
             </>
           )}
         </main>
         <Footer year={now.getFullYear()} />
         <AssistantWidget />
+        <ScrollReveal />
       </MotionProvider>
     </I18nProvider>
   );

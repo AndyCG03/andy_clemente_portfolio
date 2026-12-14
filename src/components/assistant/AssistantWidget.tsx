@@ -25,10 +25,19 @@ export function AssistantWidget() {
   const fabRef = useRef<HTMLButtonElement>(null);
   const reduce = useReducedMotion();
 
-  // Esc closes; focus input on open, return focus to FAB on close
+  // Esc closes; focus input on open (not on touch screens, where it would pop the
+  // keyboard over the topics), return focus to FAB on close. On phones the panel is a
+  // full-screen sheet, so the page behind it must not scroll.
   useEffect(() => {
     if (!open) return;
-    const t = setTimeout(() => inputRef.current?.focus(), 250);
+    const root = document.documentElement;
+    const sheet = matchMedia("(max-width: 639px)").matches;
+    root.classList.add("assistantOpen");
+    const overflow = document.body.style.overflow;
+    if (sheet) document.body.style.overflow = "hidden";
+    const t = matchMedia("(pointer: coarse)").matches
+      ? 0
+      : setTimeout(() => inputRef.current?.focus(), 250);
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         setOpen(false);
@@ -38,6 +47,8 @@ export function AssistantWidget() {
     window.addEventListener("keydown", onKey);
     return () => {
       clearTimeout(t);
+      root.classList.remove("assistantOpen");
+      document.body.style.overflow = overflow;
       window.removeEventListener("keydown", onKey);
     };
   }, [open]);
@@ -81,7 +92,7 @@ export function AssistantWidget() {
             exit={{ opacity: 0, y: 24, scale: 0.96 }}
             transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
             style={{ transformOrigin: "bottom right" }}
-            className="fixed inset-x-3 bottom-24 top-20 z-[80] flex flex-col overflow-hidden rounded-2xl bg-ink-850/[0.97] backdrop-blur-xl ghost-border shadow-2xl shadow-black/60 sm:inset-x-auto sm:right-6 sm:top-auto sm:h-[min(640px,calc(100svh-8rem))] sm:w-[400px]"
+            className="assistantPanel fixed inset-x-3 bottom-24 top-20 z-[90] flex flex-col overflow-hidden rounded-2xl bg-ink-850/[0.97] backdrop-blur-xl ghost-border shadow-2xl shadow-black/60 sm:inset-x-auto sm:right-6 sm:top-auto sm:h-[min(640px,calc(100svh-8rem))] sm:w-[400px]"
           >
             {/* Header */}
             <div className="relative flex items-center gap-3 border-b border-white/5 px-4 py-3.5">
@@ -94,7 +105,7 @@ export function AssistantWidget() {
                 <p className="font-bold leading-tight text-fg">
                   {dict.assistant.title}
                 </p>
-  
+                <p className="text-xs text-fg-subtle">{dict.assistant.status}</p>
               </div>
               <button
                 onClick={reset}
@@ -105,7 +116,10 @@ export function AssistantWidget() {
                 <TbRefresh className="size-[18px]" />
               </button>
               <button
-                onClick={() => setOpen(false)}
+                onClick={() => {
+                  setOpen(false);
+                  fabRef.current?.focus();
+                }}
                 aria-label={dict.assistant.close}
                 className="flex size-9 items-center justify-center rounded-lg text-fg-subtle transition-colors hover:bg-white/5 hover:text-fg"
               >
@@ -178,7 +192,8 @@ export function AssistantWidget() {
                 maxLength={500}
                 placeholder={dict.assistant.placeholder}
                 aria-label={dict.assistant.placeholder}
-                className="min-w-0 flex-1 rounded-xl bg-ink-900/80 px-4 py-3 text-sm text-fg ring-1 ring-white/10 transition-shadow placeholder:text-fg-subtle/70 focus:outline-none focus:ring-brand/50"
+                enterKeyHint="send"
+                className="min-w-0 flex-1 rounded-xl bg-ink-900/80 px-4 py-3 text-base sm:text-sm text-fg ring-1 ring-white/10 transition-shadow placeholder:text-fg-subtle/70 focus:outline-none focus:ring-brand/50"
               />
               <button
                 type="submit"

@@ -1254,3 +1254,525 @@ summary {
 .assistantTrigger{width:44px;height:44px;box-shadow:none;border:1px solid var(--line);background:var(--color-ink-900);color:var(--color-fg)}
 .assistantTrigger b{font-size:14px;font-weight:550;letter-spacing:-.04em}
 @media(max-width:490px){.portfolioGrid summary strong{font-size:19px}.portfolioGrid summary>span{max-width:80px}}
+
+/* ───────────────── Hero: full-height, photo, staged entrance ───────────────── */
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.heroC {
+  position: relative;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: clamp(32px, 5vw, 88px);
+  min-height: calc(100svh - 82px);
+  padding: clamp(40px, 5vw, 72px) 0 clamp(64px, 7vw, 96px);
+}
+.heroC h1 {
+  margin: 22px 0 26px;
+}
+.heroLine {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+  margin-bottom: -0.06em;
+}
+.heroLine > span {
+  display: block;
+}
+.heroPhoto {
+  position: relative;
+  justify-self: end;
+  width: min(100%, 470px);
+  margin: 0;
+}
+.heroPhoto img {
+  width: 100%;
+  height: auto;
+  max-height: calc(100svh - 82px - 120px);
+  aspect-ratio: 4/5;
+  object-fit: cover;
+  object-position: 50% 14%;
+  border-radius: 22px;
+  filter: grayscale(1) contrast(1.04);
+  transition: filter 0.8s;
+}
+.heroPhoto:hover img {
+  filter: grayscale(0.15);
+}
+.heroPhoto::after {
+  content: "";
+  position: absolute;
+  inset: auto -14px -14px auto;
+  width: 64px;
+  height: 64px;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  border-radius: 0 0 26px 0;
+  pointer-events: none;
+}
+.heroScroll {
+  position: absolute;
+  left: 0;
+  bottom: 26px;
+  width: 22px;
+  height: 36px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  display: flex;
+  justify-content: center;
+  padding-top: 7px;
+}
+.heroScroll span {
+  width: 2px;
+  height: 7px;
+  border-radius: 2px;
+  background: currentColor;
+}
+.heroPhoto,
+.heroLine > span,
+.heroIn {
+  --start: 120ms;
+}
+html:not([data-booted]) :is(.heroPhoto, .heroLine > span, .heroIn) {
+  --start: 900ms;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .heroLine > span {
+    animation: heroRise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: calc(var(--start) + var(--i, 0) * 90ms);
+  }
+  .heroIn {
+    animation: heroFade 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: calc(var(--start) + var(--i, 0) * 90ms);
+  }
+  .heroPhoto {
+    animation: heroReveal 1.2s cubic-bezier(0.76, 0, 0.24, 1) both;
+    animation-delay: calc(var(--start) + 120ms);
+  }
+  .heroPhoto img {
+    animation: heroZoom 1.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: calc(var(--start) + 120ms);
+  }
+  .heroScroll span {
+    animation: heroWheel 1.8s ease-in-out infinite;
+  }
+  .caption i {
+    animation: dotPulse 2.4s ease-in-out infinite;
+  }
+}
+@keyframes heroRise {
+  from {
+    transform: translateY(105%);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes heroFade {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes heroReveal {
+  from {
+    clip-path: inset(100% 0 0 0 round 22px);
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 22px);
+  }
+}
+@keyframes heroZoom {
+  from {
+    scale: 1.08;
+  }
+  to {
+    scale: 1;
+  }
+}
+@keyframes heroWheel {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  70% {
+    transform: translateY(12px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+}
+@keyframes dotPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, currentColor 45%, transparent);
+  }
+  60% {
+    box-shadow: 0 0 0 7px transparent;
+  }
+}
+@media (max-width: 970px) {
+  .heroC {
+    min-height: calc(100svh - 68px);
+  }
+}
+@media (max-width: 760px) {
+  .heroC {
+    grid-template-columns: 1fr;
+    align-content: center;
+    gap: 26px;
+    padding: 28px 0 72px;
+  }
+  .heroPhoto {
+    grid-row: 1;
+    justify-self: start;
+    width: min(62%, 300px);
+  }
+  .heroPhoto img {
+    max-height: 36svh;
+    aspect-ratio: 4/4.6;
+    border-radius: 18px;
+  }
+  .heroPhoto::after {
+    display: none;
+  }
+  .heroC h1 {
+    margin: 14px 0 16px;
+  }
+  .heroScroll {
+    bottom: 18px;
+  }
+}
+@media (max-height: 560px) and (min-width: 761px) {
+  .heroC {
+    min-height: auto;
+  }
+  .heroScroll {
+    display: none;
+  }
+}
+
+/* ───────────────── About: animated mark ───────────────── */
+.aboutMark {
+  width: 100%;
+  overflow: visible;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .js .cotaMark:not([data-in]) :is(.cotaStroke, .cotaGrid) {
+    stroke-dashoffset: 1;
+  }
+  .js .cotaMark:not([data-in]) :is(.cotaFill, .cotaCross, .echoC path) {
+    opacity: 0;
+  }
+  .cotaMark :is(.cotaStroke, .cotaGrid) {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 1.6s cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  .cotaMark .cotaGrid {
+    transition-duration: 1.1s;
+  }
+  .cotaMark .cotaFill {
+    transition: opacity 0.9s 1.2s;
+  }
+  .cotaMark .cotaCross {
+    transition: opacity 0.5s 0.9s;
+  }
+  .cotaMark .echoC path {
+    transition: opacity 0.6s;
+    transition-delay: calc(1.3s + var(--e) * 55ms);
+  }
+  .cotaMark[data-in] .echoC {
+    animation: markFloat 7s 3s ease-in-out infinite;
+  }
+}
+@keyframes markFloat {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 8px -7px;
+  }
+}
+
+/* ───────────────── Experience · Education · Certifications ───────────────── */
+.nowC {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-left: 14px;
+  vertical-align: middle;
+  font-style: normal;
+  font-size: 13px;
+  font-weight: 550;
+  letter-spacing: 0;
+  padding: 5px 11px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+}
+.nowC::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .nowC::before {
+    animation: dotPulse 2.4s ease-in-out infinite;
+  }
+}
+.rail article.isCurrent {
+  outline: 1px solid var(--line);
+  outline-offset: -1px;
+}
+.eduC {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.62fr);
+  gap: clamp(28px, 5vw, 80px);
+  align-items: start;
+}
+.eduC > article {
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+.gradesC {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 42px;
+  margin: 22px 0 8px;
+}
+.gradesC dt {
+  font-size: 14px;
+  color: var(--quiet);
+}
+.gradesC dd {
+  font-size: clamp(30px, 3.2vw, 46px);
+  font-weight: 600;
+  letter-spacing: -0.05em;
+  font-variant-numeric: tabular-nums;
+}
+.eduPhoto {
+  margin: 0;
+  position: sticky;
+  top: 110px;
+}
+.eduPhoto img {
+  width: 100%;
+  height: auto;
+  border-radius: 18px;
+  aspect-ratio: 3/4;
+  object-fit: cover;
+  filter: grayscale(1);
+  transition: filter 0.7s;
+}
+.eduPhoto:hover img {
+  filter: none;
+}
+.eduPhoto figcaption {
+  margin-top: 12px;
+  font-size: 14px;
+  color: var(--quiet);
+}
+.documentC {
+  height: 243px;
+  overflow: hidden;
+}
+.documentC img {
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+a.documentC:hover img {
+  transform: scale(1.04);
+}
+.documentText {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  background: var(--color-ink-900);
+  border: 1px solid var(--line);
+  padding: 22px;
+}
+.documentText b {
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+}
+.documentText i {
+  width: 100%;
+  height: 1px;
+  background: var(--line);
+  box-shadow:
+    0 -14px 0 var(--line),
+    0 -28px 0 var(--line);
+}
+@media (max-width: 760px) {
+  .eduC {
+    grid-template-columns: 1fr;
+  }
+  .eduPhoto {
+    position: static;
+    width: min(100%, 420px);
+  }
+  .nowC {
+    margin-left: 10px;
+    font-size: 12px;
+  }
+}
+
+/* ───────────────── Scroll reveals (only for content below the fold) ───────────────── */
+@media (prefers-reduced-motion: no-preference) {
+  .rv {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  .rv.rvIn {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: var(--rd, 0ms);
+  }
+  .pill,
+  .railHead button,
+  .filters button {
+    transition:
+      opacity 0.25s,
+      transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 0.25s,
+      color 0.25s;
+  }
+  .pill:hover {
+    transform: translateY(-2px);
+  }
+  .actions a:not(.pill) svg,
+  .heading a svg,
+  .back svg {
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .actions a:not(.pill):hover svg,
+  .heading a:hover svg {
+    transform: translate(2px, -2px);
+  }
+  .skillsC span {
+    transition: transform 0.3s;
+  }
+  .skillsC span:hover {
+    transform: translateY(-2px);
+  }
+  .links a {
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+    transition: background-size 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .links a:not(:last-child):hover {
+    background-size: 100% 1px;
+  }
+}
+
+/* ───────────────── Loader: CSS-only, never blocks content or crawlers ───────────────── */
+.loaderC {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: grid;
+  place-items: center;
+  background: #000;
+  color: #fff;
+  pointer-events: none;
+  animation: loaderOut 0.5s 0.75s cubic-bezier(0.76, 0, 0.24, 1) forwards;
+}
+.loaderC div {
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+}
+.loaderC svg {
+  width: 92px;
+  overflow: visible;
+}
+.loaderC path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  fill: transparent;
+  animation:
+    loaderDraw 0.7s cubic-bezier(0.65, 0, 0.35, 1) forwards,
+    loaderFill 0.3s 0.5s forwards;
+}
+.loaderC span {
+  width: 92px;
+  height: 1px;
+  background: #fff3;
+  overflow: hidden;
+}
+.loaderC span::after {
+  content: "";
+  display: block;
+  height: 100%;
+  background: #fff;
+  transform-origin: left;
+  animation: loaderBar 0.75s cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+html[data-booted] .loaderC {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .loaderC {
+    display: none;
+  }
+}
+@keyframes loaderDraw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes loaderFill {
+  to {
+    fill: #fff;
+  }
+}
+@keyframes loaderBar {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes loaderOut {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+/* ───────────────── Assistant on small screens ───────────────── */
+@media (max-width: 639px) {
+  .assistantPanel {
+    inset: 0 !important;
+    height: 100dvh;
+    border-radius: 0 !important;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .assistantOpen .assistantTrigger {
+    display: none;
+  }
+  .assistantPanel input {
+    font-size: 16px;
+  }
+}
+.assistantTrigger {
+  bottom: max(20px, env(safe-area-inset-bottom));
+  right: max(18px, env(safe-area-inset-right));
+}

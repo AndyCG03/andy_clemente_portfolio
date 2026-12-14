@@ -1,6 +1,6 @@
 import type { Localized } from "@/i18n/types";
 
-export const SITE_URL = "https://andydev.devisisoft.com";
+export const SITE_URL = "https://andyclemente.com";
 export const GITHUB_USER = "AndyCG03";
 
 export const profile = {

@@ -5,6 +5,8 @@ import { useState } from "react";
 import { profile as p } from "@/content/profile";
 import { education, experiences, achievements } from "@/content/experience";
 import { skillGroups } from "@/content/skills";
+import { certifications } from "@/content/certifications";
+import { CotaMark } from "@/components/ui/CotaMark";
 import { useI18n } from "@/i18n/I18nProvider";
 import { TbCopy, TbCheck } from "react-icons/tb";
 export function Profile() {
@@ -37,21 +39,18 @@ export function Profile() {
             {dict.hero.ctaCv} ↓
           </a>
         </div>
-        <Image
-          src={p.photo}
-          alt="Andy Clemente"
-          width={1080}
-          height={1666}
-          sizes="(max-width:760px) 90vw, 44vw"
-        />
+        <CotaMark className="aboutMark" />
       </section>
       <section className="wrap blockC" id="experience">
         <Rail title={dict.nav.experience} pin>
           {experiences.map((e, i) => (
-            <article key={e.company}>
+            <article key={e.company} className={e.current ? "isCurrent" : undefined}>
               <div>
                 <span className="indexC">0{i + 1}</span>
-                <h3>{e.company}</h3>
+                <h3>
+                  {e.company}
+                  {e.current && <em className="nowC">{es ? "Actual" : "Current"}</em>}
+                </h3>
                 <small>{l(e.period)}</small>
               </div>
               <div>
@@ -63,72 +62,94 @@ export function Profile() {
           ))}
         </Rail>
         <h2>{dict.experience.education}</h2>
-        <article>
-          <div>
-            <h3>{education.school}</h3>
-            {l(education.period)}
-          </div>
-          <div>
-            <strong>{l(education.degree)}</strong>
-            <p>
-              {education.schoolFull} · {education.gpa}
-            </p>
-            <p>{l(education.thesis)}</p>
-          </div>
-        </article>
+        <div className="eduC">
+          <article>
+            <div>
+              <h3>{education.school}</h3>
+              <small>{l(education.period)}</small>
+            </div>
+            <div>
+              <strong>{l(education.degree)}</strong>
+              <p>{education.schoolFull}</p>
+              <dl className="gradesC">
+                <div>
+                  <dt>{es ? "Índice académico" : "GPA"}</dt>
+                  <dd>{education.gpa}</dd>
+                </div>
+                <div>
+                  <dt>{es ? "Defensa de tesis" : "Thesis defense"}</dt>
+                  <dd>5 / 5</dd>
+                </div>
+              </dl>
+              <p>{l(education.thesis)}</p>
+            </div>
+          </article>
+          <figure className="eduPhoto">
+            <Image
+              src="/cujae/graduacion.webp"
+              alt={
+                es
+                  ? "Andy Clemente con la bandera de la Facultad de Ingeniería Informática frente a la CUJAE"
+                  : "Andy Clemente holding the Faculty of Informatics Engineering flag in front of CUJAE"
+              }
+              width={900}
+              height={1200}
+              sizes="(max-width:760px) 90vw, 34vw"
+            />
+            <figcaption>
+              {es ? "Graduación · CUJAE, La Habana · 2026" : "Graduation · CUJAE, Havana · 2026"}
+            </figcaption>
+          </figure>
+        </div>
         <Rail
           title={
             es ? "Títulos y certificaciones" : "Degrees and certifications"
           }
         >
-          {[
-            ["titulo",es?"Ingeniero Informático":"Software Engineering", "CUJAE · 2026"],
-            ["merito",es?"Premio al Mérito Científico Estudiantil":"Student Scientific Merit Award","CUJAE · 2026"],
-            ["integralidad",es?"Integral de Facultad":"Faculty distinction","CUJAE · 2026"],
-            ["ia",es?"Certificado en Inteligencia Artificial":"Artificial Intelligence Certificate",es?"CUJAE · 177 créditos · 2052 horas":"CUJAE · 177 credits · 2,052 hours"]
-          ].map(([id,title,issuer])=><article key={id}><a href={"/cujae/"+id+".jpg"} target="_blank" rel="noreferrer" className="documentC"><Image src={"/cujae/"+id+".jpg"} alt={title} width={190} height={245} unoptimized/></a><strong>{title}</strong><span>{issuer}</span></article>)}
-          {[
-            [
-              "EF SET English Certificate · 49/100 (B1 Intermediate)",
-              "EF SET · 2026",
-            ],
-            [
-              "Certificado de Google: IA Práctica para Marketing",
-              "Santander Open Academy · 2026",
-            ],
-            [
-              "Inglés de negocios: Dominar las reuniones en línea",
-              "LinkedIn · 2026",
-            ],
-            [
-              "Certificado de Asistencia al Curso de SEO para IA y Google",
-              "BIG school · 2026",
-            ],
-            [
-              "Ética en la era de la inteligencia artificial generativa",
-              "LinkedIn · 2026",
-            ],
-            ["Fundamentos para docentes", "Canva · 2026"],
-            ["Trabajar mejor con IA", "Canva · 2026"],
-            ["ICPC ID", "International Collegiate Programming Contest"],
-          ].map(([title, issuer]) => (
-            <article key={title}>
-              <strong>{title}</strong>
-              <span>{issuer}</span>
+          {certifications.map((c) => (
+            <article key={c.id}>
+              {c.image ? (
+                <a
+                  href={c.image.src}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="documentC"
+                  aria-label={(es ? "Ver certificado: " : "View certificate: ") + l(c.title)}
+                >
+                  <Image
+                    src={c.image.src}
+                    alt={l(c.title) + " — " + l(c.issuer)}
+                    width={c.image.width}
+                    height={c.image.height}
+                    sizes="320px"
+                  />
+                </a>
+              ) : (
+                <div className="documentC documentText" aria-hidden>
+                  <b>{l(c.issuer).split(" · ")[0]}</b>
+                  <i />
+                </div>
+              )}
+              <strong>{l(c.title)}</strong>
+              <span>{l(c.issuer)}</span>
             </article>
           ))}
         </Rail>
         <a
           className="back"
           href="https://www.linkedin.com/feed/update/urn:li:activity:7483962910952824832/"
+          target="_blank"
+          rel="noreferrer"
         >
           {es ? "Ver graduación y distinciones" : "Graduation and honors"} ↗
         </a>
         <a
           className="back"
           href={p.socials.linkedin + "details/certifications/"}
+          target="_blank"
+          rel="noreferrer"
         >
-          LinkedIn ↗
+          {es ? "Todas las certificaciones en LinkedIn" : "All certifications on LinkedIn"} ↗
         </a>
         <h2 style={{ marginTop: 72 }}>{dict.experience.awards}</h2>
         {achievements
