@@ -1,7 +1,7 @@
 import cota from "@/assets/cota.json";
 
 /**
- * Brief first-visit loader (~1.2s). Pure CSS: the page is fully rendered underneath,
+ * Brief first-visit loader (~0.6s). Pure CSS: the page is fully rendered underneath,
  * the overlay never intercepts clicks and is hidden on repeat visits (html[data-booted])
  * and for reduced motion — so it costs nothing for SEO or accessibility.
  */

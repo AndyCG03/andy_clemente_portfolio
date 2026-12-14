@@ -6,6 +6,25 @@ import type { Project } from "@/content/projects";
 import { profile } from "@/content/profile";
 import { useI18n } from "@/i18n/I18nProvider";
 
+const notes: Record<string, { es: string; en: string }> = {
+  Kursaly: {
+    es: "¿Cómo compartir una plataforma sin mezclar los datos de distintas academias? En Kursaly uso políticas de acceso por fila en PostgreSQL con Supabase. Así, la propia base de datos limita qué registros puede consultar cada usuario.",
+    en: "How can academies share a platform while keeping their data separate? I use PostgreSQL row-level security in Supabase so the database itself limits which records each user can access.",
+  },
+  Assists: {
+    es: "Para mi tesis separé la búsqueda de la generación de respuestas. Primero busco en ChromaDB los fragmentos relacionados con la pregunta. Luego los paso al modelo como contexto, en lugar de enviarle todos los documentos en cada consulta.",
+    en: "For my thesis, I separated retrieval from answer generation. I search ChromaDB for passages related to the question and pass those to the model as context. This avoids sending the full document collection with every query.",
+  },
+  Ritmografía: {
+    es: "Quería que practicar mecanografía se pareciera a tocar un instrumento. La música marca cuándo pulsar cada tecla, así que el reto es acertar la letra y entrar a tiempo.",
+    en: "I wanted typing practice to feel like playing an instrument. The music sets the pace for each keystroke, so the challenge is to hit the right letter on the beat.",
+  },
+  BotForger: {
+    es: "Elegí la construcción de robots para explicar qué es un objeto. Un robot tiene atributos que lo describen y métodos que definen lo que puede hacer. Es una forma de ponerle una imagen a una idea abstracta.",
+    en: "I chose robot building to explain what an object is. A robot has attributes that describe it and methods that define what it can do. That gives an abstract idea a concrete form.",
+  },
+};
+
 /**
  * Project details in a native <dialog>: the browser handles focus trapping, Esc and
  * the top layer; we only add the page's look and a short enter/leave animation.
@@ -129,6 +148,12 @@ export function ProjectModal({
           )}
           {p.privateSource && <small>{d.private}</small>}
         </div>
+        {notes[p.name] && (
+          <details className="projectNote" key={p.name}>
+            <summary>{es ? "Cómo lo hice" : "How I built it"}</summary>
+            <p>{l(notes[p.name])}</p>
+          </details>
+        )}
       </div>
     </dialog>
   );

@@ -1274,6 +1274,30 @@ summary {
 .heroC h1 {
   margin: 22px 0 26px;
 }
+.namePlate {
+  position: relative;
+  width: fit-content;
+}
+.signatureWave {
+  --i: 3;
+  position: absolute;
+  inset: 0 0 auto auto;
+  width: 41%;
+  height: 48%;
+  min-height: 44px;
+  color: inherit;
+  cursor: pointer;
+  border-radius: 10px;
+}
+.signatureWave svg {
+  width: 100%;
+  height: 100%;
+  opacity: .68;
+  overflow: visible;
+}
+.signatureWave:is(:hover, :focus-visible) svg {
+  opacity: 1;
+}
 .heroLine {
   display: block;
   overflow: hidden;
@@ -1302,6 +1326,23 @@ summary {
 }
 .heroPhoto:hover img {
   filter: grayscale(0.15);
+}
+.heroPhoto::before {
+  content: "";
+  position: absolute;
+  inset: 10% auto 10% -15px;
+  width: 9px;
+  background:
+    repeating-linear-gradient(currentColor 0 1px, transparent 1px 40px),
+    repeating-linear-gradient(currentColor 0 1px, transparent 1px 8px) right / 4px 100% no-repeat;
+  opacity: .32;
+  pointer-events: none;
+}
+@media (max-width: 760px) {
+  .heroPhoto::before {
+    inset: 10% -15px 10% auto;
+    transform: scaleX(-1);
+  }
 }
 .heroPhoto::after {
   content: "";
@@ -1338,7 +1379,7 @@ summary {
   --start: 120ms;
 }
 html:not([data-booted]) :is(.heroPhoto, .heroLine > span, .heroIn) {
-  --start: 900ms;
+  --start: 320ms;
 }
 @media (prefers-reduced-motion: no-preference) {
   .heroLine > span {
@@ -1350,7 +1391,7 @@ html:not([data-booted]) :is(.heroPhoto, .heroLine > span, .heroIn) {
     animation-delay: calc(var(--start) + var(--i, 0) * 90ms);
   }
   .heroPhoto {
-    animation: heroReveal 1.2s cubic-bezier(0.76, 0, 0.24, 1) both;
+    animation: heroReveal 0.72s cubic-bezier(0.76, 0, 0.24, 1) both;
     animation-delay: calc(var(--start) + 120ms);
   }
   .heroPhoto img {
@@ -1471,7 +1512,7 @@ html:not([data-booted]) :is(.heroPhoto, .heroLine > span, .heroIn) {
   .js .cotaMark:not([data-in]) :is(.cotaStroke, .cotaGrid) {
     stroke-dashoffset: 1;
   }
-  .js .cotaMark:not([data-in]) :is(.cotaFill, .cotaCross, .echoC path) {
+  .js .cotaMark:not([data-in]) :is(.cotaFill, .cotaCross, .echoC use) {
     opacity: 0;
   }
   .cotaMark :is(.cotaStroke, .cotaGrid) {
@@ -1488,7 +1529,7 @@ html:not([data-booted]) :is(.heroPhoto, .heroLine > span, .heroIn) {
   .cotaMark .cotaCross {
     transition: opacity 0.5s 0.9s;
   }
-  .cotaMark .echoC path {
+  .cotaMark .echoC use {
     transition: opacity 0.6s;
     transition-delay: calc(1.3s + var(--e) * 55ms);
   }
@@ -1691,7 +1732,7 @@ a.documentC:hover img {
   background: #000;
   color: #fff;
   pointer-events: none;
-  animation: loaderOut 0.5s 0.75s cubic-bezier(0.76, 0, 0.24, 1) forwards;
+  animation: loaderOut 0.26s 0.36s cubic-bezier(0.76, 0, 0.24, 1) forwards;
 }
 .loaderC div {
   display: grid;
@@ -1707,8 +1748,8 @@ a.documentC:hover img {
   stroke-dashoffset: 1;
   fill: transparent;
   animation:
-    loaderDraw 0.7s cubic-bezier(0.65, 0, 0.35, 1) forwards,
-    loaderFill 0.3s 0.5s forwards;
+    loaderDraw 0.34s cubic-bezier(0.65, 0, 0.35, 1) forwards,
+    loaderFill 0.15s 0.23s forwards;
 }
 .loaderC span {
   width: 92px;
@@ -1722,7 +1763,7 @@ a.documentC:hover img {
   height: 100%;
   background: #fff;
   transform-origin: left;
-  animation: loaderBar 0.75s cubic-bezier(0.65, 0, 0.35, 1) both;
+  animation: loaderBar 0.36s cubic-bezier(0.65, 0, 0.35, 1) both;
 }
 html[data-booted] .loaderC {
   display: none;
@@ -2317,6 +2358,21 @@ html[data-booted] .loaderC {
   max-width: 62ch;
   margin-bottom: 22px;
 }
+.projectNote {
+  margin-top: 20px;
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+  font-size: 15px;
+  line-height: 1.55;
+}
+.projectNote summary {
+  font-weight: 600;
+  cursor: pointer;
+}
+.projectNote p {
+  margin-top: 8px;
+  max-width: 64ch;
+}
 .projectModalActions {
   display: flex;
   flex-wrap: wrap;
@@ -2410,3 +2466,17 @@ html[data-booted] .loaderC {
 .projectModalMedia[data-project="Tumbo"] {
   background: #fdf6ec;
 }
+.careerLine{--axis:28%;margin:0 0 clamp(64px,8vw,120px);padding:0;list-style:none}
+.careerLine>li{position:relative;display:grid;grid-template-columns:var(--axis) 1fr}
+.careerLine>li:not(:last-child)::before{content:"";position:absolute;top:14px;left:var(--axis);height:100%;width:1px;background:var(--line)}
+.careerLine>li:after{content:"";position:absolute;top:9px;left:var(--axis);transform:translateX(-45%);width:11px;height:11px;border:1px solid var(--quiet);border-radius:50%;background:var(--color-ink-900);box-shadow:0 0 0 6px var(--color-ink-900)}
+.careerLine>li.presentJob:after{background:currentColor;border-color:currentColor}
+.careerDate{font-size:15px;line-height:29px;color:var(--quiet);font-variant-numeric:tabular-nums;padding-right:18px}
+.presentJob .careerDate{color:inherit}
+.careerEntry{padding:0 0 56px clamp(30px,4vw,68px);min-width:0}
+.careerLine>li:last-child .careerEntry{padding-bottom:0}
+.careerEntry h3{font-size:clamp(25px,2.6vw,38px);letter-spacing:-.045em;line-height:1.08;font-weight:600;overflow-wrap:anywhere}
+.careerEntry strong{display:block;margin:7px 0 16px;font-size:18px}
+.careerEntry .chipsC{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;color:var(--quiet)}
+.careerEntry .chipsC li{padding:0;border:0;background:none}
+@media(max-width:800px){.careerLine{--axis:6px}.careerLine>li{display:block;padding-left:32px}.careerEntry{padding:0 0 42px}.careerDate{margin-bottom:8px;font-size:14px}.careerEntry p{font-size:16px}}

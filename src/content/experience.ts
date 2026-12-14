@@ -11,15 +11,15 @@ export type Experience = {
 
 export const experiences: Experience[] = [
   {
-    company: "Freelance",
+    company: "Estudio digital",
     current: true,
-    period: { en: "Oct 2026 — Present", es: "Oct 2026 — Actualidad" },
-    role: { en: "Personal Assistant", es: "Asistente personal" },
+    period: { en: "October — Present", es: "Octubre — Actualidad" },
+    role: { en: "Full Stack Developer & Digital Strategist", es: "Desarrollador Full Stack y Estratega Digital" },
     desc: {
-      en: "Part-time in Mexico City. I run several social media accounts (editorial calendars, scheduling and audience follow-up), create content — graphic design, copywriting and AI-built reels — and design and build websites from scratch for each client.",
-      es: "Jornada parcial en la CDMX. Gestiono varias redes sociales (calendarios editoriales, programación y seguimiento de la audiencia), creo contenido — diseño gráfico, textos y reels construidos con IA — y diseño y desarrollo sitios web desde cero según cada cliente.",
+      es: "Dirijo un estudio que desarrolla software y gestiona la presencia digital de más de diez negocios. Desarrollo plataformas SaaS como Kursaly y Extinguía, y gestiono los despliegues en infraestructura propia.",
+      en: "I lead a studio that builds software and manages the digital presence of more than ten businesses. I build SaaS platforms such as Kursaly and Extinguía and manage deployments on my own infrastructure.",
     },
-    stack: ["Social media", "Content", "AI reels", "Web"],
+    stack: ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "Docker"],
   },
   {
     company: "Ritmografía",
@@ -150,4 +150,3 @@ export const achievements: Achievement[] = [
     sub: { en: "CUJAE 2026", es: "CUJAE 2026" },
   },
 ];
-

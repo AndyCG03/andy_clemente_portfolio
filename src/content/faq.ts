@@ -13,8 +13,8 @@ export const faq: FaqCategory[] = [
       {
         q: { en: "What is Andy doing right now?", es: "¿A qué se dedica Andy ahora?" },
         a: {
-          en: "Since October 2026 Andy works part-time as a freelance personal assistant in Mexico City — social media, content (including AI-built reels) and websites built from scratch — and he is the founder and CEO of Ritmografía, a free app to learn typing to the beat of music (ritmografia.com). Before that he co-founded Devisi (2025–2026) and led a RAG-based virtual-assistant platform at eti_tecnologías.",
-          es: "Desde octubre de 2026 Andy trabaja a tiempo parcial como asistente personal freelance en la CDMX — redes sociales, contenido (incluidos reels hechos con IA) y sitios web desde cero — y es fundador y CEO de Ritmografía, una app gratuita para aprender mecanografía al ritmo de la música (ritmografia.com). Antes co-fundó Devisi (2025–2026) y lideró una plataforma de asistentes virtuales con RAG en eti_tecnologías.",
+          en: "Since October 2026, Andy has led a digital studio as a full stack developer and digital strategist. He also is the founder and CEO of Ritmografía, a free app to learn typing to the beat of music (ritmografia.com). Before that he co-founded Devisi (2025–2026) and led a RAG-based virtual-assistant platform at eti_tecnologías.",
+          es: "Desde octubre de 2026, Andy dirige un estudio digital como desarrollador full stack y estratega digital. También es fundador y CEO de Ritmografía, una app gratuita para aprender mecanografía al ritmo de la música (ritmografia.com). Antes co-fundó Devisi (2025–2026) y lideró una plataforma de asistentes virtuales con RAG en eti_tecnologías.",
         },
       },
       {
@@ -114,8 +114,8 @@ export const faq: FaqCategory[] = [
       {
         q: { en: "Is he open to work?", es: "¿Está disponible para trabajar?" },
         a: {
-          en: "Yes! Andy is open to freelance projects, collaborations and full-time opportunities. Email is the fastest way.",
-          es: "¡Sí! Andy está abierto a proyectos freelance, colaboraciones y oportunidades a tiempo completo. El email es la vía más rápida.",
+          en: "Yes! Andy is open to new projects, collaborations and full-time opportunities. Email is the fastest way.",
+          es: "¡Sí! Andy está abierto a nuevos proyectos, colaboraciones y oportunidades a tiempo completo. El email es la vía más rápida.",
         },
       },
     ],

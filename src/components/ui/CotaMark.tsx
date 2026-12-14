@@ -42,6 +42,7 @@ export function CotaMark({ className = "" }: { className?: string }) {
       }}
     >
       <defs>
+        <path id="cotaContour" d={cota.mark} />
         <pattern id="cotaDots" width="32" height="32" patternUnits="userSpaceOnUse">
           <circle cx="16" cy="16" r="1" fill="currentColor" opacity=".34" />
         </pattern>
@@ -51,14 +52,14 @@ export function CotaMark({ className = "" }: { className?: string }) {
         <path className="cotaGrid" d="M60 12V448M540 12V448M6 85H594M6 375H594" stroke="currentColor" opacity=".43" pathLength={1} />
         <g className="echoC">
           {Array.from({ length: ECHOES }, (_, i) => (
-            <path
+            <use
               key={i}
               style={{ "--e": ECHOES - i } as CSSProperties}
               transform={"translate(" + (62 + i * 2.9) + " " + (86 - i * 2.5) + ") scale(5.26)"}
               fill="none"
               stroke="currentColor"
               strokeWidth=".14"
-              d={cota.mark}
+              href="#cotaContour"
             />
           ))}
         </g>
@@ -71,7 +72,7 @@ export function CotaMark({ className = "" }: { className?: string }) {
           strokeWidth=".35"
           pathLength={1}
         />
-        <path className="cotaFill" d={cota.mark} transform="translate(62 86) scale(5.26)" fill="currentColor" fillRule="evenodd" />
+        <use className="cotaFill" href="#cotaContour" transform="translate(62 86) scale(5.26)" fill="currentColor" fillRule="evenodd" />
         {[60, 540].flatMap((x) =>
           [85, 375].map((y) => (
             <path

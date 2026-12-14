@@ -1,5 +1,6 @@
 "use client";
 import Image from "next/image";
+import { Rhythm } from "../effects/Rhythm";
 import type { CSSProperties } from "react";
 import { useI18n } from "@/i18n/I18nProvider";
 import { profile } from "@/content/profile";
@@ -25,15 +26,18 @@ export function Hero() {
           <i />
           {es ? "Ingeniero informático · especializado en IA" : "Software engineer · specialized in AI"}
         </p>
-        <h1 id="hero-title">
-          <span className="heroLine">
-            <span style={d(1)}>Andy</span>
-          </span>{" "}
-          <span className="heroLine">
-            <span style={d(2)}>Clemente</span>
-          </span>
-          <span className="srOnly"> Gago — {l(profile.role)}</span>
-        </h1>
+        <div className="namePlate">
+          <h1 id="hero-title">
+            <span className="heroLine">
+              <span style={d(1)}>Andy</span>
+            </span>{" "}
+            <span className="heroLine">
+              <span style={d(2)}>Clemente</span>
+            </span>
+            <span className="srOnly"> Gago — {l(profile.role)}</span>
+          </h1>
+          <Rhythm es={es} />
+        </div>
         <div className="rhythm heroIn" style={d(3)}>
           {es ? "Ingeniería con ritmo." : "Engineering with rhythm."}
         </div>
@@ -73,8 +77,7 @@ export function Hero() {
           width={1080}
           height={1666}
           preload
-          fetchPriority="high"
-          sizes="(max-width:760px) 82vw, 36vw"
+          sizes="(max-width:760px) min(56vw, 300px), min(38vw, 470px)"
         />
       </figure>
     </section>
