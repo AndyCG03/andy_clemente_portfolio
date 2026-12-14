@@ -111,8 +111,8 @@ export type Achievement = {
 export const achievements: Achievement[] = [
   {
     icon: "trophy",
-    title: { en: "ICPC Caribbean Finals", es: "ICPC Final del Caribe" },
-    sub: { en: "3× qualifier · best rank #37", es: "3× clasificado · mejor posición #37" },
+    title: { en: "ICPC Caribbean qualifying round", es: "Clasificatoria del Caribe del ICPC" },
+    sub: { en: "3 appearances · best rank #37", es: "3 participaciones · mejor puesto 37" },
   },
   {
     icon: "ai",

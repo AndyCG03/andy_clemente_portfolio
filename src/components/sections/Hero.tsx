@@ -1,6 +1,5 @@
 "use client";
 import Image from "next/image";
-import { Rhythm } from "../effects/Rhythm";
 import type { CSSProperties } from "react";
 import { useI18n } from "@/i18n/I18nProvider";
 import { profile } from "@/content/profile";
@@ -23,21 +22,17 @@ export function Hero() {
     <section className="wrap heroC" aria-labelledby="hero-title">
       <div className="heroText">
         <p className="caption heroIn" style={d(0)}>
-          <i />
           {es ? "Ingeniero informático · especializado en IA" : "Software engineer · specialized in AI"}
         </p>
-        <div className="namePlate">
-          <h1 id="hero-title">
-            <span className="heroLine">
-              <span style={d(1)}>Andy</span>
-            </span>{" "}
-            <span className="heroLine">
-              <span style={d(2)}>Clemente</span>
-            </span>
-            <span className="srOnly"> Gago — {l(profile.role)}</span>
-          </h1>
-          <Rhythm es={es} />
-        </div>
+        <h1 id="hero-title">
+          <span className="heroLine">
+            <span style={d(1)}>Andy</span>
+          </span>{" "}
+          <span className="heroLine">
+            <span style={d(2)}>Clemente</span>
+          </span>
+          <span className="srOnly"> Gago — {l(profile.role)}</span>
+        </h1>
         <div className="rhythm heroIn" style={d(3)}>
           {es ? "Ingeniería con ritmo." : "Engineering with rhythm."}
         </div>

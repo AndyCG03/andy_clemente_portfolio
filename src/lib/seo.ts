@@ -102,7 +102,7 @@ const person = (locale: Locale) => ({
       recognizedBy: { "@type": "CollegeOrUniversity", name: "CUJAE" },
     },
     ...certifications
-      .filter((c) => c.id !== "titulo")
+      .filter((c) => c.id !== "titulo" && !c.id.startsWith("icpc-"))
       .map((c) => ({
         "@type": "EducationalOccupationalCredential",
         name: c.title[locale],
@@ -110,7 +110,7 @@ const person = (locale: Locale) => ({
         recognizedBy: { "@type": "Organization", name: c.issuer[locale].split(" · ")[0] },
       })),
   ],
-  award: ["Premio al Mérito Científico Estudiantil (CUJAE 2026)", "Graduado Integral de Facultad (CUJAE 2026)", "ICPC Caribbean Finals ×3"],
+  award: ["Premio al Mérito Científico Estudiantil (CUJAE 2026)", "Graduado Integral de Facultad (CUJAE 2026)"],
   worksFor: { "@type": "Organization", name: "Ritmografía", url: "https://www.ritmografia.com" },
   sameAs: Object.values(profile.socials),
 });
