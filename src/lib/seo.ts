@@ -110,7 +110,7 @@ const person = (locale: Locale) => ({
       })),
   ],
   award: ["Premio al Mérito Científico Estudiantil (CUJAE 2026)", "Graduado Integral de Facultad (CUJAE 2026)", "ICPC Caribbean Finals ×3"],
-  worksFor: { "@type": "Organization", name: "Devisi" },
+  worksFor: { "@type": "Organization", name: "Ritmografía", url: "https://www.ritmografia.com" },
   sameAs: Object.values(profile.socials),
 });
 

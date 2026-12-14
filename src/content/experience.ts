@@ -11,9 +11,30 @@ export type Experience = {
 
 export const experiences: Experience[] = [
   {
-    company: "Devisi",
+    company: "Freelance",
     current: true,
-    period: { en: "Aug 2025 — Present", es: "Ago 2025 — Actualidad" },
+    period: { en: "Oct 2026 — Present", es: "Oct 2026 — Actualidad" },
+    role: { en: "Personal Assistant", es: "Asistente personal" },
+    desc: {
+      en: "Part-time in Mexico City. I run several social media accounts (editorial calendars, scheduling and audience follow-up), create content — graphic design, copywriting and AI-built reels — and design and build websites from scratch for each client.",
+      es: "Jornada parcial en la CDMX. Gestiono varias redes sociales (calendarios editoriales, programación y seguimiento de la audiencia), creo contenido — diseño gráfico, textos y reels construidos con IA — y diseño y desarrollo sitios web desde cero según cada cliente.",
+    },
+    stack: ["Social media", "Content", "AI reels", "Web"],
+  },
+  {
+    company: "Ritmografía",
+    current: true,
+    period: { en: "Oct 2026 — Present", es: "Oct 2026 — Actualidad" },
+    role: { en: "Founder & CEO", es: "Fundador y CEO" },
+    desc: {
+      en: "I founded Ritmografía, a free app to learn touch typing to the beat of music, on the Microsoft Store and Linux. I lead the product end to end: a 40+ level course, a mode where you type a song's lyrics as it plays, an offline Flutter desktop app in Spanish and English, and the launch.",
+      es: "Fundé Ritmografía, una app gratuita para aprender mecanografía al ritmo de la música, en Microsoft Store y Linux. Lidero el producto de punta a punta: un curso de más de 40 niveles, un modo para escribir la letra de una canción mientras suena, una app de escritorio en Flutter sin conexión, en español e inglés, y el lanzamiento.",
+    },
+    stack: ["Flutter", "Desktop", "Product", "Launch"],
+  },
+  {
+    company: "Devisi",
+    period: { en: "Aug 2025 — Aug 2026", es: "Ago 2025 — Ago 2026" },
     role: { en: "Co-founder", es: "Co-fundador" },
     desc: {
       en: "My own software venture. We build digital products end to end — from architecture to deployment — for real clients: SaaS, business sites and mobile apps.",

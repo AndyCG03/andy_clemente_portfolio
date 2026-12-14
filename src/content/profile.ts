@@ -20,8 +20,8 @@ export const profile = {
   } satisfies Localized,
   /** Rotating roles for the hero terminal line. */
   roles: {
-    en: ["Software Engineer", "AI & RAG Developer", "Flutter Mobile Dev", "Fullstack Builder", "Co-founder @ Devisi"],
-    es: ["Ingeniero Informático", "Desarrollador IA & RAG", "Mobile Dev con Flutter", "Fullstack Builder", "Co-fundador @ Devisi"],
+    en: ["Software Engineer", "AI & RAG Developer", "Flutter Mobile Dev", "Fullstack Builder", "Founder @ Ritmografía"],
+    es: ["Ingeniero Informático", "Desarrollador IA & RAG", "Mobile Dev con Flutter", "Fullstack Builder", "Fundador @ Ritmografía"],
   } satisfies Localized<string[]>,
   /** Date the professional journey started (Medialytic) — drives the "years of experience" stat. */
   careerStart: "2024-11-01",
