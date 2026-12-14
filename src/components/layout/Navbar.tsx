@@ -24,6 +24,19 @@ export function Navbar({ archive }: { archive: boolean }) {
     window.addEventListener("keydown", close);
     return () => window.removeEventListener("keydown", close);
   }, []);
+  // Full-screen drawer: freeze the page behind it and close it if the layout grows to desktop.
+  useEffect(() => {
+    if (!open) return;
+    const overflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const wide = matchMedia("(min-width: 971px)");
+    const onWide = () => wide.matches && set(false);
+    wide.addEventListener("change", onWide);
+    return () => {
+      document.body.style.overflow = overflow;
+      wide.removeEventListener("change", onWide);
+    };
+  }, [open]);
   function toggle() {
     const el = document.documentElement;
     el.dataset.theme = el.dataset.theme === "light" ? "dark" : "light";
@@ -44,7 +57,7 @@ export function Navbar({ archive }: { archive: boolean }) {
           </svg>
           Andy Clemente
         </a>
-        <div className={"links " + (open ? "expanded" : "")}>
+        <div className={"links " + (open ? "expanded" : "")} id="site-menu">
           {SECTION_IDS.map((id) => (
             <a
               key={id}
@@ -63,6 +76,8 @@ export function Navbar({ archive }: { archive: boolean }) {
               archive ? (es ? "/projects" : "/es/proyectos") : es ? "/" : "/es"
             }
             hrefLang={es ? "en" : "es"}
+            className="langC"
+            aria-label={es ? "View in English" : "Ver en español"}
           >
             {es ? "EN" : "ES"}
           </a>
@@ -77,6 +92,7 @@ export function Navbar({ archive }: { archive: boolean }) {
             className="menuC"
             aria-label={open ? dict.nav.close : dict.nav.menu}
             aria-expanded={open}
+            aria-controls="site-menu"
             onClick={() => set(!open)}
           >
             {open ? <TbX /> : <TbMenu />}

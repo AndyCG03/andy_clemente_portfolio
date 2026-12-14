@@ -3,7 +3,6 @@ import Image from "next/image";
 import type { CSSProperties } from "react";
 import { useI18n } from "@/i18n/I18nProvider";
 import { profile } from "@/content/profile";
-import { experiences } from "@/content/experience";
 import { TbArrowDown, TbDownload } from "react-icons/tb";
 
 const d = (i: number) => ({ "--i": i }) as CSSProperties;
@@ -11,16 +10,13 @@ const d = (i: number) => ({ "--i": i }) as CSSProperties;
 export function Hero() {
   const { dict, locale, l } = useI18n(),
     es = locale === "es";
-  const current = experiences.find((e) => e.current);
   return (
     <section className="wrap heroC" aria-labelledby="hero-title">
       <div className="heroText">
-        {current && (
-          <p className="caption heroIn" style={d(0)}>
-            <i />
-            {es ? "Actualmente" : "Currently"} · {l(current.role)} @ {current.company}
-          </p>
-        )}
+        <p className="caption heroIn" style={d(0)}>
+          <i />
+          {es ? "Ingeniero informático · especializado en IA" : "Software engineer · specialized in AI"}
+        </p>
         <h1 id="hero-title">
           <span className="heroLine">
             <span style={d(1)}>Andy</span>

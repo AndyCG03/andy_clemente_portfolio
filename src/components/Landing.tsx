@@ -47,8 +47,9 @@ export async function Landing({
           {!archive && <Hero />}
           <div className="inverse">
             <Projects
-              items={archive ? items : items.slice(0, 8)}
+              items={archive ? items : items.slice(0, 6)}
               archive={archive}
+              total={items.length}
             />
           </div>
           {!archive && (

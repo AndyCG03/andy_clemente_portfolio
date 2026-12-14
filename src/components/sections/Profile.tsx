@@ -44,20 +44,24 @@ export function Profile() {
       <section className="wrap blockC" id="experience">
         <Rail title={dict.nav.experience} pin>
           {experiences.map((e, i) => (
-            <article key={e.company} className={e.current ? "isCurrent" : undefined}>
+            <article key={e.company} className={"jobC" + (e.current ? " isCurrent" : "")}>
+              <header>
+                <span className="indexC">{String(i + 1).padStart(2, "0")}</span>
+                <small className="periodC">{l(e.period)}</small>
+              </header>
               <div>
-                <span className="indexC">0{i + 1}</span>
                 <h3>
                   {e.company}
                   {e.current && <em className="nowC">{es ? "Actual" : "Current"}</em>}
                 </h3>
-                <small>{l(e.period)}</small>
-              </div>
-              <div>
                 <strong>{l(e.role)}</strong>
                 <p>{l(e.desc)}</p>
-                <small>{e.stack.join(" · ")}</small>
               </div>
+              <ul className="chipsC" aria-label={es ? "Tecnologías" : "Technologies"}>
+                {e.stack.map((t) => (
+                  <li key={t}>{t}</li>
+                ))}
+              </ul>
             </article>
           ))}
         </Rail>

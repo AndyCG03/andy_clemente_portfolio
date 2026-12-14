@@ -18,9 +18,11 @@ const normalize = (s: string) =>
 export function Projects({
   items,
   archive,
+  total = items.length,
 }: {
   items: Project[];
   archive: boolean;
+  total?: number;
 }) {
   const { locale, dict, l } = useI18n(),
     es = locale === "es",
@@ -56,15 +58,10 @@ export function Projects({
               ? "Proyectos seleccionados"
               : "Selected projects"}
         </Title>
-        {archive ? (
+        {archive && (
           <span aria-live="polite">
             {visible.length} / {items.length}
           </span>
-        ) : (
-          <a href={es ? "/es/proyectos" : "/projects"}>
-            {es ? "Ver todos" : "View all"}
-            <TbArrowUpRight />
-          </a>
         )}
       </div>
       {archive && (
@@ -213,6 +210,17 @@ export function Projects({
         >
           {es ? "Sin resultados. Limpiar filtros" : "No results. Clear filters"}
         </button>
+      )}
+      {!archive && (
+        <div className="moreC">
+          <a className="pill" href={es ? "/es/proyectos" : "/projects"}>
+            {es ? "Ver todos los proyectos" : "View all projects"}
+            <TbArrowUpRight />
+          </a>
+          <span>
+            {es ? `${items.length} de ${total} proyectos` : `${items.length} of ${total} projects`}
+          </span>
+        </div>
       )}
       {archive && (
         <a className="back" href={profile.socials.github + "?tab=repositories"}>
