@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, type ReactNode } from "react";
 import { useI18n } from "@/i18n/I18nProvider";
+import { TbArrowLeft, TbArrowRight } from "react-icons/tb";
 
 export function Rail({
   title,
@@ -23,16 +24,34 @@ export function Rail({
     if (!pin || !el || !box || !inner) return;
     const reduce = matchMedia("(prefers-reduced-motion: reduce)");
     let frame = 0;
+    let current = el.scrollLeft;
+    // Eased follow: the rail glides toward the scroll-driven target instead of
+    // jumping 1:1, and the card closest to the reading line is marked active.
     function render() {
       frame = 0;
-      if (!box || !el || !box.dataset.pin) return;
-      el.scrollLeft = Math.max(
-        0,
-        Math.min(
-          el.scrollWidth - el.clientWidth,
-          100 - box.getBoundingClientRect().top,
-        ),
-      );
+      if (!box || !el) return;
+      const max = el.scrollWidth - el.clientWidth;
+      const target = box.dataset.pin
+        ? Math.max(0, Math.min(max, 100 - box.getBoundingClientRect().top))
+        : el.scrollLeft;
+      if (box.dataset.pin) {
+        current += (target - current) * (reduce.matches ? 1 : 0.16);
+        if (Math.abs(target - current) < 0.5) current = target;
+        el.scrollLeft = current;
+      } else current = target;
+      box.style.setProperty("--p", max > 0 ? String(current / max) : "0");
+      const edge = el.getBoundingClientRect().left + el.clientWidth * 0.35;
+      let best: Element | null = null;
+      let dist = Infinity;
+      for (const card of el.children) {
+        const d = Math.abs(card.getBoundingClientRect().left - edge + 40);
+        if (d < dist) {
+          dist = d;
+          best = card;
+        }
+      }
+      for (const card of el.children) card.toggleAttribute("data-active", card === best);
+      if (current !== target) frame = requestAnimationFrame(render);
     }
     function scroll() {
       if (!frame) frame = requestAnimationFrame(render);
@@ -56,6 +75,7 @@ export function Rail({
     const observer = new ResizeObserver(measure);
     observer.observe(inner);
     window.addEventListener("scroll", scroll, { passive: true });
+    el.addEventListener("scroll", scroll, { passive: true });
     window.addEventListener("resize", measure);
     reduce.addEventListener("change", measure);
     measure();
@@ -63,6 +83,7 @@ export function Rail({
       observer.disconnect();
       cancelAnimationFrame(frame);
       window.removeEventListener("scroll", scroll);
+      el.removeEventListener("scroll", scroll);
       window.removeEventListener("resize", measure);
       reduce.removeEventListener("change", measure);
     };
@@ -107,11 +128,16 @@ export function Rail({
                 }
                 onClick={() => step(n)}
               >
-                {n < 0 ? "←" : "→"}
+                {n < 0 ? <TbArrowLeft aria-hidden /> : <TbArrowRight aria-hidden />}
               </button>
             ))}
           </div>
         </div>
+        {pin && (
+          <div className="railProgress" aria-hidden>
+            <span />
+          </div>
+        )}
         <div
           className="rail"
           ref={track}

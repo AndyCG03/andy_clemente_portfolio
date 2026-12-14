@@ -198,9 +198,7 @@ export function catalog(repos: Repo[]): Project[] {
   const order = [
     "Kursaly",
     "Reyssi Travels",
-    "DevisiStore",
     "BotForger",
-    "La Hora Muerta",
     "Assists",
     "Ritmografía",
     "Zafra",
@@ -213,6 +211,8 @@ export function catalog(repos: Repo[]): Project[] {
     "The King of Professional Welding",
     "Rejuvenece Zen Spa",
     "Handful Recipes",
+    "DevisiStore",
+    "La Hora Muerta",
     "Fogata",
     "Asteroid",
     "Pliegue",
@@ -240,7 +240,7 @@ export function catalog(repos: Repo[]): Project[] {
       const data = evidence[p.repo as keyof typeof evidence];
       return {
         ...p,
-        featured: rank(p) < 8,
+        featured: rank(p) < 6,
         live: demos[p.repo || ""] || p.live,
         tags: [...new Set([...p.tags, ...(data?.tags || [])])],
         image: ["premium-detailing","ena_beauty__salon","the-king-professional-welding","Asteroid"].includes(p.repo||"")?{src:"/projects/site-"+p.repo+".jpg"}:p.image || (data?.image as Project["image"]) || undefined,
