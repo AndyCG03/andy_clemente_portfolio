@@ -196,7 +196,46 @@ export function catalog(repos: Repo[]): Project[] {
       };
     });
   // Only editorially selected projects can appear, even after a GitHub refresh.
-  const order=["Kursaly","Reyssi Travels","DevisiStore","BotForger","La Hora Muerta","Assists","Ritmografía","Zafra","Premium Auto & Trucks Detailing","Ena’s Beauty Salon","The King of Professional Welding","Asteroid","Pliegue","Seguringo","Al Toque","Ritmia","QRfri","BioCU","IA Para Todos","The Last Bubble"];
+  const order = [
+    "Kursaly",
+    "Reyssi Travels",
+    "BotForger",
+    "Assists",
+    "Ritmografía",
+    "Triaptic",
+    "SISEM",
+    "Zafra",
+    "Mezia",
+    "AI API Service",
+    "IA Para Todos",
+    "DistiNode",
+    "Premium Auto & Trucks Detailing",
+    "Ena’s Beauty Salon",
+    "The King of Professional Welding",
+    "Rejuvenece Zen Spa",
+    "Handful Recipes",
+    "DevisiStore",
+    "La Hora Muerta",
+    "Fogata",
+    "Tumbo",
+    "Pliegue",
+    "Seguringo",
+    "Al Toque",
+    "Hoy Circula MX",
+    "Smart Task",
+    "ASIJAE",
+    "BioCU",
+    "Ritmia",
+    "QRfri",
+    "Comprimimus",
+    "VidCrush Pro",
+    "La Perreta POS",
+    "StockFácil Web",
+    "Piscina La Elisa",
+    "Lupi Pet",
+    "Flutter Tutorial",
+    "The Last Bubble",
+  ];
   const rank = (p: Project) => order.indexOf(p.name);
   return [...known, ...more]
     .filter((p) => rank(p) >= 0)
@@ -204,7 +243,7 @@ export function catalog(repos: Repo[]): Project[] {
       const data = evidence[p.repo as keyof typeof evidence];
       return {
         ...p,
-        featured: rank(p) < 8,
+        featured: rank(p) < 6,
         live: demos[p.repo || ""] || p.live,
         tags: [...new Set([...p.tags, ...(data?.tags || [])])],
         image: ["premium-detailing","ena_beauty__salon","the-king-professional-welding","Asteroid"].includes(p.repo||"")?{src:"/projects/site-"+p.repo+".jpg"}:p.image || (data?.image as Project["image"]) || undefined,

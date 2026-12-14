@@ -129,14 +129,6 @@ export function Profile() {
         </Rail>
         <a
           className="back"
-          href="https://www.linkedin.com/feed/update/urn:li:activity:7483962910952824832/"
-          target="_blank"
-          rel="noreferrer"
-        >
-          {es ? "Ver graduación y distinciones" : "Graduation and honors"} ↗
-        </a>
-        <a
-          className="back"
           href={p.socials.linkedin + "details/certifications/"}
           target="_blank"
           rel="noreferrer"

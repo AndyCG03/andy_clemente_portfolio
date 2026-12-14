@@ -6,16 +6,16 @@ import { useI18n } from "@/i18n/I18nProvider";
 import { CountUp } from "@/components/ui/CountUp";
 import { Reveal } from "@/components/ui/Reveal";
 
-type StatsProps = { years: number; projects: number; gpa: string };
+type StatsProps = { years: number; repos: number; gpa: string };
 
-export function Stats({ years, projects, gpa }: StatsProps) {
+export function Stats({ years, repos, gpa }: StatsProps) {
   const {locale}=useI18n();
   const es=locale==="es";
   const [score, scale] = gpa.split("/").map((n) => n.trim());
   const stats = [
     { value: <CountUp to={years} suffix="+" />, label: es ? "Años de experiencia" : "Years of experience" },
-    { value: <CountUp to={projects} />, label: es ? "Proyectos seleccionados" : "Selected projects" },
-    { value: <CountUp to={3} />, label: es ? "Finales del Caribe · ICPC" : "ICPC Caribbean finals" },
+    { value: <CountUp to={repos} />, label: es ? "Repositorios públicos" : "Public repositories" },
+    { value: <CountUp to={10} prefix="+" />, label: es ? "Soluciones en producción" : "Solutions in production" },
     {
       value: <CountUp to={Number(score)} decimals={2} suffix={"/" + scale} />,
       label: es ? "Índice académico · CUJAE" : "GPA · CUJAE",

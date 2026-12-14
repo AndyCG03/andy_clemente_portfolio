@@ -80,8 +80,8 @@ export const faq: FaqCategory[] = [
       {
         q: { en: "What competitions has he joined?", es: "¿En qué competencias ha participado?" },
         a: {
-          en: "He qualified 3× for the ICPC Caribbean Finals (best rank #37), and competed in UNESCO, CNCEC and AVANCODE hackathons plus Global Game Jam 2025.",
-          es: "Clasificó 3 veces a la Final del Caribe de la ICPC (mejor posición #37) y compitió en hackathones de UNESCO, CNCEC y AVANCODE, además de la Global Game Jam 2025.",
+          en: "He took part in the ICPC Caribbean qualifying round three times (best rank #37), and competed in UNESCO, CNCEC and AVANCODE hackathons plus Global Game Jam 2025.",
+          es: "Participó tres veces en la clasificatoria del Caribe del ICPC (mejor puesto 37) y compitió en hackathones de UNESCO, CNCEC y AVANCODE, además de la Global Game Jam 2025.",
         },
       },
       {

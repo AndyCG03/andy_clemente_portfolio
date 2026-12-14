@@ -97,12 +97,36 @@ export const projects: Project[] = [
     tags: ["FastAPI", "Whisper", "OCR", "Embeddings"],
   },
   {
+    name: "Triaptic",
+    live: "https://triaptic.com",
+    image: { src: "/projects/site-triaptic.jpg" },
+    categories: ["web"],
+    lang: "TypeScript",
+    tags: ["Next.js", "React", "TypeScript"],
+    featured: true,
+    desc: {
+      es: "Desarrollé el sitio bilingüe de Triaptic, una agencia de marketing digital. Una red interactiva de sinapsis presenta la marca y el recorrido explica cómo trabajan la estrategia, el contenido y las campañas.",
+      en: "I built a bilingual website for Triaptic, a digital marketing agency. An interactive network of synapses introduces the brand before visitors explore the team’s approach to strategy, content and paid campaigns.",
+    },
+  },
+  {
+    name: "SISEM",
+    live: "https://sisem.com.mx",
+    image: { src: "/projects/site-sisem.jpg" },
+    categories: ["web"],
+    lang: "Web",
+    tags: ["E-commerce", "ES / EN"],
+    desc: {
+      es: "Desarrollé el sitio en español e inglés de SISEM. Las empresas pueden explorar cursos de seguridad industrial, solicitar una cotización y acceder a la tienda de equipos.",
+      en: "I built SISEM’s website in Spanish and English. Companies can browse industrial safety courses, request a quote and visit the equipment store.",
+    },
+  },
+  {
     repo: "zafra",
     name: "Zafra",
     image: { src: "/projects/plaza.png" },
     categories: ["mobile", "tools"],
     lang: "Dart",
-    featured: true,
     stars: 2,
     desc: {
       en: "Narrative decision game inspired by Reigns: rule a fictional Caribbean island and balance the people, the economy, foreign relations and the State apparatus — one swipe at a time.",

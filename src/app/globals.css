@@ -460,12 +460,6 @@ summary {
   color: var(--color-fg-muted);
   font-size: 14px;
 }
-.caption i {
-  height: 7px;
-  width: 7px;
-  border-radius: 50%;
-  background: currentColor;
-}
 .heroC h1,
 .archive h1,
 .blockC h2 {
@@ -1274,30 +1268,6 @@ summary {
 .heroC h1 {
   margin: 22px 0 26px;
 }
-.namePlate {
-  position: relative;
-  width: fit-content;
-}
-.signatureWave {
-  --i: 3;
-  position: absolute;
-  inset: 0 0 auto auto;
-  width: 41%;
-  height: 48%;
-  min-height: 44px;
-  color: inherit;
-  cursor: pointer;
-  border-radius: 10px;
-}
-.signatureWave svg {
-  width: 100%;
-  height: 100%;
-  opacity: .68;
-  overflow: visible;
-}
-.signatureWave:is(:hover, :focus-visible) svg {
-  opacity: 1;
-}
 .heroLine {
   display: block;
   overflow: hidden;
@@ -1400,9 +1370,6 @@ html:not([data-booted]) :is(.heroPhoto, .heroLine > span, .heroIn) {
   }
   .heroScroll span {
     animation: heroWheel 1.8s ease-in-out infinite;
-  }
-  .caption i {
-    animation: dotPulse 2.4s ease-in-out infinite;
   }
 }
 @keyframes heroRise {
