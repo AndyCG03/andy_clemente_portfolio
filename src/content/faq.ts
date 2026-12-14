@@ -40,8 +40,8 @@ export const faq: FaqCategory[] = [
       {
         q: { en: "What are his flagship projects?", es: "¿Cuáles son sus proyectos estrella?" },
         a: {
-          en: "Mezia (an NFC/QR SaaS for local businesses), Assists (his RAG thesis platform), ai-api-service (self-hosted AI API), Zafra (a narrative Flutter game) and devisistore (multi-tenant catalogs).",
-          es: "Mezia (SaaS NFC/QR para negocios locales), Assists (su plataforma RAG de tesis), ai-api-service (API de IA autoalojada), Zafra (juego narrativo en Flutter) y devisistore (catálogos multiusuario).",
+          en: "Kursaly, Reyssi Travels, DevisiStore, BotForger, La Hora Muerta, Assists (his undergraduate thesis at CUJAE), Ritmografía and Zafra.",
+          es: "Kursaly, Reyssi Travels, DevisiStore, BotForger, La Hora Muerta, Assists (su tesis de grado en la CUJAE), Ritmografía y Zafra.",
         },
       },
       {

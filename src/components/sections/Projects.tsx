@@ -96,65 +96,113 @@ export function Projects({
           </div>
         </div>
       )}
-      {visible.map((p) => (
-        <details className="project" key={p.repo || p.name}>
-          <summary>
-            <strong>{p.name}</strong>
-            <span>{d.filters[p.categories[0]]}</span>
-            <small>
-              {p.tags.slice(0, 2).join(" · ") || p.lang}
-              {!!p.stars && "  ☆ " + p.stars}
-            </small>
-            <TbPlus />
-          </summary>
-          <div className="info">
-            <div>
-              <p>{l(p.desc)}</p>
-              <small>{p.tags.join(" · ")}</small>
-              <div className="actions">
-                {p.repo && !p.privateSource && (
-                  <>
-                    <button onClick={() => show(p)}>{d.readme}</button>
-                    <a
-                      href={profile.socials.github + "/" + p.repo}
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      {d.code} ↗
+      <div className="portfolioGrid">
+        {visible.map((p) => (
+          <details
+            name="portfolio"
+            className="project"
+            key={[filter, query, p.repo || p.name].join("/")}
+          >
+            <summary>
+              {p.image ? (
+                <div className="mediaC" data-project={p.name}>
+                  <Image
+                    src={p.image.src}
+                    alt=""
+                    fill
+                    unoptimized={p.image.animated}
+                    sizes="(max-width:760px) 90vw, 45vw"
+                    style={{
+                      objectFit: "contain",
+                      objectPosition: "center",
+                    }}
+                  />
+                  {p.name === "Zafra" && (
+                    <Image
+                      className="zafraTitle"
+                      src="/projects/zafra-titulo.png"
+                      width={450}
+                      height={175}
+                      alt=""
+                    />
+                  )}
+                  {p.name === "Assists" && (
+                    <span className="thesisLabel">
+                      CUJAE · {es ? "Tesis de grado" : "Undergraduate thesis"}
+                    </span>
+                  )}
+                </div>
+              ) : (
+                <div className="mediaC technical" aria-hidden>
+                  <svg viewBox="0 0 500 275">
+                    {Array.from({ length: 30 }, (_, i) => (
+                      <ellipse
+                        key={i}
+                        cx="250"
+                        cy="138"
+                        rx={90 + p.name.length * 2}
+                        ry={24 + i * 1.8}
+                        transform={
+                          "rotate(" +
+                          (i * 3 + p.name.charCodeAt(0)) +
+                          " 250 138)"
+                        }
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth=".8"
+                      />
+                    ))}
+                  </svg>
+                </div>
+              )}
+              <strong>{p.name}</strong>
+              <span>
+                {p.name === "Assists"
+                  ? es
+                    ? "Tesis de grado"
+                    : "Undergraduate thesis"
+                  : d.filters[p.categories[0]]}
+              </span>
+              <small>
+                {p.tags.slice(0, 2).join(" · ") || p.lang}
+                {!!p.stars && "  ☆ " + p.stars}
+              </small>
+              <TbPlus />
+            </summary>
+            <div className="info">
+              <div>
+                <p>{l(p.desc)}</p>
+                <small>{p.tags.join(" · ")}</small>
+                <div className="actions">
+                  {p.repo && !p.privateSource && (
+                    <>
+                      <button onClick={() => show(p)}>{d.readme}</button>
+                      <a
+                        href={profile.socials.github + "/" + p.repo}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        {d.code} ↗
+                      </a>
+                    </>
+                  )}
+                  {p.privateSource && <small>{d.private}</small>}
+                  {p.extra && (
+                    <a href={p.extra.href} target="_blank" rel="noreferrer">
+                      {l(p.extra.label)} ↗
                     </a>
-                  </>
-                )}
-                {p.privateSource && <small>{d.private}</small>}
-                {p.extra && (
-                  <a href={p.extra.href} target="_blank" rel="noreferrer">
-                    {l(p.extra.label)} ↗
-                  </a>
-                )}
-                {p.live && (
-                  <a href={p.live} target="_blank" rel="noreferrer">
-                    {d.live} ↗
-                  </a>
-                )}
+                  )}
+                  {p.live && (
+                    <a href={p.live} target="_blank" rel="noreferrer">
+                      {d.live} ↗
+                    </a>
+                  )}
+                </div>
               </div>
             </div>
-            {p.image && (
-              <div className="mediaC">
-                <Image
-                  src={p.image.src}
-                  alt={p.name}
-                  fill
-                  unoptimized={p.image.animated}
-                  sizes="(max-width:760px) 90vw, 45vw"
-                  style={{
-                    objectFit: p.image.fit || "cover",
-                    objectPosition: "top",
-                  }}
-                />
-              </div>
-            )}
-          </div>
-        </details>
-      ))}
+          </details>
+        ))}
+      </div>
       {!visible.length && (
         <button
           className="pill"

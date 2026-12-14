@@ -42,11 +42,10 @@ const en = {
   },
   about: {
     title: "/whoami",
-    statement:
-      "I don't just write code. I solve real problems — understanding them deeply before writing a single line.",
-    p1: "Whether it's a RAG pipeline for a biotech company, a Flutter app on someone's phone or a SaaS for the bar around the corner, what drives me is the outcome, not just passing tests.",
-    p2: "Teaching two programming subjects sharpened how I communicate complex ideas. Leading communications at my faculty taught me that good engineering and good communication are inseparable.",
-    p3: "Outside the editor: hiking expeditions, futsal championships, three ICPC Caribbean qualifiers and a handful of hackathons. Each one reinforced the same thing — stay focused, collaborate under pressure, deliver.",
+    statement: "I studied software engineering at CUJAE in Havana. These days I live in Mexico City.",
+    p1: "I enjoy design as much as programming. Ritmografía let me bring both together with music. The idea was simple. What if you could practice typing to the beat of a song?",
+    p2: "At CUJAE I taught C and Java to first-year students. I learned to find another way to explain something when the first one didn’t click. I still think about that when I design interfaces.",
+    p3: "I co-founded Devisi. Lately I’ve also been working on Kursaly, a way for institutions to run their own online academies. Away from the screen, I enjoy playing futsal and going hiking.",
     cmd: "let's build something that matters",
   },
   projects: {
@@ -75,9 +74,9 @@ const en = {
   },
   footer: { rights: "All rights reserved.", built: "Built with Next.js & Motion", tagline: "Software Engineer building AI systems, mobile apps and fullstack products from Mexico City.", navigate: "Navigate", connect: "Connect", top: "Back to top" },
   assistant: {
-    open: "Ask my AI assistant",
+    open: "Ask AI",
     close: "Close assistant",
-    title: "Andy's AI",
+    title: "Assistant",
     status: "Projects and experience",
     greeting: "Hi! I'm Andy's virtual assistant. Pick a topic below or ask me anything about his experience, projects or how to reach him.",
     placeholder: "Ask something about Andy…",
@@ -88,7 +87,6 @@ const en = {
     rateLimited: "Easy there! Give me a few seconds and ask again.",
     dailyLimit: "The live AI has reached today's limit. The quick topics below still answer instantly — or email Andy directly.",
     disclaimer: "AI answers can be imperfect. For anything important, contact Andy directly.",
-    teaser: "Got questions? Ask my AI",
     reset: "New chat",
   },
 };
@@ -137,11 +135,10 @@ const es: Dictionary = {
   },
   about: {
     title: "/sobre_mí",
-    statement:
-      "No solo escribo código. Resuelvo problemas reales — entendiéndolos a fondo antes de escribir una sola línea.",
-    p1: "Ya sea un pipeline RAG para una empresa de biotecnología, una app Flutter en el móvil de alguien o un SaaS para el bar de la esquina, lo que me mueve es el resultado, no solo que pasen los tests.",
-    p2: "Impartir dos asignaturas de programación afinó cómo comunico ideas complejas. Liderar la comunicación de mi facultad me enseñó que la buena ingeniería y la buena comunicación son inseparables.",
-    p3: "Fuera del editor: expediciones de excursionismo, campeonatos de futsal, tres clasificatorias ICPC del Caribe y varios hackathones. Todos reforzaron lo mismo: mantener el foco, colaborar bajo presión y entregar.",
+    statement: "Soy ingeniero informático. Estudié en la CUJAE, en La Habana, y hoy vivo en Ciudad de México.",
+    p1: "Me gusta tanto programar como diseñar. En Ritmografía junté esas dos cosas con la música. La idea era sencilla: practicar mecanografía siguiendo el ritmo de una canción.",
+    p2: "En la CUJAE enseñé C y Java a estudiantes de primer año. Ahí aprendí a buscar otra forma de explicar algo cuando la primera no funciona. Esa costumbre se me quedó también al diseñar interfaces.",
+    p3: "Soy cofundador de Devisi. Últimamente también he estado trabajando en Kursaly, una plataforma para que las instituciones puedan montar su propia academia en línea. Fuera de la computadora, disfruto el fútbol sala y las excursiones.",
     cmd: "construyamos algo que valga la pena",
   },
   projects: {
@@ -170,9 +167,9 @@ const es: Dictionary = {
   },
   footer: { rights: "Todos los derechos reservados.", built: "Hecho con Next.js y Motion", tagline: "Ingeniero Informático que construye sistemas de IA, apps móviles y productos fullstack desde la CDMX.", navigate: "Navegación", connect: "Contacto", top: "Volver arriba" },
   assistant: {
-    open: "Pregúntale a mi asistente IA",
+    open: "Preguntar a la IA",
     close: "Cerrar asistente",
-    title: "IA de Andy",
+    title: "Asistente",
     status: "Proyectos y experiencia",
     greeting: "¡Hola! Soy el asistente virtual de Andy. Elige un tema abajo o pregúntame lo que quieras sobre su experiencia, proyectos o cómo contactarlo.",
     placeholder: "Pregunta algo sobre Andy…",
@@ -183,7 +180,6 @@ const es: Dictionary = {
     rateLimited: "¡Con calma! Dame unos segundos y vuelve a preguntar.",
     dailyLimit: "La IA en vivo alcanzó el límite de hoy. Los temas rápidos de abajo siguen respondiendo al instante — o escríbele a Andy directamente.",
     disclaimer: "Las respuestas de la IA pueden no ser perfectas. Para algo importante, contacta a Andy directamente.",
-    teaser: "¿Preguntas? Pregúntale a mi IA",
     reset: "Nuevo chat",
   },
 };

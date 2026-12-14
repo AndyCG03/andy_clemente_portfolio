@@ -1,0 +1,382 @@
+{
+  "AndyCG03": {
+    "image": null,
+    "tags": []
+  },
+  "AndyCG03.github.io": {
+    "image": null,
+    "tags": []
+  },
+  "ai-api-service": {
+    "image": null,
+    "tags": [
+      "FastAPI",
+      "scikit-learn",
+      "Whisper",
+      "OpenAI",
+      "Pandas",
+      "NumPy",
+      "Pydantic"
+    ]
+  },
+  "al_toque_app": {
+    "image": null,
+    "tags": [
+      "Flutter",
+      "Dio"
+    ]
+  },
+  "api-altoque-nestjs": {
+    "image": null,
+    "tags": [
+      "NestJS",
+      "Express",
+      "TypeScript",
+      "Axios"
+    ]
+  },
+  "ASIJAE": {
+    "image": {
+      "src": "/projects/ASIJAE.png",
+      "fit": "contain",
+      "animated": false
+    },
+    "tags": [
+      "scikit-learn"
+    ]
+  },
+  "andyclemente_portfolio": {
+    "image": {
+      "src": "/projects/andyclemente_portfolio.png",
+      "fit": "contain",
+      "animated": false
+    },
+    "tags": [
+      "Express"
+    ]
+  },
+  "al-tiro": {
+    "image": {
+      "src": "/projects/al-tiro.png",
+      "fit": "contain",
+      "animated": false
+    },
+    "tags": [
+      "Flutter",
+      "Provider"
+    ]
+  },
+  "cerito-cruz": {
+    "image": null,
+    "tags": [
+      "Vite",
+      "Vue"
+    ]
+  },
+  "BotForger-Game": {
+    "image": {
+      "src": "/projects/BotForger-Game.png",
+      "fit": "cover",
+      "animated": false
+    },
+    "tags": []
+  },
+  "backend-smart-task": {
+    "image": {
+      "src": "/projects/backend-smart-task.png",
+      "fit": "contain",
+      "animated": false
+    },
+    "tags": [
+      "FastAPI",
+      "scikit-learn",
+      "SQLAlchemy",
+      "Pandas",
+      "Pydantic"
+    ]
+  },
+  "devisistore": {
+    "image": null,
+    "tags": [
+      "Express",
+      "SQLite"
+    ]
+  },
+  "biocu": {
+    "image": {
+      "src": "/projects/biocu.jpg",
+      "fit": "contain",
+      "animated": false
+    },
+    "tags": [
+      "NestJS",
+      "Express",
+      "Prisma",
+      "TypeScript",
+      "Flutter",
+      "Provider",
+      "Lottie"
+    ]
+  },
+  "fogata-releases": {
+    "image": null,
+    "tags": []
+  },
+  "Asteroid": {
+    "image": {
+      "src": "/projects/Asteroid.png",
+      "fit": "contain",
+      "animated": false
+    },
+    "tags": []
+  },
+  "DistiNode": {
+    "image": {
+      "src": "/projects/DistiNode.jpg",
+      "fit": "contain",
+      "animated": false
+    },
+    "tags": [
+      "React",
+      "Next.js",
+      "Tailwind CSS",
+      "Supabase",
+      "TypeScript"
+    ]
+  },
+  "ena_beauty__salon": {
+    "image": {
+      "src": "/projects/ena_beauty__salon.jpg",
+      "fit": "cover",
+      "animated": false
+    },
+    "tags": [
+      "React",
+      "Next.js",
+      "TypeScript"
+    ]
+  },
+  "comprimimus": {
+    "image": {
+      "src": "/projects/comprimimus.png",
+      "fit": "contain",
+      "animated": false
+    },
+    "tags": [
+      "Flutter",
+      "Riverpod",
+      "Provider"
+    ]
+  },
+  "la-hora-muerta": {
+    "image": {
+      "src": "/projects/la-hora-muerta.jpg",
+      "fit": "cover",
+      "animated": false
+    },
+    "tags": []
+  },
+  "Lupi-Pet": {
+    "image": {
+      "src": "/projects/Lupi-Pet.png",
+      "fit": "contain",
+      "animated": false
+    },
+    "tags": [
+      "Express"
+    ]
+  },
+  "ia-para-todos-cujae": {
+    "image": {
+      "src": "/projects/ia-para-todos-cujae.png",
+      "fit": "contain",
+      "animated": false
+    },
+    "tags": [
+      "Express",
+      "Socket.io"
+    ]
+  },
+  "piscina_elisa": {
+    "image": {
+      "src": "/projects/piscina_elisa.jpg",
+      "fit": "contain",
+      "animated": false
+    },
+    "tags": [
+      "Express"
+    ]
+  },
+  "handful-recipes": {
+    "image": {
+      "src": "/projects/handful-recipes.png",
+      "fit": "cover",
+      "animated": false
+    },
+    "tags": [
+      "React",
+      "Next.js",
+      "Tailwind CSS",
+      "Supabase",
+      "TypeScript",
+      "Zod"
+    ]
+  },
+  "pliegue-app": {
+    "image": {
+      "src": "/projects/pliegue-app.png",
+      "fit": "contain",
+      "animated": false
+    },
+    "tags": []
+  },
+  "qrfri": {
+    "image": null,
+    "tags": [
+      "Flutter",
+      "Provider",
+      "Lottie"
+    ]
+  },
+  "La-Perreta": {
+    "image": {
+      "src": "/projects/La-Perreta.png",
+      "fit": "contain",
+      "animated": false
+    },
+    "tags": [
+      "Flutter",
+      "Provider"
+    ]
+  },
+  "The-Last-Burble": {
+    "image": null,
+    "tags": []
+  },
+  "reyssi-travels": {
+    "image": null,
+    "tags": [
+      "Express"
+    ]
+  },
+  "russian_keyboard": {
+    "image": null,
+    "tags": []
+  },
+  "premium-detailing": {
+    "image": {
+      "src": "/projects/premium-detailing.webp",
+      "fit": "cover",
+      "animated": false
+    },
+    "tags": [
+      "React",
+      "Vite",
+      "Tailwind CSS",
+      "Supabase",
+      "TypeScript"
+    ]
+  },
+  "seguringo-releases": {
+    "image": {
+      "src": "/projects/seguringo-releases.png",
+      "fit": "contain",
+      "animated": false
+    },
+    "tags": []
+  },
+  "ritmografia-releases": {
+    "image": {
+      "src": "/projects/ritmografia-releases.webp",
+      "fit": "cover",
+      "animated": false
+    },
+    "tags": []
+  },
+  "zafra": {
+    "image": null,
+    "tags": [
+      "Flutter",
+      "Riverpod"
+    ]
+  },
+  "rejuvenece-zen": {
+    "image": {
+      "src": "/projects/rejuvenece-zen.jpg",
+      "fit": "cover",
+      "animated": false
+    },
+    "tags": [
+      "React",
+      "Next.js",
+      "TypeScript"
+    ]
+  },
+  "the-king-professional-welding": {
+    "image": {
+      "src": "/projects/the-king-professional-welding.jpg",
+      "fit": "cover",
+      "animated": false
+    },
+    "tags": [
+      "React",
+      "Next.js",
+      "TypeScript"
+    ]
+  },
+  "VidCrush---Video-Compresor": {
+    "image": null,
+    "tags": []
+  },
+  "winsnake_tools": {
+    "image": null,
+    "tags": [
+      "Flutter"
+    ]
+  },
+  "stockfacil_web": {
+    "image": {
+      "src": "/projects/stockfacil_web.webp",
+      "fit": "contain",
+      "animated": false
+    },
+    "tags": [
+      "Express",
+      "SQLite"
+    ]
+  },
+  "ritmia": {
+    "image": {
+      "src": "/projects/ritmia.png",
+      "fit": "contain",
+      "animated": false
+    },
+    "tags": [
+      "Firebase",
+      "TypeScript",
+      "Zod",
+      "Flutter",
+      "Riverpod",
+      "Lottie"
+    ]
+  },
+  "screen_tutorial_flutter": {
+    "image": {
+      "src": "/projects/screen_tutorial_flutter.gif",
+      "fit": "cover",
+      "animated": true
+    },
+    "tags": [
+      "Flutter",
+      "Lottie"
+    ]
+  },
+  "Trabajo_de_diploma-Andy_Clemente": {
+    "image": {
+      "src": "/projects/Trabajo_de_diploma-Andy_Clemente.jpg",
+      "fit": "cover",
+      "animated": false
+    },
+    "tags": []
+  }
+}

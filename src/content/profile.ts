@@ -12,8 +12,8 @@ export const profile = {
   phone: "+52 55 7915 7685",
   phoneHref: "tel:+525579157685",
   location: { city: "CDMX", country: "México" },
-  cv: "/Andy_Clemente_CV.pdf",
-  photo: "/andy.jpg",
+  cv: "/Andy_Clemente_Cota.pdf",
+  photo: "/retrato.png",
   role: {
     en: "Software Engineer & AI Developer",
     es: "Ingeniero Informático & AI Developer",
@@ -32,3 +32,4 @@ export const profile = {
     instagram: "https://instagram.com/ing.andyclemente",
   },
 } as const;
+

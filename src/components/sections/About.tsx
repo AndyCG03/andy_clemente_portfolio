@@ -22,7 +22,7 @@ export function About() {
     ["stack", "Python · Flutter · TypeScript"],
     ["focus", "AI · Mobile · Backend · Design"],
     ["degree", `${l(education.degree)} · ${education.school} '26`],
-    ["languages", locale === "es" ? "Español (nativo) · English (A2)" : "Spanish (native) · English (A2)"],
+    ["languages", locale === "es" ? "Español (nativo) · English (B1)" : "Spanish (native) · English (B1)"],
     ["location", `${profile.location.city}, ${profile.location.country}`],
     ["status", locale === "es" ? "disponible ✓" : "available ✓"],
   ];

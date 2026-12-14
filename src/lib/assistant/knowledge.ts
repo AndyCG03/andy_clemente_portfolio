@@ -35,7 +35,7 @@ export function buildSystemPrompt(): string {
 - Rol: ${profile.role.es}
 - Email: ${profile.email} · Teléfono: ${profile.phone}
 - GitHub: ${profile.socials.github} · LinkedIn: ${profile.socials.linkedin}
-- Idiomas: español (nativo), inglés (A2)
+- Idiomas: español (nativo), inglés (B1)
 - Disponibilidad: abierto a freelance, colaboraciones y empleo.
 
 ## FORMACIÓN

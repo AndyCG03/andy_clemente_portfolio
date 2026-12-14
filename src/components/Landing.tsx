@@ -32,13 +32,15 @@ export async function Landing({
         <Navbar archive={archive} />
         <main id="top">
           {!archive && <Hero />}
-          <Projects
-            items={archive ? items : items.slice(0, 6)}
-            archive={archive}
-          />
+          <div className="inverse">
+            <Projects
+              items={archive ? items : items.slice(0, 8)}
+              archive={archive}
+            />
+          </div>
           {!archive && (
             <>
-              <Stats years={years} repos={repos.length} />
+              <Stats years={years} projects={items.length} />
               <Profile />
             </>
           )}

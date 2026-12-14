@@ -1,7 +1,16 @@
 import type { Localized } from "@/i18n/types";
 
-export const projectCategories = ["all", "ai", "mobile", "web", "tools"] as const;
-export type ProjectCategory = Exclude<(typeof projectCategories)[number], "all">;
+export const projectCategories = [
+  "all",
+  "ai",
+  "mobile",
+  "web",
+  "tools",
+] as const;
+export type ProjectCategory = Exclude<
+  (typeof projectCategories)[number],
+  "all"
+>;
 
 export type Project = {
   /** GitHub repository name (used to look up live stars). Omit for private sources. */
@@ -35,13 +44,27 @@ export const langColors = {
 
 export const projects: Project[] = [
   {
+    name: "Kursaly",
+    live: "https://kursaly.com",
+    image: { src: "/projects/kursaly.jpg" },
+    featured: true,
+    categories: ["web", "ai"],
+    lang: "SaaS",
+    tags: ["Mercado Pago", "LMS", "IA"],
+    desc: {
+      es: "Creé Kursaly para que cada institución pueda tener su propia academia en línea. Desde un mismo lugar puede vender cursos con Mercado Pago, proteger los videos y emitir certificados verificables por QR.",
+      en: "I built Kursaly so institutions can run their own branded online academies. They can sell courses through Mercado Pago, protect video lessons and issue certificates that anyone can verify with a QR code.",
+    },
+  },
+
+  {
     name: "Mezia",
     image: { src: "/projects/mezia.webp" },
     categories: ["web"],
     lang: "TypeScript",
     featured: true,
     privateSource: true,
-    live: "https://mezia.vercel.app",
+
     desc: {
       en: "SaaS that gives every brick-and-mortar business its own mobile page — menu, Google reviews, WiFi access and loyalty stamps — activated by tapping an NFC tag or scanning a QR.",
       es: "SaaS que da a cada negocio físico su propia página móvil — menú, reseñas de Google, WiFi y sellos de fidelidad — activada con un toque NFC o un código QR.",
@@ -55,8 +78,8 @@ export const projects: Project[] = [
     lang: "TeX",
     featured: true,
     desc: {
-      en: "My engineering thesis: a platform to create and manage multiple virtual assistants on a Retrieval-Augmented Generation architecture — document ingestion, vector search and grounded answers.",
-      es: "Mi tesis de ingeniería: plataforma para crear y gestionar múltiples asistentes virtuales con arquitectura de Generación Aumentada por Recuperación — ingesta de documentos, búsqueda vectorial y respuestas fundamentadas.",
+      en: "I built Assists for my undergraduate thesis in software engineering at CUJAE. Teams can create assistants, upload documents and retrieve relevant passages to answer questions using RAG.",
+      es: "Desarrollé Assists como tesis de grado en Ingeniería Informática en la CUJAE. La plataforma permite crear asistentes, cargar documentos y buscar los fragmentos relevantes para responder cada consulta mediante RAG.",
     },
     tags: ["RAG", "FastAPI", "ChromaDB", "LLM"],
   },
@@ -76,7 +99,7 @@ export const projects: Project[] = [
   {
     repo: "zafra",
     name: "Zafra",
-    image: { src: "/projects/zafra.webp" },
+    image: { src: "/projects/plaza.png" },
     categories: ["mobile", "tools"],
     lang: "Dart",
     featured: true,
@@ -89,7 +112,7 @@ export const projects: Project[] = [
   },
   {
     repo: "devisistore",
-    name: "devisistore",
+    name: "DevisiStore",
     image: { src: "/projects/devisistore.webp" },
     categories: ["web"],
     lang: "JavaScript",
@@ -119,7 +142,10 @@ export const projects: Project[] = [
     categories: ["mobile", "tools"],
     lang: "Dart",
     privateSource: true,
-    extra: { label: { en: "Downloads", es: "Descargas" }, href: "https://github.com/AndyCG03/fogata-releases" },
+    extra: {
+      label: { en: "Downloads", es: "Descargas" },
+      href: "https://github.com/AndyCG03/fogata-releases",
+    },
     desc: {
       en: "Social party games for camping nights — a Flutter app designed to be played around the fire, offline, with friends.",
       es: "Juegos sociales para noches de campismo — una app Flutter pensada para jugar alrededor de la fogata, sin conexión y con amigos.",
@@ -164,7 +190,7 @@ export const projects: Project[] = [
   },
   {
     repo: "biocu",
-    name: "biocu",
+    name: "BioCU",
     categories: ["mobile"],
     lang: "Dart",
     desc: {

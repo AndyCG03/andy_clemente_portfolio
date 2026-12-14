@@ -3,7 +3,7 @@ import { useState, useEffect } from "react";
 import { TbSun, TbMoon, TbMenu, TbX, TbArrowUpRight } from "react-icons/tb";
 import { useI18n } from "@/i18n/I18nProvider";
 import { useScrollSpy } from "@/hooks/useScrollSpy";
-import { mark } from "@/assets/cota.json";
+import cota from "@/assets/cota.json";
 export const SECTION_IDS = [
   "projects",
   "about",
@@ -40,7 +40,7 @@ export function Navbar({ archive }: { archive: boolean }) {
           onClick={() => set(false)}
         >
           <svg viewBox="-1 -1 94 58" width="46" aria-hidden>
-            <path d={mark} fill="currentColor" fillRule="evenodd" />
+            <path d={cota.mark} fill="currentColor" fillRule="evenodd" />
           </svg>
           Andy Clemente
         </a>

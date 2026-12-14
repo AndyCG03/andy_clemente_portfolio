@@ -95,17 +95,17 @@ export const achievements: Achievement[] = [
   },
   {
     icon: "ai",
-    title: { en: "Certificate of Excellence in AI", es: "Certificado de Excelencia en IA" },
+    title: { en: "Certificate of Excellence in AI", es: "Certificado de Inteligencia Artificial" },
     sub: { en: "CUJAE 2026 · 177 credits · 2,052 h", es: "CUJAE 2026 · 177 créditos · 2052 h" },
   },
   {
     icon: "research",
-    title: { en: "Scientific Merit Award", es: "Premio al Mérito Científico" },
+    title: { en: "Scientific Merit Award", es: "Premio al Mérito Científico Estudiantil" },
     sub: { en: "CUJAE 2026", es: "CUJAE 2026" },
   },
   {
     icon: "school",
-    title: { en: "Integral Student of the Faculty", es: "Estudiante Integral de la Facultad" },
+    title: { en: "Integral Student of the Faculty", es: "Integral de Facultad" },
     sub: { en: "CUJAE 2026", es: "CUJAE 2026" },
   },
   {
@@ -115,13 +115,13 @@ export const achievements: Achievement[] = [
   },
   {
     icon: "globe",
-    title: { en: "International Hackathons", es: "Hackathones internacionales" },
+    title: { en: "Hackathons", es: "Hackatones" },
     sub: { en: "UNESCO · CNCEC · AVANCODE", es: "UNESCO · CNCEC · AVANCODE" },
   },
   {
     icon: "game",
     title: { en: "Global Game Jam 2025", es: "Global Game Jam 2025" },
-    sub: { en: "“The Last Burble”", es: "“The Last Burble”" },
+    sub: { en: "“The Last Bubble”", es: "“The Last Bubble”" },
   },
   {
     icon: "megaphone",
@@ -129,3 +129,4 @@ export const achievements: Achievement[] = [
     sub: { en: "CUJAE 2026", es: "CUJAE 2026" },
   },
 ];
+

@@ -1,7 +1,7 @@
 "use client";
 import { useI18n } from "@/i18n/I18nProvider";
 import { profile } from "@/content/profile";
-import { mark } from "@/assets/cota.json";
+import cota from "@/assets/cota.json";
 import { TbArrowDown, TbDownload } from "react-icons/tb";
 export function Hero() {
   const { dict, locale } = useI18n(),
@@ -9,15 +9,13 @@ export function Hero() {
   return (
     <section className="wrap heroC">
       <div>
-        <div className="caption">
-          <i />
-          {dict.hero.badge}
-        </div>
         <h1>
-          {es ? "Ingeniería" : "Engineering"}
-          <br />
-          {es ? "con ritmo." : "with rhythm."}
+          Andy <br />
+          Clemente
         </h1>
+        <div className="rhythm">
+          {es ? "Ingeniería con ritmo." : "Engineering with rhythm."}
+        </div>
         <p>
           {es
             ? "Diseño y desarrollo aplicaciones, juegos y herramientas de IA."
@@ -65,13 +63,31 @@ export function Hero() {
         </defs>
         <rect width="600" height="460" fill="url(#dots)" />
         <g className="draft">
+          <g className="echoC">
+            {Array.from({ length: 12 }, (_, i) => (
+              <path
+                key={i}
+                transform={
+                  "translate(" +
+                  (62 + i * 2.9) +
+                  " " +
+                  (86 - i * 2.5) +
+                  ") scale(5.26)"
+                }
+                fill="none"
+                stroke="currentColor"
+                strokeWidth=".14"
+                d={cota.mark}
+              />
+            ))}
+          </g>
           <path
             d="M60 12V448M540 12V448M6 85H594M6 375H594"
             stroke="currentColor"
             opacity=".43"
           />
           <path
-            d={mark}
+            d={cota.mark}
             transform="translate(62 86) scale(5.26)"
             fill="currentColor"
             fillRule="evenodd"
