@@ -215,6 +215,7 @@ export function catalog(repos: Repo[]): Project[] {
     "DevisiStore",
     "La Hora Muerta",
     "Fogata",
+    "Tumbo",
     "Pliegue",
     "Seguringo",
     "Al Toque",
