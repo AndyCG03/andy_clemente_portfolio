@@ -2406,3 +2406,7 @@ html[data-booted] .loaderC {
 .projectModalMedia[data-project="Fogata"] {
   background: #fff;
 }
+.portfolioGrid .mediaC[data-project="Tumbo"],
+.projectModalMedia[data-project="Tumbo"] {
+  background: #fdf6ec;
+}

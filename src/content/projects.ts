@@ -154,6 +154,18 @@ export const projects: Project[] = [
     tags: ["Flutter", "Games", "Offline"],
   },
   {
+    name: "Tumbo",
+    image: { src: "/projects/tumbo.webp" },
+    categories: ["mobile", "tools"],
+    lang: "Dart",
+    privateSource: true,
+    desc: {
+      en: "A block puzzle with a twist: place pieces on an 8×8 board, then rotate it 90° so gravity drops the blocks into chain cascades. Daily challenge, endless mode and missions — a Flutter game for Android.",
+      es: "Un puzzle de bloques con giro: colocas piezas en un tablero de 8×8 y lo giras 90° para que la gravedad haga caer los bloques en cascadas en cadena. Reto diario, modo infinito y misiones — un juego en Flutter para Android.",
+    },
+    tags: ["Flutter", "Firebase", "Games"],
+  },
+  {
     repo: "qrfri",
     name: "QRfri",
     image: { src: "/projects/qrfri.webp", fit: "contain" },
