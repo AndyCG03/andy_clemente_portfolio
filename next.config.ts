@@ -15,7 +15,7 @@ const nextConfig: NextConfig = {
     return [
       {
         // Brand assets and the CV rarely change — let browsers/CDNs cache them.
-        source: "/:file(Logo.png|Icono.png|andy.jpg|Andy_Clemente_CV.pdf)",
+        source: "/:file(Logo.png|Icono.png|og-es.jpg|og-en.jpg|Andy_Clemente_Cota.pdf|Andy_Clemente_CV_ES.pdf)",
         headers: [{ key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=86400" }],
       },
       {

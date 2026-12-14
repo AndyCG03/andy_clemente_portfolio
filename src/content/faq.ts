@@ -40,15 +40,15 @@ export const faq: FaqCategory[] = [
       {
         q: { en: "What are his flagship projects?", es: "¿Cuáles son sus proyectos estrella?" },
         a: {
-          en: "Kursaly, Reyssi Travels, DevisiStore, BotForger, La Hora Muerta, Assists (his undergraduate thesis at CUJAE), Ritmografía and Zafra.",
-          es: "Kursaly, Reyssi Travels, DevisiStore, BotForger, La Hora Muerta, Assists (su tesis de grado en la CUJAE), Ritmografía y Zafra.",
+          en: "Kursaly (his SaaS for online academies), Reyssi Travels, BotForger, Assists (his undergraduate thesis at CUJAE), Ritmografía (the typing app he founded) and Zafra. The full catalogue has 36 projects at andyclemente.com/projects.",
+          es: "Kursaly (su SaaS de academias en línea), Reyssi Travels, BotForger, Assists (su tesis de grado en la CUJAE), Ritmografía (la app de mecanografía que fundó) y Zafra. El catálogo completo tiene 36 proyectos en andyclemente.com/es/proyectos.",
         },
       },
       {
         q: { en: "Where can I see his code?", es: "¿Dónde puedo ver su código?" },
         a: {
-          en: `All public work lives on GitHub: ${profile.socials.github}. You can also try devisistore live at devisistore.devisisoft.com.`,
-          es: `Todo su trabajo público está en GitHub: ${profile.socials.github}. También puedes probar devisistore en vivo en devisistore.devisisoft.com.`,
+          en: `All public work lives on GitHub: ${profile.socials.github}. Live products include kursaly.com and ritmografia.com.`,
+          es: `Todo su trabajo público está en GitHub: ${profile.socials.github}. Entre sus productos en vivo están kursaly.com y ritmografia.com.`,
         },
       },
     ],
@@ -67,8 +67,8 @@ export const faq: FaqCategory[] = [
       {
         q: { en: "Does he know Flutter?", es: "¿Sabe Flutter?" },
         a: {
-          en: "Very well — Flutter is his main mobile tool. He has shipped apps like al_toque_app, QRfri, Comprimimus, Zafra and Fogata, for both mobile and desktop.",
-          es: "Muy bien — Flutter es su herramienta principal en mobile. Ha publicado apps como al_toque_app, QRfri, Comprimimus, Zafra y Fogata, para móvil y escritorio.",
+          en: "Very well — Flutter is his main mobile tool. He has shipped apps like Ritmografía (desktop, Microsoft Store and Linux), al_toque_app, QRfri, Comprimimus, Zafra and Fogata.",
+          es: "Muy bien — Flutter es su herramienta principal en mobile. Ha publicado apps como Ritmografía (escritorio, en Microsoft Store y Linux), al_toque_app, QRfri, Comprimimus, Zafra y Fogata.",
         },
       },
     ],
@@ -91,6 +91,13 @@ export const faq: FaqCategory[] = [
           es: "Se graduó de la CUJAE en 2026 con índice 4.51, Certificado de Excelencia en IA (177 créditos, 2052 horas), Premio al Mérito Científico y la distinción de Estudiante Integral de la Facultad.",
         },
       },
+      {
+        q: { en: "What certifications does he have?", es: "¿Qué certificaciones tiene?" },
+        a: {
+          en: "Besides his degree and the CUJAE Certificate of Excellence in AI: EF SET English B1 (49/100), Google Practical AI for Marketing (Santander Open Academy), SEO for AI and Google (BIG school), LinkedIn Learning courses on generative-AI ethics and business English, and Canva's Working better with AI and Teaching fundamentals.",
+          es: "Además del título y el Certificado de Excelencia en IA de la CUJAE: EF SET de inglés B1 (49/100), Google IA Práctica para Marketing (Santander Open Academy), SEO para IA y Google (BIG school), cursos de LinkedIn Learning sobre ética en IA generativa e inglés de negocios, y Trabajar mejor con IA y Fundamentos para docentes de Canva.",
+        },
+      },
     ],
   },
   {
@@ -100,8 +107,8 @@ export const faq: FaqCategory[] = [
       {
         q: { en: "How can I reach Andy?", es: "¿Cómo contacto a Andy?" },
         a: {
-          en: `Email ${profile.email}, phone ${profile.phone}, or LinkedIn (/in/andy-clemente-gago).`,
-          es: `Email ${profile.email}, teléfono ${profile.phone} o LinkedIn (/in/andy-clemente-gago).`,
+          en: `Email ${profile.email}, phone ${profile.phone}, or LinkedIn (/in/andy-clemente-gago). His CV is downloadable at andyclemente.com.`,
+          es: `Email ${profile.email}, teléfono ${profile.phone} o LinkedIn (/in/andy-clemente-gago). Su CV se descarga en andyclemente.com.`,
         },
       },
       {

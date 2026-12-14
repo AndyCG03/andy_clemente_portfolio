@@ -6,6 +6,7 @@ import { TbArrowUpRight, TbArrowLeft, TbPlus, TbSearch } from "react-icons/tb";
 import { projectCategories, type Project } from "@/content/projects";
 import { profile } from "@/content/profile";
 import { useI18n } from "@/i18n/I18nProvider";
+import { ProjectModal } from "./ProjectModal";
 const Readme = dynamic(
   () => import("./ReadmeModal").then((m) => m.ReadmeModal),
   { ssr: false },
@@ -31,6 +32,8 @@ export function Projects({
   const [query, search] = useState("");
   const [detail, show] = useState<Project | null>(null);
   const close = useCallback(() => show(null), []);
+  const [opened, openProject] = useState<Project | null>(null);
+  const closeProject = useCallback(() => openProject(null), []);
   const visible = items.filter(
     (p) =>
       (filter === "all" || p.categories.includes(filter)) &&
@@ -95,14 +98,18 @@ export function Projects({
       )}
       <div className="portfolioGrid">
         {visible.map((p) => (
-          <details
-            name="portfolio"
+          <article
             className="project"
             key={[filter, query, p.repo || p.name].join("/")}
           >
-            <summary>
+            <button
+              type="button"
+              className="projectCard"
+              aria-haspopup="dialog"
+              onClick={() => openProject(p)}
+            >
               {p.image ? (
-                <div className="mediaC" data-project={p.name}>
+                <span className="mediaC" data-project={p.name}>
                   <Image
                     src={p.image.src}
                     alt=""
@@ -128,9 +135,9 @@ export function Projects({
                       CUJAE · {es ? "Tesis de grado" : "Undergraduate thesis"}
                     </span>
                   )}
-                </div>
+                </span>
               ) : (
-                <div className="mediaC technical" aria-hidden>
+                <span className="mediaC technical" aria-hidden>
                   <svg viewBox="0 0 500 275">
                     {Array.from({ length: 30 }, (_, i) => (
                       <ellipse
@@ -150,7 +157,7 @@ export function Projects({
                       />
                     ))}
                   </svg>
-                </div>
+                </span>
               )}
               <strong>{p.name}</strong>
               <span>
@@ -164,40 +171,10 @@ export function Projects({
                 {p.tags.slice(0, 2).join(" · ") || p.lang}
                 {!!p.stars && "  ☆ " + p.stars}
               </small>
-              <TbPlus />
-            </summary>
-            <div className="info">
-              <div>
-                <p>{l(p.desc)}</p>
-                <small>{p.tags.join(" · ")}</small>
-                <div className="actions">
-                  {p.repo && !p.privateSource && (
-                    <>
-                      <button onClick={() => show(p)}>{d.readme}</button>
-                      <a
-                        href={profile.socials.github + "/" + p.repo}
-                        target="_blank"
-                        rel="noreferrer"
-                      >
-                        {d.code} ↗
-                      </a>
-                    </>
-                  )}
-                  {p.privateSource && <small>{d.private}</small>}
-                  {p.extra && (
-                    <a href={p.extra.href} target="_blank" rel="noreferrer">
-                      {l(p.extra.label)} ↗
-                    </a>
-                  )}
-                  {p.live && (
-                    <a href={p.live} target="_blank" rel="noreferrer">
-                      {d.live} ↗
-                    </a>
-                  )}
-                </div>
-              </div>
-            </div>
-          </details>
+              <span className="projectExcerpt">{l(p.desc)}</span>
+              <TbPlus aria-hidden />
+            </button>
+          </article>
         ))}
       </div>
       {!visible.length && (
@@ -227,6 +204,7 @@ export function Projects({
           {d.all} ↗
         </a>
       )}
+      <ProjectModal project={opened} onClose={closeProject} onReadme={show} />
       {detail && (
         <Readme repo={detail.repo ?? null} name={detail.name} onClose={close} />
       )}
