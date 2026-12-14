@@ -35,7 +35,7 @@ export function Profile() {
           <p>
             {es ? "Español nativo · Inglés B1" : "Native Spanish · English B1"}
           </p>
-          <a className="pill" href={p.cv} download>
+          <a className="pill" href={l(p.cv)} download>
             {dict.hero.ctaCv} ↓
           </a>
         </div>

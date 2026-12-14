@@ -4,6 +4,14 @@ import type { CSSProperties } from "react";
 import { useI18n } from "@/i18n/I18nProvider";
 import { profile } from "@/content/profile";
 import { TbArrowDown, TbDownload } from "react-icons/tb";
+import { FaGithub, FaInstagram, FaLinkedin, FaXTwitter } from "react-icons/fa6";
+
+const socials = [
+  { href: profile.socials.github, label: "GitHub", icon: FaGithub },
+  { href: profile.socials.linkedin, label: "LinkedIn", icon: FaLinkedin },
+  { href: profile.socials.x, label: "X", icon: FaXTwitter },
+  { href: profile.socials.instagram, label: "Instagram", icon: FaInstagram },
+];
 
 const d = (i: number) => ({ "--i": i }) as CSSProperties;
 
@@ -39,11 +47,20 @@ export function Hero() {
             {es ? "Ver proyectos" : "View projects"}
             <TbArrowDown />
           </a>
-          <a download href={profile.cv}>
+          <a download href={l(profile.cv)}>
             {dict.hero.ctaCv}
             <TbDownload />
           </a>
         </div>
+        <ul className="heroSocial heroIn" style={d(6)} aria-label={es ? "Redes sociales" : "Social profiles"}>
+          {socials.map(({ href, label, icon: Icon }) => (
+            <li key={label}>
+              <a href={href} target="_blank" rel="noopener noreferrer me" aria-label={label} title={label}>
+                <Icon aria-hidden />
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
       <figure className="heroPhoto">
         <Image

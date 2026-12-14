@@ -5,6 +5,7 @@ import {catalog} from "@/lib/github";
 import snapshot from "@/content/public-repos.json";
 const projects=catalog(snapshot);
 import { skillGroups } from "@/content/skills";
+import { certifications } from "@/content/certifications";
 
 /**
  * Builds the assistant's system prompt from the same content the page renders,
@@ -19,6 +20,11 @@ export function buildSystemPrompt(): string {
     .join("\n");
   const skills = skillGroups.map((g) => `- ${g.title.es}: ${g.skills.map((s) => s.name).join(", ")}`).join("\n");
   const awards = achievements.map((a) => `- ${a.title.es} — ${a.sub.es}`).join("\n");
+  const now = experiences
+    .filter((e) => e.current)
+    .map((e) => `${e.role.es} en ${e.company}`)
+    .join(" y ");
+  const certs = certifications.map((c) => `- ${c.title.es} — ${c.issuer.es}`).join("\n");
 
   return `Eres el asistente virtual del portafolio de ${profile.name}. Tu ÚNICA función es responder preguntas sobre Andy basándote ESTRICTAMENTE en la información de abajo.
 
@@ -34,7 +40,10 @@ export function buildSystemPrompt(): string {
 - Ubicación: ${profile.location.city}, ${profile.location.country}
 - Rol: ${profile.role.es}
 - Email: ${profile.email} · Teléfono: ${profile.phone}
-- GitHub: ${profile.socials.github} · LinkedIn: ${profile.socials.linkedin}
+- Sitio: https://andyclemente.com (CV: https://andyclemente.com${profile.cv.es} en español, https://andyclemente.com${profile.cv.en} en inglés) · Catálogo: https://andyclemente.com/es/proyectos
+- GitHub: ${profile.socials.github} · LinkedIn: ${profile.socials.linkedin} · X: ${profile.socials.x} · Instagram: ${profile.socials.instagram}
+- ACTUALMENTE (desde oct 2026): ${now}. Devisi fue su emprendimiento de ago 2025 a ago 2026: no digas que sigue en Devisi.
+- Cifras: más de 10 soluciones en producción, ${projects.length} proyectos en el portafolio, ${snapshot.length}+ repositorios públicos en GitHub.
 - Idiomas: español (nativo), inglés (B1)
 - Disponibilidad: abierto a freelance, colaboraciones y empleo.
 
@@ -48,6 +57,9 @@ ${exp}
 
 ## PROYECTOS
 ${proj}
+
+## CERTIFICACIONES
+${certs}
 
 ## HABILIDADES
 ${skills}

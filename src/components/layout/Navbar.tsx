@@ -1,6 +1,6 @@
 "use client";
 import { useState, useEffect } from "react";
-import { TbSun, TbMoon, TbMenu, TbX, TbArrowUpRight } from "react-icons/tb";
+import { TbSun, TbMoon, TbMenu, TbX, TbArrowRight } from "react-icons/tb";
 import { useI18n } from "@/i18n/I18nProvider";
 import { useScrollSpy } from "@/hooks/useScrollSpy";
 import cota from "@/assets/cota.json";
@@ -66,7 +66,7 @@ export function Navbar({ archive }: { archive: boolean }) {
               onClick={() => set(false)}
             >
               {dict.nav[id]}
-              {id === "contact" && <TbArrowUpRight />}
+              <TbArrowRight className="navArrow" aria-hidden />
             </a>
           ))}
         </div>
