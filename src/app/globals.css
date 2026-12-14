@@ -524,7 +524,7 @@ summary {
     transform: translate(var(--dx, 0), var(--dy, 0));
     transition: transform 0.65s cubic-bezier(0.2, 0.7, 0.3, 1);
   }
-  .project .projectCard svg {
+  .project .projectCard > svg {
     transition: transform 0.35s;
   }
 }
@@ -569,10 +569,10 @@ summary {
   line-height: 1.18;
   overflow-wrap: anywhere;
 }
-.project .projectCard span {
+.project .projectCard > .catC {
   font-size: 17px;
 }
-.project .projectCard svg {
+.project .projectCard > svg {
   font-size: 25px;
 }
 .project[open] summary svg {
@@ -788,11 +788,11 @@ summary {
     gap: 5px;
     padding: 19px 0;
   }
-  .project .projectCard span {
+  .project .projectCard > .catC {
     font-size: 14px;
     color: var(--quiet);
   }
-  .project .projectCard svg {
+  .project .projectCard > svg {
     grid-column: 2;
     grid-row: 1/3;
   }
@@ -894,7 +894,7 @@ summary {
   grid-column: 1;
   grid-row: 2;
 }
-.portfolioGrid .projectCard > span {
+.portfolioGrid .projectCard > .catC {
   grid-column: 2;
   grid-row: 2;
   font-size: 14px;
@@ -1014,7 +1014,7 @@ summary {
   .railHead h2 {
     font-size: 30px;
   }
-  .portfolioGrid .projectCard > span {
+  .portfolioGrid .projectCard > .catC {
     font-size: 12px;
   }
   .portfolioGrid .projectCard {
@@ -1253,7 +1253,7 @@ summary {
 .documentC img{height:215px;width:100%;object-fit:contain}
 .assistantTrigger{width:44px;height:44px;box-shadow:none;border:1px solid var(--line);background:var(--color-ink-900);color:var(--color-fg)}
 .assistantTrigger b{font-size:14px;font-weight:550;letter-spacing:-.04em}
-@media(max-width:490px){.portfolioGrid .projectCard strong{font-size:19px}.portfolioGrid .projectCard>span{max-width:80px}}
+@media(max-width:490px){.portfolioGrid .projectCard strong{font-size:19px}.portfolioGrid .projectCard>.catC{max-width:80px}}
 
 /* ───────────────── Hero: full-height, photo, staged entrance ───────────────── */
 .srOnly {
@@ -2388,4 +2388,17 @@ html[data-booted] .loaderC {
   .projectModalBody {
     padding-bottom: max(22px, env(safe-area-inset-bottom));
   }
+}
+
+/* Card media always spans the full card width */
+.portfolioGrid .projectCard > .mediaC {
+  grid-column: 1/-1;
+  grid-row: 1;
+  width: 100%;
+  max-width: none;
+}
+.portfolioGrid .projectCard > .catC {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }

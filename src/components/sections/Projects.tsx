@@ -160,7 +160,7 @@ export function Projects({
                 </span>
               )}
               <strong>{p.name}</strong>
-              <span>
+              <span className="catC">
                 {p.name === "Assists"
                   ? es
                     ? "Tesis de grado"

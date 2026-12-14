@@ -77,9 +77,6 @@ export function Hero() {
           sizes="(max-width:760px) 82vw, 36vw"
         />
       </figure>
-      <a href="#projects" className="heroScroll" aria-label={es ? "Bajar a proyectos" : "Scroll to projects"}>
-        <span />
-      </a>
     </section>
   );
 }
