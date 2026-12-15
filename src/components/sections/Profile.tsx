@@ -4,7 +4,7 @@ import { Rail } from "./Rail";
 import Image from "next/image";
 import { useState } from "react";
 import { profile as p } from "@/content/profile";
-import { education, experiences } from "@/content/experience";
+import { aiCertificate, education, experiences } from "@/content/experience";
 import { Degrees } from "./Degrees";
 import { Honors } from "./Honors";
 import { skillGroups } from "@/content/skills";
@@ -77,6 +77,20 @@ export function Profile() {
             <p>{es
               ? "Quería que cada academia pudiera vender sus cursos con su propia marca. Separé el acceso a los datos de cada institución en PostgreSQL e integré los pagos con Mercado Pago y las clases en video con Bunny Stream."
               : "I wanted each academy to sell courses under its own brand. I isolated each institution’s data using PostgreSQL access policies and integrated Mercado Pago for payments and Bunny Stream for video lessons."}</p>
+            <dl className="gradesC">
+              {(es
+                ? [["8 semanas", "Del primer commit a kursaly.com en línea"], ["4 idiomas", "Español, inglés, francés e italiano"], ["400+", "Pruebas automatizadas"]]
+                : [["8 weeks", "From first commit to kursaly.com live"], ["4 languages", "Spanish, English, French and Italian"], ["400+", "Automated tests"]]
+              ).map(([value, label]) => (
+                <div key={label}>
+                  <dt>{label}</dt>
+                  <dd>{value}</dd>
+                </div>
+              ))}
+            </dl>
+            <a className="inline-flex min-h-11 items-center underline underline-offset-4" href="https://kursaly.com" target="_blank" rel="noreferrer">
+              {es ? "Ver Kursaly" : "Visit Kursaly"} ↗
+            </a>
           </div>
         </article>
         <div className="actions">
@@ -115,6 +129,10 @@ export function Profile() {
                   <dt>{es ? "Defensa de tesis" : "Thesis defense"}</dt>
                   <dd>5 / 5</dd>
                 </div>
+                <div>
+                  <dt>{es ? "Créditos en IA" : "AI credits"}</dt>
+                  <dd>{aiCertificate.credits}</dd>
+                </div>
               </dl>
               <p>{l(education.thesis)}</p>
             </div>
@@ -135,8 +153,8 @@ export function Profile() {
               {es ? "Graduación · CUJAE, La Habana · 2026" : "Graduation · CUJAE, Havana · 2026"}
             </figcaption>
           </figure>
+          <Degrees />
         </div>
-        <Degrees />
         <Rail titleId="certifications" title={es ? "Cursos y certificaciones" : "Courses and certificates"}>
           {courses.map((c) => (
             <article key={c.id}>

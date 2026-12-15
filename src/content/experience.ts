@@ -13,7 +13,7 @@ export const experiences: Experience[] = [
   {
     company: "Estudio digital",
     current: true,
-    period: { en: "October — Present", es: "Octubre — Actualidad" },
+    period: { en: "Oct 2026 — Present", es: "Oct 2026 — Actualidad" },
     role: { en: "Full Stack Developer & Digital Strategist", es: "Desarrollador Full Stack y Estratega Digital" },
     desc: {
       es: "Trabajo en un estudio donde se desarrolla software y se gestiona la presencia digital de más de diez negocios. Desarrollo plataformas SaaS como Kursaly y Extinguía, y gestiono los despliegues en infraestructura propia.",

@@ -35,7 +35,7 @@ export function Honors() {
     <>
       <h2 style={{ marginTop: 72 }} id="honors">{dict.experience.awards}</h2>
       <ul id="honors-list" aria-labelledby="honors">
-        {entries.slice(0, expanded ? entries.length : 5).map(({title, detail, files}) => (
+        {entries.slice(0, expanded ? entries.length : 6).map(({title, detail, files}) => (
           <li key={title}>
             <article>
               <strong>{title}</strong>

@@ -22,7 +22,7 @@ export function Hero() {
     <section className="wrap heroC" aria-labelledby="hero-title">
       <div className="heroText">
         <p className="caption heroIn" style={d(0)}>
-          {es ? "Ingeniero informático · especializado en IA" : "Software engineer · specialized in AI"}
+          {es ? "Ingeniería con ritmo" : "Engineering with rhythm"}
         </p>
         <h1 id="hero-title">
           <span className="heroLine">
@@ -34,12 +34,12 @@ export function Hero() {
           <span className="srOnly"> Gago — {l(profile.role)}</span>
         </h1>
         <div className="rhythm heroIn" style={d(3)}>
-          {es ? "Ingeniería con ritmo." : "Engineering with rhythm."}
+          {es ? "Desarrollador full stack y de IA" : "Full stack and AI developer"}
         </div>
         <p className="heroIn" style={d(4)}>
           {es
-            ? "Diseño y desarrollo aplicaciones, juegos y herramientas de IA."
-            : "I design and build apps, games and AI tools."}
+            ? "Soy ingeniero informático. Diseño y desarrollo aplicaciones, juegos y herramientas de IA."
+            : "I’m a software engineer. I design and build apps, games and AI tools."}
         </p>
         <div className="actions heroIn" style={d(5)}>
           <a className="pill" href="#projects">
