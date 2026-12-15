@@ -2,12 +2,12 @@ import { sisem } from "@/content/sisem";
 
 const demos: Record<string, string> = {
   Asteroid: "https://darylllorenzo.github.io/asteroid-landing/",
-  "premium-detailing": "https://premium-detailing-seven.vercel.app",
-  ena_beauty__salon: "https://ena-beauty-salon.vercel.app",
+  "premium-detailing": "https://www.premiumdetailwork.com",
+  ena_beauty__salon: "https://www.enasbeautysalon.com",
   "seguringo-releases": sisem.app,
   "ritmografia-releases": "https://www.ritmografia.com",
   "the-king-professional-welding":
-    "https://the-king-professional-welding.vercel.app",
+    "https://www.kingprofessionalwelding.com",
 };
 import evidence from "@/content/evidence.json";
 import "server-only";

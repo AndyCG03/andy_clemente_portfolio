@@ -12,7 +12,7 @@ export const profile = {
   phone: "+52 55 7915 7685",
   phoneHref: "tel:+525579157685",
   location: { city: "CDMX", country: "México" },
-  cv: { en: "/Andy_Clemente_Cota.pdf", es: "/Andy_Clemente_CV_ES.pdf" } satisfies Localized,
+  cv: { en: "/Andy_Clemente_CV.pdf?v=2", es: "/Andy_Clemente_CV_ES.pdf?v=2" } satisfies Localized,
   photo: "/retrato.png",
   role: {
     en: "Software Engineer & AI Developer",
