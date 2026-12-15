@@ -2468,8 +2468,12 @@ html[data-booted] .loaderC {
 
 
 /* ───────────────── Degrees: five documents in one justified row, viewer on phones ───────────────── */
+.eduC {
+  margin-bottom: clamp(64px, 8vw, 120px);
+}
 .degrees {
-  margin: clamp(40px, 5vw, 72px) 0 clamp(64px, 8vw, 120px);
+  grid-column: 1/-1;
+  min-width: 0;
 }
 .degrees > h3 {
   margin-bottom: 28px;
@@ -2551,6 +2555,41 @@ html[data-booted] .loaderC {
 .degreeViewer {
   display: none;
 }
+/* Wide screens: the documents sit under the degree and fill the height of the photo. */
+@media (min-width: 1100px) {
+  .eduC {
+    grid-template-rows: auto 1fr;
+    row-gap: 20px;
+  }
+  .eduC > .eduPhoto {
+    grid-area: 1/2/3/3;
+  }
+  .eduC > .degrees {
+    grid-area: 2/1/3/2;
+    align-self: end;
+  }
+  .degrees > h3 {
+    margin-bottom: 18px;
+    font-size: 24px;
+  }
+  .degreeRow {
+    gap: 14px;
+  }
+  .degreeRow a {
+    margin-bottom: 10px;
+  }
+  .degreeRow strong {
+    font-size: 13px;
+  }
+  .degreeRow small {
+    display: none;
+  }
+  .degreeRow a:hover,
+  .degreeRow a:focus-visible {
+    transform: scale(2.3);
+    border-radius: 4px;
+  }
+}
 @media (max-width: 760px) {
   .degreeRow {
     display: none;
@@ -2596,5 +2635,21 @@ html[data-booted] .loaderC {
     width: 100%;
     height: 100%;
     object-fit: cover;
+  }
+}
+
+/* Awards in two columns; each one stacks its title over the detail. */
+@media (min-width: 761px) {
+  #honors-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(28px, 5vw, 80px);
+    margin-bottom: 36px;
+  }
+  #honors-list article {
+    grid-template-columns: 1fr;
+    gap: 2px;
+    height: 100%;
+    align-content: start;
   }
 }
