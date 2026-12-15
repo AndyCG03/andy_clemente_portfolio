@@ -13,8 +13,8 @@ export const faq: FaqCategory[] = [
       {
         q: { en: "What is Andy doing right now?", es: "¿A qué se dedica Andy ahora?" },
         a: {
-          en: "Since October 2026, Andy has led a digital studio as a full stack developer and digital strategist. He also is the founder and CEO of Ritmografía, a free app to learn typing to the beat of music (ritmografia.com). Before that he co-founded Devisi (2025–2026) and led a RAG-based virtual-assistant platform at eti_tecnologías.",
-          es: "Desde octubre de 2026, Andy dirige un estudio digital como desarrollador full stack y estratega digital. También es fundador y CEO de Ritmografía, una app gratuita para aprender mecanografía al ritmo de la música (ritmografia.com). Antes co-fundó Devisi (2025–2026) y lideró una plataforma de asistentes virtuales con RAG en eti_tecnologías.",
+          en: "Since October 2026, Andy has worked at a digital studio as a full stack developer and digital strategist. He also is the founder and CEO of Ritmografía, a free app to learn typing to the beat of music (ritmografia.com). Before that he co-founded Devisi (2025–2026) and led a RAG-based virtual-assistant platform at eti_tecnologías.",
+          es: "Desde octubre de 2026, Andy trabaja en un estudio digital como desarrollador full stack y estratega digital. También es fundador y CEO de Ritmografía, una app gratuita para aprender mecanografía al ritmo de la música (ritmografia.com). Antes co-fundó Devisi (2025–2026) y lideró una plataforma de asistentes virtuales con RAG en eti_tecnologías.",
         },
       },
       {
