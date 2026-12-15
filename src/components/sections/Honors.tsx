@@ -28,7 +28,7 @@ export function Honors() {
     detail: es ? spanish : english, files,
   }));
   for (const a of achievements) {
-    if (["book","megaphone","globe"].includes(a.icon))
+    if (["book","globe"].includes(a.icon))
       entries.push({title:l(a.title), detail:a.icon === "globe" ? "CNCEC · AVANCODE" : l(a.sub), files:[]});
   }
   return (

@@ -1,4 +1,5 @@
 import type { Localized } from "@/i18n/types";
+import { sisem } from "./sisem";
 
 export const projectCategories = [
   "all",
@@ -75,11 +76,11 @@ export const projects: Project[] = [
     repo: "Trabajo_de_diploma-Andy_Clemente",
     name: "Assists",
     categories: ["ai"],
-    lang: "TeX",
+    lang: "FastAPI",
     featured: true,
     desc: {
-      en: "I built Assists for my undergraduate thesis in software engineering at CUJAE. Teams can create assistants, upload documents and retrieve relevant passages to answer questions using RAG.",
-      es: "Desarrollé Assists como tesis de grado en Ingeniería Informática en la CUJAE. La plataforma permite crear asistentes, cargar documentos y buscar los fragmentos relevantes para responder cada consulta mediante RAG.",
+      en: "For my thesis at CUJAE, I built Assists so teams can query their own documents. Retrieval and answer generation run locally, without external AI services.",
+      es: "Para mi tesis en la CUJAE desarrollé Assists. Permite consultar documentos propios con IA. Tanto la búsqueda como la generación de respuestas se ejecutan en local, sin depender de servicios externos.",
     },
     tags: ["RAG", "FastAPI", "ChromaDB", "LLM"],
   },
@@ -111,14 +112,27 @@ export const projects: Project[] = [
   },
   {
     name: "SISEM",
-    live: "https://sisem.com.mx",
+    live: sisem.site,
+    featured: true,
     image: { src: "/projects/site-sisem.jpg" },
     categories: ["web"],
     lang: "Web",
-    tags: ["E-commerce", "ES / EN"],
+    tags: ["E-commerce", "Seguringo", "ES / EN"],
     desc: {
-      es: "Desarrollé el sitio en español e inglés de SISEM. Las empresas pueden explorar cursos de seguridad industrial, solicitar una cotización y acceder a la tienda de equipos.",
-      en: "I built SISEM’s website in Spanish and English. Companies can browse industrial safety courses, request a quote and visit the equipment store.",
+      es: "Para SISEM desarrollé tres formas de acercar la seguridad industrial a las empresas. El sitio presenta los servicios, la tienda reúne pedidos para cotizar y Seguringo permite practicar desde el móvil.",
+      en: "I built three tools for SISEM. Companies can explore industrial safety services on the website, request a quote through the store and practice safety skills on mobile with Seguringo.",
+    },
+  },
+  {
+    name: "Tienda SISEM",
+    live: sisem.store,
+    image: { src: "/projects/tienda-sisem.webp" },
+    categories: ["web"],
+    lang: "E-commerce",
+    tags: ["ES / EN", "SISEM"],
+    desc: {
+      es: "Desarrollé una tienda bilingüe con panel de administración. El cliente puede reunir varios equipos en una sola solicitud de cotización. Separé la lógica de venta del almacenamiento para poder cambiar de base de datos.",
+      en: "I built a bilingual store with an admin panel. Buyers can group multiple products into a single quote request. I kept sales logic separate from storage so the database can be replaced independently.",
     },
   },
   {

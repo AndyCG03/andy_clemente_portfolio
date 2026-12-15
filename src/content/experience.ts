@@ -146,7 +146,7 @@ export const achievements: Achievement[] = [
   },
   {
     icon: "megaphone",
-    title: { en: "Vanguard in Communication & Research", es: "Vanguardia en Comunicación e Investigación" },
-    sub: { en: "CUJAE 2026", es: "CUJAE 2026" },
+    title: { en: "Excellence in Communication", es: "Vanguardia de Comunicación" },
+    sub: { en: "FEU · CUJAE · 2024–2025", es: "FEU · CUJAE · 2024–2025" },
   },
 ];

@@ -40,8 +40,8 @@ export const faq: FaqCategory[] = [
       {
         q: { en: "What are his flagship projects?", es: "¿Cuáles son sus proyectos estrella?" },
         a: {
-          en: "Kursaly (his SaaS for online academies), Reyssi Travels, BotForger, Assists (his undergraduate thesis at CUJAE), Ritmografía (the typing app he founded) and Zafra. The full catalogue has 35+ projects at andyclemente.com/projects.",
-          es: "Kursaly (su SaaS de academias en línea), Reyssi Travels, BotForger, Assists (su tesis de grado en la CUJAE), Ritmografía (la app de mecanografía que fundó) y Zafra. El catálogo completo tiene más de 35 proyectos en andyclemente.com/es/proyectos.",
+          en: "Kursaly, Reyssi Travels, BotForger, SISEM (website, store and Seguringo), Assists (his fully local AI thesis at CUJAE) and Ritmografía. The full catalogue has 35+ projects at andyclemente.com/projects.",
+          es: "Kursaly, Reyssi Travels, BotForger, SISEM (sitio, tienda y Seguringo), Assists (su tesis de IA local en la CUJAE) y Ritmografía. El catálogo completo tiene más de 35 proyectos en andyclemente.com/es/proyectos.",
         },
       },
       {

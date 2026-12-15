@@ -2,9 +2,9 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Andy Clemente — Software Engineer & AI Developer",
+    name: "Andy Clemente Gago — Software Engineer & AI Developer",
     short_name: "Andy Clemente",
-    description: "Portfolio of Andy Clemente Gago: AI systems, Flutter apps and fullstack products from Mexico City.",
+    description: "Portfolio of Andy Clemente Gago: AI systems, Flutter apps and fullstack products.",
     start_url: "/",
     display: "standalone",
     background_color: "#000000",

@@ -11,7 +11,7 @@ export type Certification = {
 
 const same = (s: string): Localized => ({ es: s, en: s });
 
-export const certifications: Certification[] = [
+export const graduation: Certification[] = [
   {
     id: "titulo",
     title: { es: "Título de Ingeniero Informático", en: "B.Sc. in Software Engineering" },
@@ -20,7 +20,7 @@ export const certifications: Certification[] = [
   },
   {
     id: "ia",
-    title: { es: "Certificado de Excelencia en Inteligencia Artificial", en: "Certificate of Excellence in Artificial Intelligence" },
+    title: { es: "Certificado en Inteligencia Artificial", en: "Certificate in Artificial Intelligence" },
     issuer: { es: "CUJAE · 177 créditos · 2052 horas", en: "CUJAE · 177 credits · 2,052 hours" },
     image: { src: "/cujae/ia.jpg", width: 540, height: 800 },
   },
@@ -36,6 +36,15 @@ export const certifications: Certification[] = [
     issuer: same("CUJAE · 2026"),
     image: { src: "/cujae/integralidad.jpg", width: 370, height: 480 },
   },
+  {
+    id: "vanguardia",
+    title: { es: "Vanguardia de Comunicación", en: "Excellence in Communication" },
+    issuer: same("FEU · CUJAE · 2024–2025"),
+    image: { src: "/cujae/vanguardia.webp", width: 1200, height: 849 },
+  },
+];
+
+export const courses: Certification[] = [
   {
     id: "linkedin-etica",
     title: same("Ética en la era de la inteligencia artificial generativa"),
@@ -80,3 +89,5 @@ export const certifications: Certification[] = [
     image: { src: "/certs/big-seo.webp", width: 900, height: 725 },
   },
 ];
+
+export const certifications = [...graduation, ...courses];

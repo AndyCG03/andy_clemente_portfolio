@@ -1,8 +1,10 @@
+import { sisem } from "@/content/sisem";
+
 const demos: Record<string, string> = {
   Asteroid: "https://darylllorenzo.github.io/asteroid-landing/",
   "premium-detailing": "https://premium-detailing-seven.vercel.app",
   ena_beauty__salon: "https://ena-beauty-salon.vercel.app",
-  "seguringo-releases": "https://seguringo.sisem.com.mx",
+  "seguringo-releases": sisem.app,
   "ritmografia-releases": "https://www.ritmografia.com",
   "the-king-professional-welding":
     "https://the-king-professional-welding.vercel.app",
@@ -78,8 +80,8 @@ const extra: Record<string, [string, ProjectCategory, string, string]> = {
   "seguringo-releases": [
     "Seguringo",
     "mobile",
-    "Aprendizaje de normas de seguridad industrial en Android.",
-    "Learn industrial safety standards on Android.",
+    "Desarrollé Seguringo para SISEM, una aplicación para practicar normas de seguridad industrial desde el móvil.",
+    "I built Seguringo for SISEM so workers can practice industrial safety standards on their phones.",
   ],
   ritmia: [
     "Ritmia",
@@ -175,6 +177,7 @@ export function catalog(repos: Repo[]): Project[] {
       return {
         name,
         repo: r.name,
+        ...(r.name === "seguringo-releases" && { image: { src: "/projects/seguringo-sisem.webp" } }),
         lang: r.language || "GitHub",
         categories: [category],
         desc: { es, en },
@@ -200,10 +203,12 @@ export function catalog(repos: Repo[]): Project[] {
     "Kursaly",
     "Reyssi Travels",
     "BotForger",
+    "SISEM",
     "Assists",
     "Ritmografía",
     "Triaptic",
-    "SISEM",
+    "Tienda SISEM",
+    "Seguringo",
     "Zafra",
     "Mezia",
     "AI API Service",
@@ -219,7 +224,6 @@ export function catalog(repos: Repo[]): Project[] {
     "Fogata",
     "Tumbo",
     "Pliegue",
-    "Seguringo",
     "Al Toque",
     "Hoy Circula MX",
     "Smart Task",

@@ -1,4 +1,5 @@
 "use client";
+import { SisemLinks } from "./SisemLinks";
 import { Rail } from "./Rail";
 import Image from "next/image";
 import { useState } from "react";
@@ -6,7 +7,7 @@ import { profile as p } from "@/content/profile";
 import { education, experiences } from "@/content/experience";
 import { Honors } from "./Honors";
 import { skillGroups } from "@/content/skills";
-import { certifications } from "@/content/certifications";
+import { graduation, courses } from "@/content/certifications";
 import { CotaMark } from "@/components/ui/CotaMark";
 import { useI18n } from "@/i18n/I18nProvider";
 import { TbCopy, TbCheck } from "react-icons/tb";
@@ -41,6 +42,55 @@ export function Profile() {
           </a>
         </div>
         <CotaMark className="aboutMark" />
+      </section>
+      <section className="wrap blockC" id="hitos" aria-labelledby="milestones-title">
+        <h2 id="milestones-title">{es ? "Hitos de producto" : "Product milestones"}</h2>
+        <p className="mb-10 max-w-2xl text-xl leading-relaxed">
+          {es
+            ? "Dirigir un estudio que trabaja con más de diez negocios me ha enseñado a preguntar primero dónde se traba el trabajo. A veces basta con leer un QR. Otras veces toca replantear dónde se ejecuta todo un sistema. Me encargo de diseñarlo, programarlo y mantenerlo en marcha."
+            : "Running a studio that works with more than ten businesses has taught me to ask where work gets stuck. Sometimes a QR scan is enough. Other times I have to rethink where the whole system runs. I design it, build it and keep it running."}
+        </p>
+        <article>
+          <h3>01 · SISEM</h3>
+          <div>
+            <strong>{es ? "Una sola cotización para varios equipos" : "One quote for multiple products"}</strong>
+            <p>{es
+              ? "En la tienda que desarrollé para SISEM, el cliente puede reunir varios equipos en una sola solicitud de cotización. El equipo de ventas gestiona el catálogo desde su propio panel. También diseñé el sitio para explorar los cursos y desarrollé Seguringo para que el personal practique las normas de seguridad desde el móvil."
+              : "In the store I built for SISEM, buyers can request one quote for several products. The sales team manages the catalog from its own dashboard. I also designed the course website and built Seguringo so workers can practice safety rules on their phones."}</p>
+            <div className="mt-3 flex flex-wrap gap-x-5"><SisemLinks es={es} /></div>
+          </div>
+        </article>
+        <article>
+          <h3>02 · Assists</h3>
+          <div>
+            <strong>{es ? "El reto de mi tesis fue que todo funcionara en local" : "My thesis challenge was to run everything locally"}</strong>
+            <p>{es
+              ? "En la CUJAE me propuse crear un asistente que pudiera responder preguntas sobre documentos sin enviarlos a terceros. Aprendí a combinar la búsqueda en ChromaDB con un modelo de lenguaje local. Desde la carga del archivo hasta la respuesta, todo ocurre en la infraestructura de quien lo usa, sin depender de una API externa."
+              : "For my thesis at CUJAE, I set out to answer questions about documents without sending them to a third party. I learned to pair retrieval in ChromaDB with a local language model. From upload to answer, everything runs on the user’s infrastructure without relying on an external API."}</p>
+          </div>
+        </article>
+        <article>
+          <h3>03 · Extinguía</h3>
+          <div>
+            <strong>{es ? "Del taller a la visita técnica" : "From the workshop to the field"}</strong>
+            <p>{es
+              ? "Un técnico frente a un extintor necesita identificar el equipo y registrar la inspección. Diseñé ese recorrido a partir de un código QR. Para el equipo comercial desarrollé un CRM con WhatsApp, seguimiento de ventas y cotizaciones."
+              : "A technician standing in front of a fire extinguisher needs to identify it and log an inspection. I designed that workflow around a QR scan. For sales, I built a CRM with WhatsApp, pipeline tracking and quotes."}</p>
+          </div>
+        </article>
+        <article>
+          <h3>04 · Kursaly</h3>
+          <div>
+            <strong>{es ? "Una plataforma para distintas academias" : "One platform for multiple academies"}</strong>
+            <p>{es
+              ? "Quería que cada academia pudiera vender sus cursos con su propia marca. Separé el acceso a los datos de cada institución en PostgreSQL e integré los pagos con Mercado Pago y las clases en video con Bunny Stream."
+              : "I wanted each academy to sell courses under its own brand. I isolated each institution’s data using PostgreSQL access policies and integrated Mercado Pago for payments and Bunny Stream for video lessons."}</p>
+          </div>
+        </article>
+        <div className="actions">
+          <a className="pill" href="#contact">{es ? "Hablemos de tu equipo" : "Tell me about your team"} ↗</a>
+          <a href={l(p.cv)} download>{dict.hero.ctaCv} ↓</a>
+        </div>
       </section>
       <section className="wrap blockC" id="experience">
         <h2 id="career">{dict.nav.experience}</h2>
@@ -94,40 +144,45 @@ export function Profile() {
             </figcaption>
           </figure>
         </div>
-        <Rail
-          title={
-            es ? "Títulos y certificaciones" : "Degrees and certifications"
-          }
-        >
-          {certifications.map((c) => (
-            <article key={c.id}>
-              {c.image ? (
-                <a
-                  href={c.image.src}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="documentC"
-                  aria-label={(es ? "Ver certificado: " : "View certificate: ") + l(c.title)}
-                >
-                  <Image
-                    src={c.image.src}
-                    alt={l(c.title) + " — " + l(c.issuer)}
-                    width={c.image.width}
-                    height={c.image.height}
-                    sizes="320px"
-                  />
-                </a>
-              ) : (
-                <div className="documentC documentText" aria-hidden>
-                  <b>{l(c.issuer).split(" · ")[0]}</b>
-                  <i />
-                </div>
-              )}
-              <strong>{l(c.title)}</strong>
-              <span>{l(c.issuer)}</span>
-            </article>
-          ))}
-        </Rail>
+        {[
+          { id: "graduation", title: es ? "Títulos y distinciones" : "Degrees and honors", items: graduation },
+          { id: "certifications", title: es ? "Cursos y certificaciones" : "Courses and certificates", items: courses },
+        ].map(({ id, title, items }) => (
+          <Rail key={id} titleId={id} title={title}>
+            {items.map((c) => {
+              const source = c.image && (id === "graduation" ? c.image.src + "?v=2" : c.image.src);
+              return (
+                <article key={c.id}>
+                  {c.image && source ? (
+                    <a
+                      href={source}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="documentC"
+                      aria-label={(es ? "Ver documento de " : "View document for ") + l(c.title)}
+                    >
+                      <Image
+                        src={source}
+                        unoptimized={id === "graduation"}
+                        alt={l(c.title) + " — " + l(c.issuer)}
+                        width={c.image.width}
+                        height={c.image.height}
+                        sizes="320px"
+                      />
+                    </a>
+                  ) : (
+                    <div className="documentC documentText" aria-hidden>
+                      <b>{l(c.issuer).split(" · ")[0]}</b>
+                      <i />
+                    </div>
+                  )}
+                  <strong>{l(c.title)}</strong>
+                  <span>{l(c.issuer)}</span>
+                </article>
+              );
+            })}
+          </Rail>
+        ))}
         <a
           className="back"
           href={p.socials.linkedin + "details/certifications/"}
