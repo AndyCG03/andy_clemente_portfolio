@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { profile, SITE_URL } from "@/content/profile";
 import { education } from "@/content/experience";
-import { certifications } from "@/content/certifications";
+import { graduation, courses } from "@/content/certifications";
 import { dictionaries } from "@/i18n/dictionaries";
 import type { Locale } from "@/i18n/types";
 import type { Project } from "@/content/projects";
@@ -14,19 +14,14 @@ export const pageUrls: Record<Page, Record<Locale, string>> = {
   projects: { en: `${SITE_URL}/projects`, es: `${SITE_URL}/es/proyectos` },
 };
 
-const keywords = {
-  en: ["Andy Clemente", "Andy Clemente Gago", "Software Engineer", "AI Developer", "RAG", "Flutter developer", "Next.js", "FastAPI", "Fullstack developer Mexico City", "CDMX", "Mexico", "Portfolio"],
-  es: ["Andy Clemente", "Andy Clemente Gago", "Ingeniero Informático", "Ingeniero de software CDMX", "Desarrollador de IA", "RAG", "Desarrollador Flutter México", "Next.js", "FastAPI", "Desarrollador fullstack", "Ciudad de México", "Portafolio"],
-} satisfies Record<Locale, string[]>;
-
 const projectsCopy = {
   en: {
-    title: "Software projects by Andy Clemente | SaaS, AI and apps",
-    description: "Explore Kursaly, Assists and Ritmografía. Browse Andy Clemente’s SaaS platforms, AI tools, mobile apps and games by technology, with demos and source code.",
+    title: "Andy Clemente Gago | Software projects, AI and apps",
+    description: "Explore SISEM’s store, Seguringo, Kursaly and Assists, a local AI platform. Browse live projects, demos and source code by Andy Clemente Gago.",
   },
   es: {
-    title: "Proyectos de Andy Clemente | Software, IA y apps móviles",
-    description: "Explora Kursaly, Assists y Ritmografía. Filtra los proyectos de Andy Clemente por tecnología y consulta demos, código y descargas de apps, juegos y plataformas SaaS.",
+    title: "Proyectos de Andy Clemente Gago | Software, IA y apps",
+    description: "Conoce la tienda de SISEM, Seguringo, Kursaly y Assists, mi tesis de IA local. Explora sitios en vivo, demos y código de mis proyectos.",
   },
 } satisfies Record<Locale, { title: string; description: string }>;
 
@@ -40,7 +35,6 @@ export function buildMetadata(locale: Locale, page: Page = "home"): Metadata {
     title,
     description,
     applicationName: "Andy Clemente",
-    keywords: keywords[locale],
     authors: [{ name: profile.name, url: SITE_URL }],
     creator: profile.name,
     publisher: profile.name,
@@ -74,6 +68,7 @@ const person = (locale: Locale) => ({
   "@type": "Person",
   "@id": `${SITE_URL}/#person`,
   name: profile.name,
+  alternateName: profile.handle,
   givenName: profile.firstName,
   familyName: "Clemente Gago",
   jobTitle: profile.role[locale],
@@ -101,8 +96,7 @@ const person = (locale: Locale) => ({
       credentialCategory: "degree",
       recognizedBy: { "@type": "CollegeOrUniversity", name: "CUJAE" },
     },
-    ...certifications
-      .filter((c) => c.id !== "titulo" && !c.id.startsWith("icpc-"))
+    ...[...graduation.filter((c) => c.id === "ia"), ...courses]
       .map((c) => ({
         "@type": "EducationalOccupationalCredential",
         name: c.title[locale],
@@ -110,7 +104,8 @@ const person = (locale: Locale) => ({
         recognizedBy: { "@type": "Organization", name: c.issuer[locale].split(" · ")[0] },
       })),
   ],
-  award: ["Premio al Mérito Científico Estudiantil (CUJAE 2026)", "Graduado Integral de Facultad (CUJAE 2026)"],
+  award: graduation.filter(c => ["merito", "integralidad", "vanguardia"].includes(c.id))
+    .map(c => c.title[locale] + " (" + c.issuer[locale] + ")"),
   worksFor: { "@type": "Organization", name: "Ritmografía", url: "https://www.ritmografia.com" },
   sameAs: Object.values(profile.socials),
 });
@@ -119,7 +114,8 @@ const website = (locale: Locale) => ({
   "@type": "WebSite",
   "@id": `${SITE_URL}/#website`,
   url: SITE_URL,
-  name: "Andy Clemente",
+  name: profile.name,
+  alternateName: profile.handle,
   inLanguage: ["en", "es"],
   publisher: { "@id": `${SITE_URL}/#person` },
   description: dictionaries[locale].meta.description,
@@ -136,6 +132,7 @@ export function personJsonLd(locale: Locale) {
         "@id": `${pageUrls.home[locale]}#page`,
         url: pageUrls.home[locale],
         name: dictionaries[locale].meta.title,
+        description: dictionaries[locale].meta.description,
         inLanguage: locale,
         isPartOf: { "@id": `${SITE_URL}/#website` },
         mainEntity: { "@id": `${SITE_URL}/#person` },
@@ -151,6 +148,7 @@ export function projectsJsonLd(locale: Locale, items: Project[]) {
     "@type": "CollectionPage",
     url: pageUrls.projects[locale],
     name: projectsCopy[locale].title,
+    description: projectsCopy[locale].description,
     inLanguage: locale,
     isPartOf: website(locale),
     author: { "@type": "Person", "@id": `${SITE_URL}/#person`, name: profile.name, url: pageUrls.home[locale] },

@@ -1,4 +1,5 @@
 "use client";
+import { SisemLinks } from "./SisemLinks";
 import Image from "next/image";
 import { useEffect, useRef } from "react";
 import { TbArrowUpRight, TbBook, TbBrandGithub, TbDownload, TbX } from "react-icons/tb";
@@ -116,7 +117,7 @@ export function ProjectModal({
           {!!p.stars && <li>☆ {p.stars}</li>}
         </ul>
         <div className="projectModalActions">
-          {p.live && (
+          {p.name === "SISEM" ? <SisemLinks es={es} /> : p.live && (
             <a className="pill" href={p.live} target="_blank" rel="noopener noreferrer">
               {d.live}
               <TbArrowUpRight aria-hidden />

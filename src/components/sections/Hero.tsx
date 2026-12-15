@@ -38,8 +38,8 @@ export function Hero() {
         </div>
         <p className="heroIn" style={d(4)}>
           {es
-            ? "Diseño y desarrollo aplicaciones, juegos y herramientas de IA desde la Ciudad de México."
-            : "I design and build apps, games and AI tools from Mexico City."}
+            ? "Diseño y desarrollo aplicaciones, juegos y herramientas de IA."
+            : "I design and build apps, games and AI tools."}
         </p>
         <div className="actions heroIn" style={d(5)}>
           <a className="pill" href="#projects">

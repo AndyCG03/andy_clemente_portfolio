@@ -4,10 +4,12 @@ import { useI18n } from "@/i18n/I18nProvider";
 import { TbArrowLeft, TbArrowRight } from "react-icons/tb";
 
 export function Rail({
+  titleId,
   title,
   children,
   pin = false,
 }: {
+  titleId?: string;
   title: string;
   children: ReactNode;
   pin?: boolean;
@@ -113,7 +115,7 @@ export function Rail({
     <div className={pin ? "journey" : "credentials"} ref={stage}>
       <div ref={panel} className="railPanel">
         <div className="railHead">
-          <h2 id={pin ? "career" : "certifications"}>{title}</h2>
+          <h2 id={titleId ?? (pin ? "career" : "certifications")}>{title}</h2>
           <div>
             {[-1, 1].map((n) => (
               <button

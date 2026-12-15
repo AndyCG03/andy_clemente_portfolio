@@ -4,7 +4,7 @@ const en = {
   meta: {
     title: "Andy Clemente Gago | Full Stack Developer & AI Engineer",
     description:
-      "I’m Andy Clemente Gago, a full stack developer in Mexico City. Explore my SaaS platforms, Flutter apps and AI assistants, or download my résumé.",
+      "Andy Clemente Gago, full stack software engineer. Explore Kursaly, Extinguía and the software I build for businesses, from field operations to online training.",
   },
   nav: { experience: "Experience", about: "About", projects: "Projects", stack: "Stack", contact: "Contact", menu: "Menu", close: "Close" },
   boot: ["booting andy.dev", "loading modules: ai · mobile · fullstack", "mounting portfolio"],
@@ -42,7 +42,7 @@ const en = {
   },
   about: {
     title: "/whoami",
-    statement: "I studied software engineering at CUJAE in Havana. These days I live in Mexico City.",
+    statement: "I’m Andy Clemente Gago. I studied software engineering at CUJAE in Havana.",
     p1: "I enjoy design as much as programming. Ritmografía let me bring both together with music. The idea was simple. What if you could practice typing to the beat of a song?",
     p2: "At CUJAE I taught C and Java to first-year students. I learned to find another way to explain something when the first one didn’t click. I still think about that when I design interfaces.",
     p3: "I founded Ritmografía and co-founded Devisi. Lately I’ve also been working on Kursaly, a way for institutions to run their own online academies. Away from the screen, I enjoy playing futsal and going hiking.",
@@ -72,7 +72,7 @@ const en = {
     copied: "Copied!",
     location: "CDMX, Mexico · Remote friendly",
   },
-  footer: { rights: "All rights reserved.", built: "Built with Next.js & Motion", tagline: "Software Engineer building AI systems, mobile apps and fullstack products from Mexico City.", navigate: "Navigate", connect: "Connect", top: "Back to top" },
+  footer: { rights: "All rights reserved.", built: "Built with Next.js & Motion", tagline: "Software Engineer building AI systems, mobile apps and full stack products.", navigate: "Navigate", connect: "Connect", top: "Back to top" },
   assistant: {
     open: "Ask AI",
     close: "Close assistant",
@@ -95,9 +95,9 @@ export type Dictionary = typeof en;
 
 const es: Dictionary = {
   meta: {
-    title: "Andy Clemente Gago | Desarrollador full stack e IA en CDMX",
+    title: "Andy Clemente Gago | Desarrollador full stack e IA",
     description:
-      "Soy Andy Clemente Gago, desarrollador full stack en Ciudad de México. Conoce mis plataformas SaaS, apps en Flutter y asistentes de IA o descarga mi CV.",
+      "Portafolio de Andy Clemente Gago, ingeniero informático y desarrollador full stack. Conoce Kursaly, Extinguía y mi trabajo en software para empresas.",
   },
   nav: { experience: "Experiencia", about: "Sobre mí", projects: "Proyectos", stack: "Stack", contact: "Contacto", menu: "Menú", close: "Cerrar" },
   boot: ["iniciando andy.dev", "cargando módulos: ia · mobile · fullstack", "montando portafolio"],
@@ -135,7 +135,7 @@ const es: Dictionary = {
   },
   about: {
     title: "/sobre_mí",
-    statement: "Soy ingeniero informático. Estudié en la CUJAE, en La Habana, y hoy vivo en Ciudad de México.",
+    statement: "Soy Andy Clemente Gago. Estudié Ingeniería Informática en la CUJAE, en La Habana.",
     p1: "Me gusta tanto programar como diseñar. En Ritmografía junté esas dos cosas con la música. La idea era sencilla: practicar mecanografía siguiendo el ritmo de una canción.",
     p2: "En la CUJAE enseñé C y Java a estudiantes de primer año. Ahí aprendí a buscar otra forma de explicar algo cuando la primera no funciona. Esa costumbre se me quedó también al diseñar interfaces.",
     p3: "Fundé Ritmografía y cofundé Devisi. Últimamente también he estado trabajando en Kursaly, una plataforma para que las instituciones puedan montar su propia academia en línea. Fuera de la computadora, disfruto el fútbol sala y las excursiones.",
@@ -165,7 +165,7 @@ const es: Dictionary = {
     copied: "¡Copiado!",
     location: "CDMX, México · Trabajo remoto",
   },
-  footer: { rights: "Todos los derechos reservados.", built: "Hecho con Next.js y Motion", tagline: "Ingeniero Informático que construye sistemas de IA, apps móviles y productos fullstack desde la CDMX.", navigate: "Navegación", connect: "Contacto", top: "Volver arriba" },
+  footer: { rights: "Todos los derechos reservados.", built: "Hecho con Next.js y Motion", tagline: "Ingeniero Informático que construye sistemas de IA, apps móviles y productos full stack.", navigate: "Navegación", connect: "Contacto", top: "Volver arriba" },
   assistant: {
     open: "Preguntar a la IA",
     close: "Cerrar asistente",
