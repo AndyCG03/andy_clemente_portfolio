@@ -119,8 +119,8 @@ export const projects: Project[] = [
     lang: "Web",
     tags: ["E-commerce", "Seguringo", "ES / EN"],
     desc: {
-      es: "Para SISEM desarrollé tres formas de acercar la seguridad industrial a las empresas. El sitio presenta los servicios, la tienda reúne pedidos para cotizar y Seguringo permite practicar desde el móvil.",
-      en: "I built three tools for SISEM. Companies can explore industrial safety services on the website, request a quote through the store and practice safety skills on mobile with Seguringo.",
+      es: "Mi alianza empresarial con SISEM acerca la seguridad industrial a las empresas con tres productos. El sitio presenta los servicios, la tienda reúne el catálogo de equipos y Seguringo permite practicar desde el móvil.",
+      en: "My business partnership with SISEM has produced three tools. Companies can explore industrial safety services on the website, browse equipment in the store and practice safety skills on mobile with Seguringo.",
     },
   },
   {
@@ -131,8 +131,8 @@ export const projects: Project[] = [
     lang: "E-commerce",
     tags: ["ES / EN", "SISEM"],
     desc: {
-      es: "Desarrollé una tienda bilingüe con panel de administración. El cliente puede reunir varios equipos en una sola solicitud de cotización. Separé la lógica de venta del almacenamiento para poder cambiar de base de datos.",
-      en: "I built a bilingual store with an admin panel. Buyers can group multiple products into a single quote request. I kept sales logic separate from storage so the database can be replaced independently.",
+      es: "Como parte de mi alianza empresarial con SISEM, desarrollé una tienda bilingüe con panel para administrar el catálogo. Separé la lógica de venta del almacenamiento para poder cambiar de base de datos.",
+      en: "As part of my business partnership with SISEM, I built a bilingual store with a panel to manage the catalog. I kept sales logic separate from storage so the database can be replaced independently.",
     },
   },
   {
