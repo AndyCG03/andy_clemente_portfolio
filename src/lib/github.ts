@@ -9,6 +9,31 @@ const demos: Record<string, string> = {
   "the-king-professional-welding":
     "https://www.kingprofessionalwelding.com",
 };
+/** Horizontal covers (16:9) for projects without a presentable wide screenshot. */
+const covers: Record<string, string> = {
+  "BotForger-Game": "botforger",
+  "ai-api-service": "fastneural",
+  "ia-para-todos-cujae": "ia-para-todos",
+  DistiNode: "distinode",
+  "rejuvenece-zen": "zen-spa",
+  "pliegue-app": "pliegue",
+  al_toque_app: "al-toque",
+  "al-tiro": "hoy-circula",
+  "backend-smart-task": "smart-task",
+  ASIJAE: "asijae",
+  biocu: "biocu",
+  ritmia: "ritmia",
+  qrfri: "qrfri",
+  comprimimus: "comprimimus",
+  "VidCrush---Video-Compresor": "vidcrush",
+  winsnake_tools: "winsnake",
+  "La-Perreta": "la-perreta",
+  stockfacil_web: "stockfacil",
+  piscina_elisa: "piscina",
+  "Lupi-Pet": "lupi-pet",
+  screen_tutorial_flutter: "flutter-tutorial",
+  "The-Last-Burble": "last-bubble",
+};
 import evidence from "@/content/evidence.json";
 import "server-only";
 import snapshot from "@/content/public-repos.json";
@@ -108,10 +133,10 @@ const extra: Record<string, [string, ProjectCategory, string, string]> = {
     "Website for a day spa in downtown Mexico City, with a branded loading screen and WhatsApp bookings.",
   ],
   stockfacil_web: [
-    "StockFácil Web",
-    "web",
-    "Sitio de promoción de la app StockFácil con un panel para generar y gestionar claves de acceso.",
-    "Promo site for the StockFácil app, with an admin panel to issue and manage access keys.",
+    "StockFácil",
+    "mobile",
+    "App de inventario y ventas que funciona sin internet, con un sitio de promoción y un panel para gestionar claves de acceso.",
+    "An inventory and sales app that works offline, plus a promo site and an admin panel to manage access keys.",
   ],
   piscina_elisa: [
     "Piscina La Elisa",
@@ -204,14 +229,14 @@ export function catalog(repos: Repo[]): Project[] {
     "Reyssi Travels",
     "BotForger",
     "SISEM",
-    "Assists",
+    "Mezia",
     "Ritmografía",
     "Triaptic",
     "Tienda SISEM",
     "Seguringo",
     "Zafra",
-    "Mezia",
-    "AI API Service",
+    "Assists",
+    "FastNeural",
     "IA Para Todos",
     "DistiNode",
     "Premium Auto & Trucks Detailing",
@@ -232,9 +257,10 @@ export function catalog(repos: Repo[]): Project[] {
     "Ritmia",
     "QRfri",
     "Comprimimus",
+    "WinSnake Tools",
     "VidCrush Pro",
     "La Perreta POS",
-    "StockFácil Web",
+    "StockFácil",
     "Piscina La Elisa",
     "Lupi Pet",
     "Flutter Tutorial",
@@ -250,7 +276,11 @@ export function catalog(repos: Repo[]): Project[] {
         featured: rank(p) < 6,
         live: demos[p.repo || ""] || p.live,
         tags: [...new Set([...p.tags, ...(data?.tags || [])])],
-        image: ["premium-detailing","ena_beauty__salon","the-king-professional-welding","Asteroid"].includes(p.repo||"")?{src:"/projects/site-"+p.repo+".jpg"}:p.image || (data?.image as Project["image"]) || undefined,
+        image: covers[p.repo || ""]
+          ? { src: "/projects/card-" + covers[p.repo || ""] + ".webp" }
+          : ["premium-detailing", "ena_beauty__salon", "the-king-professional-welding"].includes(p.repo || "")
+            ? { src: "/projects/site-" + p.repo + ".jpg" }
+            : p.image || (data?.image as Project["image"]) || undefined,
       };
     })
     .sort((a, b) => rank(a) - rank(b) || a.name.localeCompare(b.name));

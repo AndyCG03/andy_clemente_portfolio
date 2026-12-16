@@ -60,7 +60,8 @@ export const projects: Project[] = [
 
   {
     name: "Mezia",
-    image: { src: "/projects/mezia.webp" },
+    live: "https://mezia.com.mx",
+    image: { src: "/projects/card-mezia.webp" },
     categories: ["web"],
     lang: "TypeScript",
     featured: true,
@@ -86,8 +87,7 @@ export const projects: Project[] = [
   },
   {
     repo: "ai-api-service",
-    name: "AI API Service",
-    image: { src: "/projects/ai-api-service.webp" },
+    name: "FastNeural",
     categories: ["ai"],
     lang: "Python",
     stars: 5,
@@ -277,7 +277,7 @@ export const projects: Project[] = [
   {
     repo: "reyssi-travels",
     name: "Reyssi Travels",
-    image: { src: "/projects/reyssi-travels.webp" },
+    image: { src: "/projects/card-reyssi.webp" },
     categories: ["web"],
     lang: "HTML",
     live: "https://reyssitravels.com",
