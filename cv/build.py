@@ -37,7 +37,7 @@ CV = {
         "jobs": [
             ("Desarrollador Full Stack y Estratega Digital", "Oct 2026 — Actualidad", "Estudio digital · Ciudad de México", [
                 "Desarrollo plataformas SaaS como Kursaly y Extinguía con Next.js, TypeScript, Supabase y PostgreSQL.",
-                "Llevé Kursaly del primer commit a estar en línea en 8 semanas, con 4 idiomas y más de 400 pruebas automatizadas.",
+                "Con Kursaly, una institución vende, enseña y certifica desde un solo lugar; una sola academia reúne más de 700 estudiantes.",
                 "Para SISEM, en una alianza empresarial, desarrollé el sitio, la tienda y Seguringo, su app para practicar normas de seguridad.",
                 "Gestiono despliegues con Docker en infraestructura propia y la presencia digital de más de diez negocios."]),
             ("Fundador y CEO", "Oct 2026 — Actualidad", "Ritmografía", [
@@ -52,7 +52,8 @@ CV = {
                 "FastAPI con JWT por roles, ingesta de PDF/DOCX con chunking y embeddings, búsqueda en ChromaDB, LLMs y Whisper.",
                 "La presenté como delegado en SIGESTIC 2025."]),
             ("Profesor Auxiliar", "Mar 2025 — Mar 2026", "CUJAE · La Habana", [
-                "Impartí Introducción a la Programación (C) y Programación Orientada a Objetos (Java) a grupos de más de 30 estudiantes."]),
+                "Impartí Introducción a la Programación (C) y Programación Orientada a Objetos (Java) a grupos de más de 30 estudiantes.",
+                "Herramientas: Trello, Google Workspace, n8n, Claude Code, Codex, CapCut y Remotion."]),
             ("Programador Mobile", "Nov 2024 — Jun 2025", "Medialytic · La Habana", [
                 "Flutter con Dart, Provider y APIs REST; desarrollé “El Chismoso”, app de reportes con GPS y carga de fotos."]),
         ],
@@ -79,7 +80,7 @@ CV = {
         "jobs": [
             ("Full Stack Developer & Digital Strategist", "Oct 2026 — Present", "Digital studio · Mexico City", [
                 "Build SaaS platforms such as Kursaly and Extinguía with Next.js, TypeScript, Supabase and PostgreSQL.",
-                "Took Kursaly from first commit to live in 8 weeks, with 4 languages and 400+ automated tests.",
+                "With Kursaly, institutions sell, teach and certify in one place; a single academy has 700+ students.",
                 "Through a business partnership with SISEM, built its website, store and Seguringo, an app to practice safety standards.",
                 "Manage Docker deployments on our own infrastructure and the digital presence of more than ten businesses."]),
             ("Founder & CEO", "Oct 2026 — Present", "Ritmografía", [
@@ -94,7 +95,8 @@ CV = {
                 "FastAPI with role-based JWT, PDF/DOCX ingestion with chunking and embeddings, ChromaDB search, LLMs and Whisper.",
                 "Presented it as a delegate at SIGESTIC 2025."]),
             ("Teaching Assistant", "Mar 2025 — Mar 2026", "CUJAE · Havana", [
-                "Taught Introduction to Programming (C) and Object-Oriented Programming (Java) to groups of 30+ students."]),
+                "Taught Introduction to Programming (C) and Object-Oriented Programming (Java) to groups of 30+ students.",
+                "Tools: Trello, Google Workspace, n8n, Claude Code, Codex, CapCut and Remotion."]),
             ("Mobile Programmer", "Nov 2024 — Jun 2025", "Medialytic · Havana", [
                 "Flutter with Dart, Provider and REST APIs; built “El Chismoso”, a reporting app with GPS and photo upload."]),
         ],
