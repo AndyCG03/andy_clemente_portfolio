@@ -1,5 +1,6 @@
 "use client";
 import { SisemLinks } from "./SisemLinks";
+import { TbArrowUpRight } from "react-icons/tb";
 import { Rail } from "./Rail";
 import Image from "next/image";
 import { useState } from "react";
@@ -73,14 +74,14 @@ export function Profile() {
         <article>
           <h3>03 · Kursaly</h3>
           <div>
-            <strong>{es ? "Una plataforma para distintas academias" : "One platform for multiple academies"}</strong>
+            <strong>{es ? "Que una institución venda, enseñe y certifique sin depender de varias herramientas" : "Letting institutions sell, teach and certify in one place"}</strong>
             <p>{es
-              ? "Quería que cada academia pudiera vender sus cursos con su propia marca. Separé el acceso a los datos de cada institución en PostgreSQL e integré los pagos con Mercado Pago y las clases en video con Bunny Stream."
-              : "I wanted each academy to sell courses under its own brand. I isolated each institution’s data using PostgreSQL access policies and integrated Mercado Pago for payments and Bunny Stream for video lessons."}</p>
+              ? "Vender un curso, dar la clase y entregar la constancia suelen resolverse por separado. Con Kursaly, cada institución lo hace desde una academia con su propia marca: el alumno paga, estudia y recibe un certificado que cualquiera puede comprobar con un QR. Los datos de cada academia quedan separados de los del resto."
+              : "Selling a course, teaching it and issuing the certificate often happen in separate tools. With Kursaly, each institution does it all from an academy under its own brand: students pay, learn and receive a certificate anyone can check with a QR code. Each academy’s data stays separate from the rest."}</p>
             <dl className="gradesC">
               {(es
-                ? [["8 semanas", "Del primer commit a kursaly.com en línea"], ["4 idiomas", "Español, inglés, francés e italiano"], ["400+", "Pruebas automatizadas"]]
-                : [["8 weeks", "From first commit to kursaly.com live"], ["4 languages", "Spanish, English, French and Italian"], ["400+", "Automated tests"]]
+                ? [["700+", "Estudiantes en una sola academia"], ["670+", "Certificados verificables en línea"]]
+                : [["700+", "Students in a single academy"], ["670+", "Certificates verifiable online"]]
               ).map(([value, label]) => (
                 <div key={label}>
                   <dt>{label}</dt>
@@ -88,9 +89,25 @@ export function Profile() {
                 </div>
               ))}
             </dl>
-            <a className="inline-flex min-h-11 items-center underline underline-offset-4" href="https://kursaly.com" target="_blank" rel="noreferrer">
-              {es ? "Ver Kursaly" : "Visit Kursaly"} ↗
-            </a>
+            <div className="mt-3">
+              <a className="inline-flex min-h-11 items-center gap-1 text-sm underline underline-offset-4" href="https://kursaly.com" target="_blank" rel="noopener noreferrer">
+                {es ? "Ver Kursaly" : "Visit Kursaly"}<TbArrowUpRight aria-hidden />
+              </a>
+            </div>
+          </div>
+        </article>
+        <article>
+          <h3>04 · {es ? "Docencia" : "Teaching"}</h3>
+          <div>
+            <strong>{es ? "Convertir una clase de IA en una partida" : "Turning an AI lesson into a game"}</strong>
+            <p>{es
+              ? "Como profesor en la CUJAE enseñé C y Java a grupos de más de 30 estudiantes de primer año, y aprendí que se entiende mejor lo que se prueba. Con esa idea creé IA Para Todos: el docente abre una sala y hasta 30 estudiantes compiten, debaten y aprenden a distinguir lo real de lo generado con inteligencia artificial en seis juegos."
+              : "Teaching C and Java at CUJAE to first-year groups of 30+ students showed me that people understand best what they can try. That idea became IA Para Todos: the teacher opens a room and up to 30 students compete, debate and learn to tell what’s real from what’s AI-generated across six games."}</p>
+            <div className="mt-3">
+              <a className="inline-flex min-h-11 items-center gap-1 text-sm underline underline-offset-4" href="https://github.com/AndyCG03/ia-para-todos-cujae" target="_blank" rel="noopener noreferrer">
+                {es ? "Ver IA Para Todos" : "View IA Para Todos"}<TbArrowUpRight aria-hidden />
+              </a>
+            </div>
           </div>
         </article>
         <div className="actions">

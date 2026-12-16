@@ -70,7 +70,7 @@ export const experiences: Experience[] = [
       en: "Taught Introductory Programming (C) and Object-Oriented Programming (Java), helping 30+ students per group get through the hardest subjects of their first year.",
       es: "Impartí Programación Introductoria (C) y Programación Orientada a Objetos (Java), ayudando a más de 30 estudiantes por grupo a superar las asignaturas más duras de primer año.",
     },
-    stack: ["C", "Java", "Mentoring"],
+    stack: ["C", "Java", "Trello", "Google Workspace", "n8n", "Claude Code", "Codex", "CapCut", "Remotion"],
   },
   {
     company: "Medialytic",
