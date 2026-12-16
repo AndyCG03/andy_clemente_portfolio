@@ -182,6 +182,11 @@ export function Profile() {
               )}
               <strong>{l(c.title)}</strong>
               <span>{l(c.issuer)}</span>
+              {c.href && (
+                <a className="verifyC" href={c.href} target="_blank" rel="noreferrer">
+                  {es ? "Verificar" : "Verify"} ↗
+                </a>
+              )}
             </article>
           ))}
         </Rail>

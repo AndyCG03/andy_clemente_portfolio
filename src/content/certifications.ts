@@ -46,6 +46,13 @@ export const graduation: Certification[] = [
 
 export const courses: Certification[] = [
   {
+    id: "claude-code-101",
+    title: same("Claude Code 101"),
+    issuer: same("Claude Academy · Anthropic · 2026"),
+    image: { src: "/certs/claude-code-101.webp", width: 900, height: 614 },
+    href: "https://academy.claude.com/verify/764adbcca2a8003c02636bc5f3f1684e",
+  },
+  {
     id: "linkedin-etica",
     title: same("Ética en la era de la inteligencia artificial generativa"),
     issuer: same("LinkedIn Learning · 2026"),

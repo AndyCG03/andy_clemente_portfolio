@@ -17,11 +17,11 @@ export const pageUrls: Record<Page, Record<Locale, string>> = {
 const projectsCopy = {
   en: {
     title: "Andy Clemente Gago | Software projects, AI and apps",
-    description: "Explore SISEM’s store, Seguringo, Kursaly and Assists, a local AI platform. Browse live projects, demos and source code by Andy Clemente Gago.",
+    description: "Explore SISEM’s store, Seguringo, Kursaly and Mezia, digital menus via NFC and QR. Browse live projects, demos and source code by Andy Clemente Gago.",
   },
   es: {
     title: "Proyectos de Andy Clemente Gago | Software, IA y apps",
-    description: "Conoce la tienda de SISEM, Seguringo, Kursaly y Assists, mi tesis de IA local. Explora sitios en vivo, demos y código de mis proyectos.",
+    description: "Conoce la tienda de SISEM, Seguringo, Kursaly y Mezia, menús digitales con NFC y QR. Explora sitios en vivo, demos y código de mis proyectos.",
   },
 } satisfies Record<Locale, { title: string; description: string }>;
 

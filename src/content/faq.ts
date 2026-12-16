@@ -40,8 +40,8 @@ export const faq: FaqCategory[] = [
       {
         q: { en: "What are his flagship projects?", es: "¿Cuáles son sus proyectos estrella?" },
         a: {
-          en: "Kursaly, Reyssi Travels, BotForger, SISEM (website, store and Seguringo), Assists (his fully local AI thesis at CUJAE) and Ritmografía. The full catalogue has 35+ projects at andyclemente.com/projects.",
-          es: "Kursaly, Reyssi Travels, BotForger, SISEM (sitio, tienda y Seguringo), Assists (su tesis de IA local en la CUJAE) y Ritmografía. El catálogo completo tiene más de 35 proyectos en andyclemente.com/es/proyectos.",
+          en: "Kursaly, Reyssi Travels, BotForger, SISEM (website, store and Seguringo), Mezia (mobile pages for restaurants via NFC and QR) and Ritmografía. The full catalogue has 35+ projects at andyclemente.com/projects.",
+          es: "Kursaly, Reyssi Travels, BotForger, SISEM (sitio, tienda y Seguringo), Mezia (páginas móviles para restaurantes con NFC y QR) y Ritmografía. El catálogo completo tiene más de 35 proyectos en andyclemente.com/es/proyectos.",
         },
       },
       {
@@ -94,8 +94,8 @@ export const faq: FaqCategory[] = [
       {
         q: { en: "What certifications does he have?", es: "¿Qué certificaciones tiene?" },
         a: {
-          en: "Besides his degree and the CUJAE Certificate of Excellence in AI: EF SET English B1 (49/100), Google Practical AI for Marketing (Santander Open Academy), SEO for AI and Google (BIG school), LinkedIn Learning courses on generative-AI ethics and business English, and Canva's Working better with AI and Teaching fundamentals.",
-          es: "Además del título y el Certificado de Excelencia en IA de la CUJAE: EF SET de inglés B1 (49/100), Google IA Práctica para Marketing (Santander Open Academy), SEO para IA y Google (BIG school), cursos de LinkedIn Learning sobre ética en IA generativa e inglés de negocios, y Trabajar mejor con IA y Fundamentos para docentes de Canva.",
+          en: "Besides his degree and the CUJAE Certificate of Excellence in AI: Claude Code 101 (Claude Academy, Anthropic), EF SET English B1 (49/100), Google Practical AI for Marketing (Santander Open Academy), SEO for AI and Google (BIG school), LinkedIn Learning courses on generative-AI ethics and business English, and Canva's Working better with AI and Teaching fundamentals.",
+          es: "Además del título y el Certificado de Excelencia en IA de la CUJAE: Claude Code 101 (Claude Academy, Anthropic), EF SET de inglés B1 (49/100), Google IA Práctica para Marketing (Santander Open Academy), SEO para IA y Google (BIG school), cursos de LinkedIn Learning sobre ética en IA generativa e inglés de negocios, y Trabajar mejor con IA y Fundamentos para docentes de Canva.",
         },
       },
     ],

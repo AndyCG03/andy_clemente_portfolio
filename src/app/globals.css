@@ -980,6 +980,13 @@ summary {
   scroll-snap-align: start;
   padding: clamp(22px, 3vw, 44px);
 }
+.rail .verifyC {
+  display: block;
+  margin-top: 8px;
+  font-size: 15px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
 .rail .indexC {
   display: block;
   font-size: 56px;
@@ -1121,7 +1128,7 @@ summary {
   scale: 1;
 }
 .portfolioGrid
-  .mediaC:is([data-project="Zafra"], [data-project="Reyssi Travels"])
+  .mediaC[data-project="Zafra"]
   img:first-child {
   object-fit: cover !important;
 }
