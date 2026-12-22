@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef } from "react";
 import { useLenis } from "lenis/react";
 import { FaGithub, FaInstagram, FaLinkedin, FaXTwitter } from "react-icons/fa6";
 import { TbArrowUp, TbMail } from "react-icons/tb";
@@ -19,18 +18,6 @@ const socials = [
 export function Footer({ year }: { year: number }) {
   const { dict, locale } = useI18n();
   const lenis = useLenis();
-  const clock = useRef<HTMLTimeElement>(null);
-  useEffect(() => {
-    const format = new Intl.DateTimeFormat("es-MX", {
-      timeZone: "America/Mexico_City", hour: "2-digit", minute: "2-digit", hourCycle: "h23",
-    });
-    function tick() {
-      if (clock.current) clock.current.textContent = format.format(new Date());
-    }
-    tick();
-    const timer = window.setInterval(tick, 10000);
-    return () => window.clearInterval(timer);
-  }, []);
 
   return (
     <footer className="relative border-t border-white/5 bg-ink-950">
@@ -41,9 +28,7 @@ export function Footer({ year }: { year: number }) {
         <div>
           <Image src="/Logo.png" alt="Andy Clemente" width={616} height={208} sizes="148px" className="footLogo h-auto w-44" />
           <p className="mt-5 max-w-xs text-sm leading-relaxed text-fg-muted">{dict.footer.tagline}</p>
-          <p className="mt-5 text-xs tabular-nums text-fg-muted">
-            {locale === "es" ? "Ciudad de México" : "Mexico City"} · <time ref={clock} />
-          </p>
+          <p className="mt-5 text-xs text-fg-muted">{dict.contact.location}</p>
         </div>
 
         {/* Navigation */}

@@ -76,7 +76,6 @@ const person = (locale: Locale) => ({
   url: SITE_URL,
   email: `mailto:${profile.email}`,
   image: { "@type": "ImageObject", url: `${SITE_URL}${profile.photo}`, width: 1080, height: 1666 },
-  address: { "@type": "PostalAddress", addressLocality: "Ciudad de México", addressRegion: "CDMX", addressCountry: "MX" },
   nationality: { "@type": "Country", name: "Cuba" },
   knowsLanguage: [
     { "@type": "Language", name: "Spanish", alternateName: "es" },
