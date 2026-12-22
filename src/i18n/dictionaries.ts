@@ -11,7 +11,7 @@ const en = {
   hero: {
     badge: "Open to opportunities",
     greeting: "Hi, I'm",
-    bio: "I build things that actually work — AI systems, mobile apps and fullstack platforms. Based in Mexico City, driven by curiosity, always looking for the next problem worth solving.",
+    bio: "I build things that actually work — AI systems, mobile apps and fullstack platforms. Working remotely, driven by curiosity, always looking for the next problem worth solving.",
     ctaWork: "View my work",
     ctaCv: "Download CV",
     scroll: "scroll",
@@ -70,7 +70,7 @@ const en = {
     cta: "Work with me",
     copy: "Copy email",
     copied: "Copied!",
-    location: "CDMX, Mexico · Remote friendly",
+    location: "Remote",
   },
   footer: { rights: "All rights reserved.", built: "Built with Next.js & Motion", tagline: "Software Engineer building AI systems, mobile apps and full stack products.", navigate: "Navigate", connect: "Connect", top: "Back to top" },
   assistant: {
@@ -104,7 +104,7 @@ const es: Dictionary = {
   hero: {
     badge: "Abierto a oportunidades",
     greeting: "Hola, soy",
-    bio: "Construyo cosas que realmente funcionan: sistemas de IA, apps móviles y plataformas fullstack. Desde la CDMX, movido por la curiosidad y buscando siempre el próximo problema que valga la pena resolver.",
+    bio: "Construyo cosas que realmente funcionan: sistemas de IA, apps móviles y plataformas fullstack. En remoto, movido por la curiosidad y buscando siempre el próximo problema que valga la pena resolver.",
     ctaWork: "Ver mi trabajo",
     ctaCv: "Descargar CV",
     scroll: "scroll",
@@ -163,7 +163,7 @@ const es: Dictionary = {
     cta: "Trabajemos juntos",
     copy: "Copiar email",
     copied: "¡Copiado!",
-    location: "CDMX, México · Trabajo remoto",
+    location: "Trabajo remoto",
   },
   footer: { rights: "Todos los derechos reservados.", built: "Hecho con Next.js y Motion", tagline: "Ingeniero Informático que construye sistemas de IA, apps móviles y productos full stack.", navigate: "Navegación", connect: "Contacto", top: "Volver arriba" },
   assistant: {

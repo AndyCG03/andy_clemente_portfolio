@@ -23,7 +23,7 @@ export function About() {
     ["focus", "AI · Mobile · Backend · Design"],
     ["degree", `${l(education.degree)} · ${education.school} '26`],
     ["languages", locale === "es" ? "Español (nativo) · English (B1)" : "Spanish (native) · English (B1)"],
-    ["location", `${profile.location.city}, ${profile.location.country}`],
+    ["location", l(profile.location)],
     ["status", locale === "es" ? "disponible ✓" : "available ✓"],
   ];
 

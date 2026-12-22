@@ -31,11 +31,11 @@ dl{display:grid;grid-template-columns:88pt 1fr;gap:3pt 0}dt{color:#0a0a0a;font-w
 CV = {
     "es": {
         "role": "Desarrollador full stack y de IA",
-        "city": "Ciudad de México, México",
+        "city": "Remoto",
         "summary": "Ingeniero informático (CUJAE, índice 4.51/5) con Certificado en Inteligencia Artificial. Construyo sistemas de IA y RAG, productos SaaS full stack y apps con Flutter, y los llevo hasta producción: más de 10 soluciones en vivo y más de 40 repositorios públicos. Creador de Kursaly y fundador de Ritmografía.",
         "h": ["Experiencia", "Proyectos destacados", "Formación", "Certificaciones", "Logros", "Idiomas", "Habilidades"],
         "jobs": [
-            ("Desarrollador Full Stack y Estratega Digital", "Oct 2026 — Actualidad", "Estudio digital · Ciudad de México", [
+            ("Desarrollador Full Stack y Estratega Digital", "Oct 2026 — Actualidad", "Estudio digital · remoto", [
                 "Desarrollo plataformas SaaS como Kursaly y Extinguía con Next.js, TypeScript, Supabase y PostgreSQL.",
                 "Con Kursaly, una institución vende, enseña y certifica desde un solo lugar; una sola academia reúne más de 700 estudiantes.",
                 "Para SISEM, en una alianza empresarial, desarrollé el sitio, la tienda y Seguringo, su app para practicar normas de seguridad.",
@@ -74,11 +74,11 @@ CV = {
     },
     "en": {
         "role": "Full Stack and AI Developer",
-        "city": "Mexico City, Mexico",
+        "city": "Remote",
         "summary": "Software engineer (CUJAE, GPA 4.51/5) with a Certificate in Artificial Intelligence. I build AI and RAG systems, full stack SaaS products and Flutter apps, and I take them all the way to production: more than 10 solutions live and 40+ public repositories. Creator of Kursaly and founder of Ritmografía.",
         "h": ["Experience", "Selected projects", "Education", "Certifications", "Awards", "Languages", "Skills"],
         "jobs": [
-            ("Full Stack Developer & Digital Strategist", "Oct 2026 — Present", "Digital studio · Mexico City", [
+            ("Full Stack Developer & Digital Strategist", "Oct 2026 — Present", "Digital studio · remote", [
                 "Build SaaS platforms such as Kursaly and Extinguía with Next.js, TypeScript, Supabase and PostgreSQL.",
                 "With Kursaly, institutions sell, teach and certify in one place; a single academy has 700+ students.",
                 "Through a business partnership with SISEM, built its website, store and Seguringo, an app to practice safety standards.",

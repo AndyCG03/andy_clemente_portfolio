@@ -37,7 +37,7 @@ export function buildSystemPrompt(): string {
 
 ## DATOS
 - Nombre: ${profile.name}
-- Ubicación: ${profile.location.city}, ${profile.location.country}
+- Modalidad de trabajo: ${profile.location.es}
 - Rol: ${profile.role.es}
 - Email: ${profile.email} · Teléfono: ${profile.phone}
 - Sitio: https://andyclemente.com (CV: https://andyclemente.com${profile.cv.es} en español, https://andyclemente.com${profile.cv.en} en inglés) · Catálogo: https://andyclemente.com/es/proyectos
