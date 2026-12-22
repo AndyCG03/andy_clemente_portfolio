@@ -4,6 +4,7 @@ export type Experience = {
   company: string;
   period: Localized;
   role: Localized;
+  mode?: Localized;
   desc: Localized;
   stack: string[];
   current?: boolean;
@@ -15,6 +16,7 @@ export const experiences: Experience[] = [
     current: true,
     period: { en: "Oct 2026 — Present", es: "Oct 2026 — Actualidad" },
     role: { en: "Full Stack Developer & Digital Strategist", es: "Desarrollador Full Stack y Estratega Digital" },
+    mode: { en: "Remote", es: "Remoto" },
     desc: {
       es: "Trabajo en un estudio donde se desarrolla software y se gestiona la presencia digital de más de diez negocios. Desarrollo plataformas SaaS como Kursaly y Extinguía, y gestiono los despliegues en infraestructura propia.",
       en: "I work at a studio that builds software and manages the digital presence of more than ten businesses. I build SaaS platforms such as Kursaly and Extinguía and manage deployments on my own infrastructure.",
@@ -25,20 +27,20 @@ export const experiences: Experience[] = [
     company: "Ritmografía",
     current: true,
     period: { en: "Oct 2026 — Present", es: "Oct 2026 — Actualidad" },
-    role: { en: "Founder & CEO", es: "Fundador y CEO" },
+    role: { en: "Co-founder & Developer", es: "Cofundador y desarrollador" },
     desc: {
-      en: "I founded Ritmografía, a free app to learn touch typing to the beat of music, on the Microsoft Store and Linux. I lead the product end to end: a 40+ level course, a mode where you type a song's lyrics as it plays, an offline Flutter desktop app in Spanish and English, and the launch.",
-      es: "Fundé Ritmografía, una app gratuita para aprender mecanografía al ritmo de la música, en Microsoft Store y Linux. Lidero el producto de punta a punta: un curso de más de 40 niveles, un modo para escribir la letra de una canción mientras suena, una app de escritorio en Flutter sin conexión, en español e inglés, y el lanzamiento.",
+      en: "I co-founded Ritmografía, a free app to learn touch typing to the beat of music, on the Microsoft Store and Linux. I work on the product end to end: a 40+ level course, a mode where you type a song's lyrics as it plays, an offline Flutter desktop app in Spanish and English, and the launch.",
+      es: "Cofundé Ritmografía, una app gratuita para aprender mecanografía al ritmo de la música, en Microsoft Store y Linux. Trabajo en el producto de punta a punta: un curso de más de 40 niveles, un modo para escribir la letra de una canción mientras suena, una app de escritorio en Flutter sin conexión, en español e inglés, y el lanzamiento.",
     },
     stack: ["Flutter", "Desktop", "Product", "Launch"],
   },
   {
     company: "Devisi",
     period: { en: "Aug 2025 — Aug 2026", es: "Ago 2025 — Ago 2026" },
-    role: { en: "Co-founder", es: "Co-fundador" },
+    role: { en: "Co-founder & Developer", es: "Cofundador y desarrollador" },
     desc: {
-      en: "My own software venture. We build digital products end to end — from architecture to deployment — for real clients: SaaS, business sites and mobile apps.",
-      es: "Mi propio emprendimiento de software. Construimos productos digitales de punta a punta — de la arquitectura al despliegue — para clientes reales: SaaS, sitios de negocio y apps móviles.",
+      en: "A software studio I co-founded. We built digital products end to end, from architecture to deployment, for real clients: SaaS, business sites and mobile apps.",
+      es: "Un estudio de software que cofundé. Creamos productos digitales de punta a punta, de la arquitectura al despliegue, para clientes reales: SaaS, sitios de negocio y apps móviles.",
     },
     stack: ["Next.js", "Supabase", "Flutter", "Node.js"],
   },
@@ -46,6 +48,7 @@ export const experiences: Experience[] = [
     company: "By ONTOP",
     period: { en: "Apr 2026 — Jun 2026", es: "Abr 2026 — Jun 2026" },
     role: { en: "WordPress Developer", es: "Desarrollador WordPress" },
+    mode: { en: "Remote", es: "Remoto" },
     desc: {
       en: "Developed and maintained WordPress websites and produced content for the company's social channels.",
       es: "Desarrollo y mantenimiento de sitios en WordPress y creación de contenido para las redes sociales de la empresa.",
@@ -56,6 +59,7 @@ export const experiences: Experience[] = [
     company: "eti_tecnologías",
     period: { en: "Feb 2025 — Jun 2026", es: "Feb 2025 — Jun 2026" },
     role: { en: "Technical Programmer", es: "Programador Técnico" },
+    mode: { en: "On-site", es: "Presencial" },
     desc: {
       en: "Led a unified platform for multiple virtual assistants on a RAG architecture: FastAPI with JWT, ChromaDB vector search, PDF/DOCX ingestion and Whisper. Presented it as a delegate at SIGESTIC 2025.",
       es: "Lideré una plataforma unificada para múltiples asistentes virtuales con arquitectura RAG: FastAPI con JWT, búsqueda vectorial con ChromaDB, ingesta de PDF/DOCX y Whisper. La presenté como delegado en SIGESTIC 2025.",
@@ -65,10 +69,11 @@ export const experiences: Experience[] = [
   {
     company: "CUJAE",
     period: { en: "Mar 2025 — Mar 2026", es: "Mar 2025 — Mar 2026" },
-    role: { en: "Teaching Assistant", es: "Profesor Auxiliar" },
+    role: { en: "Technical Teaching Assistant (ATD)", es: "Asistente Técnico en Docencia (ATD)" },
+    mode: { en: "On-site", es: "Presencial" },
     desc: {
-      en: "Taught Introductory Programming (C) and Object-Oriented Programming (Java), helping 30+ students per group get through the hardest subjects of their first year.",
-      es: "Impartí Programación Introductoria (C) y Programación Orientada a Objetos (Java), ayudando a más de 30 estudiantes por grupo a superar las asignaturas más duras de primer año.",
+      en: "Taught Introductory Programming (C) and Object-Oriented Programming (Java) and graded exams, helping 30+ students per group get through the hardest subjects of their first year.",
+      es: "Impartí clases de Programación Introductoria (C) y Programación Orientada a Objetos (Java) y califiqué pruebas, ayudando a más de 30 estudiantes por grupo a superar las asignaturas más duras de primer año.",
     },
     stack: ["C", "Java", "Trello", "Google Workspace", "n8n", "Claude Code", "Codex", "CapCut", "Remotion"],
   },
@@ -76,6 +81,7 @@ export const experiences: Experience[] = [
     company: "Medialytic",
     period: { en: "Nov 2024 — Jun 2025", es: "Nov 2024 — Jun 2025" },
     role: { en: "Mobile Programmer", es: "Programador Mobile" },
+    mode: { en: "Hybrid", es: "Híbrido" },
     desc: {
       en: "Intensive Flutter work with Dart, Provider and REST APIs. Built “El Chismoso”, a community-reporting app with GPS and photo upload.",
       es: "Trabajo intensivo en Flutter con Dart, Provider y APIs REST. Desarrollé “El Chismoso”, una app de reportes comunitarios con GPS y carga de fotos.",

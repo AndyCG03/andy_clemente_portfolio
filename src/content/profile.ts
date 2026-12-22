@@ -12,7 +12,7 @@ export const profile = {
   phone: "+52 55 7915 7685",
   phoneHref: "tel:+525579157685",
   location: { en: "Remote", es: "Remoto" } satisfies Localized,
-  cv: { en: "/Andy_Clemente_CV.pdf?v=6", es: "/Andy_Clemente_CV_ES.pdf?v=6" } satisfies Localized,
+  cv: { en: "/Andy_Clemente_CV.pdf?v=7", es: "/Andy_Clemente_CV_ES.pdf?v=7" } satisfies Localized,
   photo: "/retrato.png",
   role: {
     en: "Software Engineer & AI Developer",
@@ -20,8 +20,8 @@ export const profile = {
   } satisfies Localized,
   /** Rotating roles for the hero terminal line. */
   roles: {
-    en: ["Software Engineer", "AI & RAG Developer", "Flutter Mobile Dev", "Fullstack Builder", "Founder @ Ritmografía"],
-    es: ["Ingeniero Informático", "Desarrollador IA & RAG", "Mobile Dev con Flutter", "Fullstack Builder", "Fundador @ Ritmografía"],
+    en: ["Software Engineer", "AI & RAG Developer", "Flutter Mobile Dev", "Fullstack Builder", "Co-founder @ Ritmografía"],
+    es: ["Ingeniero Informático", "Desarrollador IA & RAG", "Mobile Dev con Flutter", "Fullstack Builder", "Cofundador @ Ritmografía"],
   } satisfies Localized<string[]>,
   /** Date the professional journey started (Medialytic) — drives the "years of experience" stat. */
   careerStart: "2024-11-01",
