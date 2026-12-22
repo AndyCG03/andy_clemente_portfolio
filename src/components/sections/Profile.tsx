@@ -122,7 +122,7 @@ export function Profile() {
 <div className="careerDate">{l(e.period)}</div>
 <div className="careerEntry">
 <h3>{!es && e.company === "Estudio digital" ? "Digital studio" : e.company}</h3>
-<strong>{l(e.role)}</strong>
+<strong>{l(e.role)}{e.mode ? ` · ${l(e.mode)}` : ""}</strong>
 <p>{l(e.desc)}</p>
 <ul className="chipsC" aria-label={es?"Tecnologías":"Technologies"}>{e.stack.map(t=><li key={t}>{t}</li>)}</ul>
 </div></li>)}

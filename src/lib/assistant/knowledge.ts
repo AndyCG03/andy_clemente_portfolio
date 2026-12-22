@@ -13,7 +13,7 @@ import { certifications } from "@/content/certifications";
  */
 export function buildSystemPrompt(): string {
   const exp = experiences
-    .map((e) => `- ${e.company} — ${e.role.es} (${e.period.es}): ${e.desc.es}`)
+    .map((e) => `- ${e.company} — ${e.role.es} (${e.period.es}${e.mode ? `, ${e.mode.es.toLowerCase()}` : ""}): ${e.desc.es}`)
     .join("\n");
   const proj = projects
     .map((p) => `- ${p.name} [${p.tags.join(", ")}]: ${p.desc.es}${p.live ? ` (en vivo: ${p.live})` : ""}`)
@@ -42,7 +42,7 @@ export function buildSystemPrompt(): string {
 - Email: ${profile.email} · Teléfono: ${profile.phone}
 - Sitio: https://andyclemente.com (CV: https://andyclemente.com${profile.cv.es} en español, https://andyclemente.com${profile.cv.en} en inglés) · Catálogo: https://andyclemente.com/es/proyectos
 - GitHub: ${profile.socials.github} · LinkedIn: ${profile.socials.linkedin} · X: ${profile.socials.x} · Instagram: ${profile.socials.instagram}
-- ACTUALMENTE (desde oct 2026): ${now}. Devisi fue su emprendimiento de ago 2025 a ago 2026: no digas que sigue en Devisi.
+- ACTUALMENTE (desde oct 2026): ${now}. Andy es uno de los creadores de Ritmografía y de Devisi, no el único. Estuvo en Devisi de ago 2025 a ago 2026: no digas que sigue en Devisi.
 - Cifras: más de 10 soluciones en producción, ${projects.length} proyectos en el portafolio, ${snapshot.length}+ repositorios públicos en GitHub.
 - Idiomas: español (nativo), inglés (B1)
 - Disponibilidad: abierto a proyectos, colaboraciones y empleo.
