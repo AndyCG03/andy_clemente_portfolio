@@ -272,7 +272,7 @@
   text-align: center;
 }
 .readme code {
-  font-family: var(--font-mono);
+  font-family: ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace;
   font-size: 0.85em;
   background: var(--color-ink-700);
   padding: 0.15em 0.4em;
@@ -1121,60 +1121,11 @@ summary {
   opacity: 1;
 }
 .portfolioGrid .mediaC {
-  background: #101010;
+  background: #080808;
   aspect-ratio: 16/9;
 }
 .portfolioGrid .mediaC img {
   scale: 1;
-}
-.portfolioGrid
-  .mediaC[data-project="Zafra"]
-  img:first-child {
-  object-fit: cover !important;
-}
-.portfolioGrid .mediaC[data-project="Zafra"] img:first-child {
-  width: 62% !important;
-  left: auto !important;
-  mask-image: linear-gradient(90deg, transparent, #000 42%);
-}
-.zafraTitle {
-  position: absolute;
-  left: 6%;
-  width: 39%;
-  height: auto;
-  top: 50%;
-  transform: translateY(-50%);
-  filter: grayscale(1) brightness(1.6) !important;
-}
-.portfolioGrid .mediaC[data-project="Assists"] {
-  background: #191919;
-  display: grid;
-  place-items: center;
-}
-.portfolioGrid .mediaC[data-project="Assists"] img {
-  width: 92% !important;
-  height: auto !important;
-  top: auto !important;
-  left: 4% !important;
-  bottom: 6% !important;
-  border-radius: 6px;
-}
-.portfolioGrid .mediaC .thesisLabel {
-  position: absolute;
-  top: 6%;
-  left: 4%;
-  font-size: clamp(11px, 1vw, 16px);
-  color: white;
-  letter-spacing: 0.03em;
-}
-.portfolioGrid .mediaC[data-project="BotForger"] {
-  background: #0a1116;
-}
-.portfolioGrid .mediaC[data-project="La Hora Muerta"] {
-  background: #090909;
-}
-.portfolioGrid .mediaC[data-project="DevisiStore"] {
-  background: #fefefe;
 }
 @media (prefers-reduced-motion: no-preference) {
   .assistantTrigger span {
@@ -1265,7 +1216,7 @@ summary {
     margin-bottom: 14px;
   }
 }
-.archive .mediaC img,.archive .mediaC .zafraTitle{filter:none!important}
+.archive .mediaC img{filter:none!important}
 .credentials .rail article:has(.documentC){padding:20px 26px;gap:12px}
 .credentials .rail article:has(.documentC):before{display:none}
 .documentC{display:flex;align-items:center;justify-content:center;background:#e9e9e9;border-radius:10px;padding:14px;width:100%}

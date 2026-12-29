@@ -24,6 +24,8 @@ const schema = {
     p: [...(defaultSchema.attributes?.p ?? []), "align"],
     div: [...(defaultSchema.attributes?.div ?? []), "align"],
     h1: [...(defaultSchema.attributes?.h1 ?? []), "align"],
+    h2: [...(defaultSchema.attributes?.h2 ?? []), "align"],
+    h3: [...(defaultSchema.attributes?.h3 ?? []), "align"],
   },
 };
 

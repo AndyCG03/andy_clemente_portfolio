@@ -122,20 +122,6 @@ export function Projects({
                       objectPosition: "center",
                     }}
                   />
-                  {p.name === "Zafra" && (
-                    <Image
-                      className="zafraTitle"
-                      src="/projects/zafra-titulo.png"
-                      width={450}
-                      height={175}
-                      alt=""
-                    />
-                  )}
-                  {p.name === "Assists" && (
-                    <span className="thesisLabel">
-                      CUJAE · {es ? "Tesis de grado" : "Undergraduate thesis"}
-                    </span>
-                  )}
                 </span>
               ) : (
                 <span className="mediaC technical" aria-hidden>

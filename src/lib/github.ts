@@ -12,6 +12,12 @@ const demos: Record<string, string> = {
 /** Horizontal covers (16:9) for projects without a presentable wide screenshot. */
 const covers: Record<string, string> = {
   "BotForger-Game": "botforger",
+  "ritmografia-releases": "ritmografia",
+  "seguringo-releases": "seguringo",
+  "Trabajo_de_diploma-Andy_Clemente": "assists",
+  "la-hora-muerta": "la-hora-muerta",
+  zafra: "zafra",
+  devisistore: "devisistore",
   "ai-api-service": "fastneural",
   "ia-para-todos-cujae": "ia-para-todos",
   DistiNode: "distinode",
@@ -202,7 +208,6 @@ export function catalog(repos: Repo[]): Project[] {
       return {
         name,
         repo: r.name,
-        ...(r.name === "seguringo-releases" && { image: { src: "/projects/seguringo-sisem.webp" } }),
         lang: r.language || "GitHub",
         categories: [category],
         desc: { es, en },

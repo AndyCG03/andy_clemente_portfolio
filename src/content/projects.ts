@@ -138,7 +138,7 @@ export const projects: Project[] = [
   {
     repo: "zafra",
     name: "Zafra",
-    image: { src: "/projects/plaza.png" },
+    image: { src: "/projects/card-zafra.webp" },
     categories: ["mobile", "tools"],
     lang: "Dart",
     stars: 2,
@@ -151,7 +151,7 @@ export const projects: Project[] = [
   {
     repo: "devisistore",
     name: "DevisiStore",
-    image: { src: "/projects/devisistore.webp" },
+    image: { src: "/projects/card-devisistore.webp" },
     categories: ["web"],
     lang: "JavaScript",
     stars: 1,
@@ -177,7 +177,7 @@ export const projects: Project[] = [
   },
   {
     name: "Fogata",
-    image: { src: "/projects/fogata.webp" },
+    image: { src: "/projects/card-fogata.webp" },
     categories: ["mobile", "tools"],
     lang: "Dart",
     privateSource: true,
@@ -193,7 +193,7 @@ export const projects: Project[] = [
   },
   {
     name: "Tumbo",
-    image: { src: "/projects/tumbo.webp" },
+    image: { src: "/projects/card-tumbo.webp" },
     categories: ["mobile", "tools"],
     lang: "Dart",
     privateSource: true,
