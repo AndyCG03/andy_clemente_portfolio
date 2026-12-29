@@ -176,6 +176,17 @@
     },
     "tags": []
   },
+  "visto307-releases": {
+    "image": {
+      "src": "/projects/card-visto307.webp",
+      "fit": "cover",
+      "animated": false
+    },
+    "tags": [
+      "Flutter",
+      "Android"
+    ]
+  },
   "Lupi-Pet": {
     "image": {
       "src": "/projects/Lupi-Pet.png",

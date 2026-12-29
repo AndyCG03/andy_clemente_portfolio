@@ -16,6 +16,7 @@ const covers: Record<string, string> = {
   "seguringo-releases": "seguringo",
   "Trabajo_de_diploma-Andy_Clemente": "assists",
   "la-hora-muerta": "la-hora-muerta",
+  "visto307-releases": "visto307",
   zafra: "zafra",
   devisistore: "devisistore",
   "ai-api-service": "fastneural",
@@ -95,6 +96,12 @@ const extra: Record<string, [string, ProjectCategory, string, string]> = {
     "tools",
     "Terror psicológico y acertijos en primera persona para Android y Windows.",
     "A first-person psychological horror game for Android and Windows.",
+  ],
+  "visto307-releases": [
+    "Visto a las 3:07",
+    "mobile",
+    "Un juego de terror psicológico que ocurre dentro del teléfono de una desconocida. Tiene siete capítulos y nueve finales, en español e inglés.",
+    "A psychological horror game that takes place inside a stranger’s phone. It has seven chapters and nine endings, in Spanish and English.",
   ],
   "pliegue-app": [
     "Pliegue",
@@ -203,6 +210,7 @@ export function catalog(repos: Repo[]): Project[] {
         "BotForger-Game",
         "pliegue-app",
         "la-hora-muerta",
+        "visto307-releases",
         "seguringo-releases",
       ].includes(r.name);
       return {
@@ -240,6 +248,7 @@ export function catalog(repos: Repo[]): Project[] {
     "Tienda SISEM",
     "Seguringo",
     "Zafra",
+    "Visto a las 3:07",
     "Assists",
     "FastNeural",
     "IA Para Todos",
