@@ -20,7 +20,7 @@ export function RootShell({
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "var d=document.documentElement;d.classList.add('js');try{if(localStorage.getItem('cota-theme')==='light')d.dataset.theme='light';if(sessionStorage.getItem('ac-boot'))d.dataset.booted='';sessionStorage.setItem('ac-boot','1')}catch{}",
+              "var d=document.documentElement;d.classList.add('js');try{if(sessionStorage.getItem('ac-boot'))d.dataset.booted='';sessionStorage.setItem('ac-boot','1')}catch{}",
           }}
         />
         {children}

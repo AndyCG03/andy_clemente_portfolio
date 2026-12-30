@@ -1,6 +1,6 @@
 "use client";
 import { useState, useEffect } from "react";
-import { TbSun, TbMoon, TbMenu, TbX, TbArrowRight } from "react-icons/tb";
+import { TbMenu, TbX, TbArrowRight } from "react-icons/tb";
 import { useI18n } from "@/i18n/I18nProvider";
 import { useScrollSpy } from "@/hooks/useScrollSpy";
 import cota from "@/assets/cota.json";
@@ -37,13 +37,6 @@ export function Navbar({ archive }: { archive: boolean }) {
       wide.removeEventListener("change", onWide);
     };
   }, [open]);
-  function toggle() {
-    const el = document.documentElement;
-    el.dataset.theme = el.dataset.theme === "light" ? "dark" : "light";
-    try {
-      localStorage.setItem("cota-theme", el.dataset.theme);
-    } catch {}
-  }
   return (
     <header className="navC">
       <nav className="wrap">
@@ -81,13 +74,6 @@ export function Navbar({ archive }: { archive: boolean }) {
           >
             {es ? "EN" : "ES"}
           </a>
-          <button
-            onClick={toggle}
-            aria-label={es ? "Cambiar tema" : "Toggle theme"}
-          >
-            <TbSun />
-            <TbMoon />
-          </button>
           <button
             className="menuC"
             aria-label={open ? dict.nav.close : dict.nav.menu}

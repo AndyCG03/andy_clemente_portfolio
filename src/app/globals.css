@@ -337,22 +337,6 @@ html[data-booted] [data-boot] {
     scroll-behavior: auto !important;
   }
 }
-html[data-theme="light"] {
-  color-scheme: light;
-  --color-ink-950: #eee;
-  --color-ink-900: white;
-  --color-ink-850: #fafafa;
-  --color-ink-800: #f5f5f5;
-  --color-ink-700: #eee;
-  --color-ink-600: #bbb;
-  --color-fg: #080808;
-  --color-fg-muted: #424242;
-  --color-fg-subtle: #606060;
-  --color-brand: #080808;
-  --color-brand-ink: #fff;
-  --color-brand-soft: #111;
-  --color-brand-strong: #222;
-}
 html {
   scroll-padding-top: 80px;
   --line: color-mix(in srgb, currentColor 23%, transparent);
@@ -438,16 +422,8 @@ summary {
   font-size: 22px;
   padding: 10px 0;
 }
-.menuC,
-.switches button svg:nth-child(2),
-[data-theme="light"] .switches button:first-of-type svg:first-child {
+.menuC {
   display: none;
-}
-[data-theme="light"] .switches button svg:nth-child(2) {
-  display: block;
-}
-[data-theme="light"] .footLogo {
-  filter: invert(1);
 }
 .heroC {
   display: grid;
@@ -838,18 +814,6 @@ summary {
   color: var(--color-fg);
   background: var(--color-ink-900);
   color-scheme: light;
-}
-[data-theme="light"] .inverse {
-  --color-fg: white;
-  --color-fg-muted: #ccc;
-  --color-fg-subtle: #bbb;
-  --color-ink-900: #080808;
-  --color-ink-800: #191919;
-  --color-ink-850: #111;
-  --color-ink-700: #242424;
-  --color-brand: white;
-  --quiet: #bbb;
-  color-scheme: dark;
 }
 .projectsC {
   padding-top: clamp(42px, 5vw, 78px);
@@ -2144,29 +2108,20 @@ html[data-booted] .loaderC {
 }
 
 /* Drawer contrast: the page behind alternates dark and light bands, so the tint must
-   stay strong enough for the text in both themes. */
+   stay strong enough for the text. */
 @media (max-width: 970px) {
   .links.expanded {
     background: color-mix(in srgb, var(--color-ink-900) 50%, transparent);
     backdrop-filter: blur(40px) saturate(1.6) brightness(0.7);
   }
-  [data-theme="light"] .links.expanded {
-    background: rgb(255 255 255 / 0.72);
-    backdrop-filter: blur(40px) saturate(1.8);
-  }
-  [data-theme="light"] .links.expanded a {
-    text-shadow: none;
-  }
 }
 @supports not (backdrop-filter: blur(1px)) {
-  .links.expanded,
-  [data-theme="light"] .links.expanded {
+  .links.expanded {
     background: color-mix(in srgb, var(--color-ink-900) 94%, transparent);
   }
 }
 @media (prefers-reduced-transparency: reduce) {
-  .links.expanded,
-  [data-theme="light"] .links.expanded {
+  .links.expanded {
     background: var(--color-ink-900);
     backdrop-filter: none;
   }
@@ -2221,17 +2176,6 @@ html[data-booted] .loaderC {
   max-height: min(90dvh, 900px);
   overflow: hidden;
   color-scheme: dark;
-}
-[data-theme="light"] .projectModal {
-  --color-fg: #080808;
-  --color-fg-muted: #424242;
-  --color-fg-subtle: #606060;
-  --color-ink-900: #fff;
-  --color-ink-850: #fafafa;
-  --color-ink-800: #eee;
-  --quiet: #606060;
-  border-color: color-mix(in srgb, #000 12%, transparent);
-  color-scheme: light;
 }
 .projectModal::backdrop {
   background: rgb(0 0 0 / 0.55);
