@@ -2,7 +2,8 @@
 import { SisemLinks } from "./SisemLinks";
 import Image from "next/image";
 import { useEffect, useRef } from "react";
-import { TbArrowUpRight, TbBook, TbBrandGithub, TbDownload, TbX } from "react-icons/tb";
+import { TbArrowRight, TbArrowUpRight, TbBook, TbBrandGithub, TbDownload, TbX } from "react-icons/tb";
+import { casePath } from "@/content/cases";
 import type { Project } from "@/content/projects";
 import { profile } from "@/content/profile";
 import { useI18n } from "@/i18n/I18nProvider";
@@ -71,6 +72,7 @@ export function ProjectModal({
 
   if (!project) return null;
   const p = project;
+  const study = casePath(p.name, locale);
   const category = p.name === "Assists" ? (es ? "Tesis de grado" : "Undergraduate thesis") : d.filters[p.categories[0]];
   return (
     <dialog
@@ -117,8 +119,14 @@ export function ProjectModal({
           {!!p.stars && <li>☆ {p.stars}</li>}
         </ul>
         <div className="projectModalActions">
+          {study && (
+            <a className="pill" href={study}>
+              {es ? "Ver el caso completo" : "Read the case study"}
+              <TbArrowRight aria-hidden />
+            </a>
+          )}
           {p.name === "SISEM" ? <SisemLinks es={es} /> : p.live && (
-            <a className="pill" href={p.live} target="_blank" rel="noopener noreferrer">
+            <a className={study ? undefined : "pill"} href={p.live} target="_blank" rel="noopener noreferrer">
               {d.live}
               <TbArrowUpRight aria-hidden />
             </a>

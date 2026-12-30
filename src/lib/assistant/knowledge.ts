@@ -45,7 +45,7 @@ export function buildSystemPrompt(): string {
 - ACTUALMENTE (desde oct 2026): ${now}. Andy es uno de los creadores de Ritmografía y de Devisi, no el único. Estuvo en Devisi de ago 2025 a ago 2026: no digas que sigue en Devisi.
 - Cifras: más de 10 soluciones en producción, ${projects.length} proyectos en el portafolio, ${snapshot.length}+ repositorios públicos en GitHub.
 - Idiomas: español (nativo), inglés (B1)
-- Disponibilidad: abierto a proyectos, colaboraciones y empleo.
+- Disponibilidad: abierto a proyectos y colaboraciones de plataformas web, apps e IA. Se le escribe por WhatsApp (mismo teléfono) o por correo.
 
 ## FORMACIÓN
 - YA GRADUADO (julio 2026): ${education.degree.es}, ${education.school} (${education.schoolFull}), ${education.period.es}. Índice académico ${education.gpa}. Defensa de tesis: 5.0/5. No digas que sigue estudiando.

@@ -38,10 +38,18 @@ export function Hero() {
         </div>
         <p className="heroIn" style={d(4)}>
           {es
-            ? "Soy ingeniero informático. Diseño y desarrollo aplicaciones, juegos y herramientas de IA."
-            : "I’m a software engineer. I design and build apps, games and AI tools."}
+            ? "Soy ingeniero informático. Diseño y desarrollo productos digitales de principio a fin."
+            : "I’m a software engineer. I design and build digital products from start to finish."}
         </p>
-        <div className="actions heroIn" style={d(5)}>
+        <div className="heroOffer heroIn" style={d(5)}>
+          <ul aria-label={es ? "Servicios" : "Services"}>
+            {(es ? ["Plataformas web", "Apps", "IA"] : ["Web platforms", "Apps", "AI"]).map((s) => (
+              <li key={s}>{s}</li>
+            ))}
+          </ul>
+          <span>{dict.hero.badge}</span>
+        </div>
+        <div className="actions heroIn" style={d(6)}>
           <a className="pill" href="#projects">
             {es ? "Ver proyectos" : "View projects"}
             <TbArrowDown />
@@ -51,7 +59,7 @@ export function Hero() {
             <TbDownload />
           </a>
         </div>
-        <ul className="heroSocial heroIn" style={d(6)} aria-label={es ? "Redes sociales" : "Social profiles"}>
+        <ul className="heroSocial heroIn" style={d(7)} aria-label={es ? "Redes sociales" : "Social profiles"}>
           {socials.map(({ href, label, icon: Icon }) => (
             <li key={label}>
               <a href={href} target="_blank" rel="noopener noreferrer me" aria-label={label} title={label}>

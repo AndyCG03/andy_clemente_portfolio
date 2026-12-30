@@ -11,6 +11,11 @@ export const profile = {
   email: "ing.andyclemente@gmail.com",
   phone: "+52 55 7915 7685",
   phoneHref: "tel:+525579157685",
+  /** Opens WhatsApp with the message already written. */
+  whatsapp: {
+    en: "https://wa.me/525579157685?text=" + encodeURIComponent("Hi Andy, I saw your portfolio and I’d like to tell you about a project."),
+    es: "https://wa.me/525579157685?text=" + encodeURIComponent("Hola, Andy. Vi tu portafolio y quiero contarte sobre un proyecto."),
+  } satisfies Localized,
   location: { en: "Remote", es: "Remoto" } satisfies Localized,
   cv: { en: "/Andy_Clemente_CV.pdf?v=7", es: "/Andy_Clemente_CV_ES.pdf?v=7" } satisfies Localized,
   photo: "/retrato.png",

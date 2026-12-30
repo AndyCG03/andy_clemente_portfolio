@@ -11,6 +11,9 @@ const SELECTOR = [
   "main .rail > article",
   "main .projectsC .heading",
   "main #contact > *",
+  "main .caseRow > *",
+  "main .caseShots figure",
+  "main .caseAsk > *",
 ].join(",");
 
 /**

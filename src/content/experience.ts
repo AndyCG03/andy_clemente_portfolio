@@ -72,8 +72,8 @@ export const experiences: Experience[] = [
     role: { en: "Technical Teaching Assistant (ATD)", es: "Asistente Técnico en Docencia (ATD)" },
     mode: { en: "On-site", es: "Presencial" },
     desc: {
-      en: "Taught Introductory Programming (C) and Object-Oriented Programming (Java) and graded exams, helping 30+ students per group get through the hardest subjects of their first year.",
-      es: "Impartí clases de Programación Introductoria (C) y Programación Orientada a Objetos (Java) y califiqué pruebas, ayudando a más de 30 estudiantes por grupo a superar las asignaturas más duras de primer año.",
+      en: "Taught Introductory Programming (C) and Object-Oriented Programming (Java), graded exams and made video tutorials and teaching materials, helping 30+ students per group get through the hardest subjects of their first year.",
+      es: "Impartí clases de Programación Introductoria (C) y Programación Orientada a Objetos (Java), califiqué pruebas y preparé videotutoriales y material didáctico, ayudando a más de 30 estudiantes por grupo a superar las asignaturas más duras de primer año.",
     },
     stack: ["C", "Java", "Trello", "Google Workspace", "n8n", "Claude Code", "Codex", "CapCut", "Remotion"],
   },

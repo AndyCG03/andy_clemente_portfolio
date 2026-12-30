@@ -10,7 +10,7 @@
   <a href="https://andyclemente.com"><b>andyclemente.com</b></a>
 </p>
 
-Portafolio en Next.js con App Router. La portada en español está en /es y el catálogo en /es/proyectos. Las rutas en inglés son / y /projects.
+Portafolio en Next.js con App Router. La portada en español está en /es y el catálogo en /es/proyectos. Las rutas en inglés son / y /projects. Siete proyectos tienen página propia en /es/proyectos/[slug] y /projects/[slug].
 
 ## Desarrollo
 
@@ -21,6 +21,8 @@ node --use-system-ca node_modules/next/dist/bin/next start -H 127.0.0.1 -p 3188
 ```
 
 ## Contenido
+
+Las páginas de proyecto salen de src/content/cases.ts, con sus textos, capturas, enlaces y cifras. Las imágenes, los videos y los subtítulos están en public/casos. Al añadir un caso, su ruta, sus metadatos y su entrada en el sitemap se generan solos.
 
 Las certificaciones viven en src/content/certifications.ts. Para mostrar la imagen de una que aún sale como tarjeta de texto, guarda el archivo en public/certs/ y añade su campo image.
 

@@ -9,7 +9,7 @@ const en = {
   nav: { experience: "Experience", about: "About", projects: "Projects", stack: "Stack", contact: "Contact", menu: "Menu", close: "Close" },
   boot: ["booting andy.dev", "loading modules: ai · mobile · fullstack", "mounting portfolio"],
   hero: {
-    badge: "Open to opportunities",
+    badge: "Open to projects and collaborations",
     greeting: "Hi, I'm",
     bio: "I build things that actually work — AI systems, mobile apps and fullstack platforms. Working remotely, driven by curiosity, always looking for the next problem worth solving.",
     ctaWork: "View my work",
@@ -66,8 +66,9 @@ const en = {
   },
   contact: {
     title: ["Let's build something", "meaningful", "together."],
-    desc: "Got a project in mind or just want to talk tech? I'm open to new projects, collaborations and full-time roles.",
-    cta: "Work with me",
+    desc: "Got a project in mind or just want to talk tech? I'm open to projects and collaborations.",
+    cta: "Send an email",
+    whatsapp: "Message me on WhatsApp",
     copy: "Copy email",
     copied: "Copied!",
     location: "Remote",
@@ -102,7 +103,7 @@ const es: Dictionary = {
   nav: { experience: "Experiencia", about: "Sobre mí", projects: "Proyectos", stack: "Stack", contact: "Contacto", menu: "Menú", close: "Cerrar" },
   boot: ["iniciando andy.dev", "cargando módulos: ia · mobile · fullstack", "montando portafolio"],
   hero: {
-    badge: "Abierto a oportunidades",
+    badge: "Abierto a proyectos y colaboraciones",
     greeting: "Hola, soy",
     bio: "Construyo cosas que realmente funcionan: sistemas de IA, apps móviles y plataformas fullstack. En remoto, movido por la curiosidad y buscando siempre el próximo problema que valga la pena resolver.",
     ctaWork: "Ver mi trabajo",
@@ -159,11 +160,12 @@ const es: Dictionary = {
   },
   contact: {
     title: ["Construyamos algo", "significativo", "juntos."],
-    desc: "¿Tienes un proyecto en mente o simplemente quieres hablar de tecnología? Estoy abierto a nuevos proyectos, colaboraciones y empleo a tiempo completo.",
-    cta: "Trabajemos juntos",
+    desc: "¿Tienes un proyecto en mente o simplemente quieres hablar de tecnología? Estoy abierto a proyectos y colaboraciones.",
+    cta: "Enviar un correo",
+    whatsapp: "Escribir por WhatsApp",
     copy: "Copiar email",
     copied: "¡Copiado!",
-    location: "Trabajo remoto",
+    location: "Remoto",
   },
   footer: { rights: "Todos los derechos reservados.", built: "Hecho con Next.js y Motion", tagline: "Ingeniero Informático que construye sistemas de IA, apps móviles y productos full stack.", navigate: "Navegación", connect: "Contacto", top: "Volver arriba" },
   assistant: {

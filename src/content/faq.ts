@@ -27,8 +27,8 @@ export const faq: FaqCategory[] = [
       {
         q: { en: "Has he taught programming?", es: "¿Ha dado clases de programación?" },
         a: {
-          en: "Yes — as a Technical Teaching Assistant (ATD) at CUJAE (2025–2026) he taught Introductory Programming in C and OOP in Java to groups of 30+ students.",
-          es: "Sí — como Asistente Técnico en Docencia (ATD) en la CUJAE (2025–2026) impartió Programación Introductoria en C y POO en Java a grupos de más de 30 estudiantes.",
+          en: "Yes — as a Technical Teaching Assistant (ATD) at CUJAE (2025–2026) he taught Introductory Programming in C and OOP in Java to groups of 30+ students, and made video tutorials and teaching materials for them.",
+          es: "Sí — como Asistente Técnico en Docencia (ATD) en la CUJAE (2025–2026) impartió Programación Introductoria en C y POO en Java a grupos de más de 30 estudiantes, y preparó videotutoriales y material didáctico.",
         },
       },
     ],
@@ -112,10 +112,10 @@ export const faq: FaqCategory[] = [
         },
       },
       {
-        q: { en: "Is he open to work?", es: "¿Está disponible para trabajar?" },
+        q: { en: "Is he open to new projects?", es: "¿Está abierto a nuevos proyectos?" },
         a: {
-          en: "Yes! Andy is open to new projects, collaborations and full-time opportunities. Email is the fastest way.",
-          es: "¡Sí! Andy está abierto a nuevos proyectos, colaboraciones y oportunidades a tiempo completo. El email es la vía más rápida.",
+          en: "Yes. Andy is open to projects and collaborations: web platforms, apps and AI. WhatsApp and email are the fastest ways to reach him.",
+          es: "Sí. Andy está abierto a proyectos y colaboraciones: plataformas web, apps e IA. Lo más rápido es escribirle por WhatsApp o por correo.",
         },
       },
     ],

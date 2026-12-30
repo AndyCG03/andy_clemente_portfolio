@@ -11,7 +11,8 @@ export const SECTION_IDS = [
   "stack",
   "contact",
 ] as const;
-export function Navbar({ archive }: { archive: boolean }) {
+/** `alternate` is the same case study in the other language; only those pages set it. */
+export function Navbar({ archive, alternate }: { archive: boolean; alternate?: string }) {
   const { dict, locale } = useI18n(),
     es = locale === "es";
   const [open, set] = useState(false);
@@ -54,7 +55,7 @@ export function Navbar({ archive }: { archive: boolean }) {
           {SECTION_IDS.map((id) => (
             <a
               key={id}
-              href={(archive && id !== "projects" ? home : "") + "#" + id}
+              href={(archive && (alternate || id !== "projects") ? home : "") + "#" + id}
               aria-current={active === id ? "location" : undefined}
               onClick={() => set(false)}
             >
@@ -66,7 +67,7 @@ export function Navbar({ archive }: { archive: boolean }) {
         <div className="switches">
           <a
             href={
-              archive ? (es ? "/projects" : "/es/proyectos") : es ? "/" : "/es"
+              alternate ?? (archive ? (es ? "/projects" : "/es/proyectos") : es ? "/" : "/es")
             }
             hrefLang={es ? "en" : "es"}
             className="langC"

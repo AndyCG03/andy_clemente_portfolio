@@ -13,6 +13,7 @@ import { courses } from "@/content/certifications";
 import { CotaMark } from "@/components/ui/CotaMark";
 import { useI18n } from "@/i18n/I18nProvider";
 import { TbCopy, TbCheck } from "react-icons/tb";
+import { FaWhatsapp } from "react-icons/fa6";
 export function Profile() {
   const { dict, l, locale } = useI18n(),
     es = locale === "es";
@@ -99,15 +100,10 @@ export function Profile() {
         <article>
           <h3>04 · {es ? "Docencia" : "Teaching"}</h3>
           <div>
-            <strong>{es ? "Convertir una clase de IA en una partida" : "Turning an AI lesson into a game"}</strong>
+            <strong>{es ? "Enseñar a programar a quien empieza desde cero" : "Teaching programming to complete beginners"}</strong>
             <p>{es
-              ? "Como profesor en la CUJAE enseñé C y Java a grupos de más de 30 estudiantes de primer año, y aprendí que se entiende mejor lo que se prueba. Con esa idea creé IA Para Todos: el docente abre una sala y hasta 30 estudiantes compiten, debaten y aprenden a distinguir lo real de lo generado con inteligencia artificial en seis juegos."
-              : "Teaching C and Java at CUJAE to first-year groups of 30+ students showed me that people understand best what they can try. That idea became IA Para Todos: the teacher opens a room and up to 30 students compete, debate and learn to tell what’s real from what’s AI-generated across six games."}</p>
-            <div className="mt-3">
-              <a className="inline-flex min-h-11 items-center gap-1 text-sm underline underline-offset-4" href="https://github.com/AndyCG03/ia-para-todos-cujae" target="_blank" rel="noopener noreferrer">
-                {es ? "Ver IA Para Todos" : "View IA Para Todos"}<TbArrowUpRight aria-hidden />
-              </a>
-            </div>
+              ? "Como profesor en la CUJAE enseñé C y Java a grupos de más de 30 estudiantes de primer año. Además de dar las clases, preparé videotutoriales y material didáctico para que cada uno pudiera repasar a su ritmo. Cuando una explicación no funcionaba, buscaba otra."
+              : "At CUJAE I taught C and Java to first-year groups of 30+ students. Alongside the lessons, I made video tutorials and teaching materials so everyone could review at their own pace. When one explanation didn’t click, I looked for another."}</p>
           </div>
         </article>
         <div className="actions">
@@ -242,9 +238,11 @@ export function Profile() {
         <h2>{es ? "¿Hablamos?" : "Let’s talk."}</h2>
         <p>{dict.contact.desc}</p>
         <div className="actions">
-          <a className="pill" href={"mailto:" + p.email}>
-            {dict.contact.cta} ↗
+          <a className="pill" href={l(p.whatsapp)} target="_blank" rel="noopener noreferrer">
+            <FaWhatsapp aria-hidden />
+            {dict.contact.whatsapp}
           </a>
+          <a href={"mailto:" + p.email}>{dict.contact.cta} ↗</a>
           <a href={p.socials.linkedin}>LinkedIn ↗</a>
         </div>
         <div className="actions">

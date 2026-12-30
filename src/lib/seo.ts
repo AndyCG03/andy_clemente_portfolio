@@ -5,6 +5,7 @@ import { graduation, courses } from "@/content/certifications";
 import { dictionaries } from "@/i18n/dictionaries";
 import type { Locale } from "@/i18n/types";
 import type { Project } from "@/content/projects";
+import type { Case } from "@/content/cases";
 
 export type Page = "home" | "projects";
 
@@ -13,6 +14,10 @@ export const pageUrls: Record<Page, Record<Locale, string>> = {
   home: { en: SITE_URL, es: `${SITE_URL}/es` },
   projects: { en: `${SITE_URL}/projects`, es: `${SITE_URL}/es/proyectos` },
 };
+
+/** URL (or path) of a case study in one locale. */
+export const caseUrl = (slug: string, locale: Locale, relative = false) =>
+  (relative ? "" : SITE_URL) + (locale === "es" ? "/es/proyectos/" : "/projects/") + slug;
 
 const projectsCopy = {
   en: {
@@ -61,6 +66,23 @@ export function buildMetadata(locale: Locale, page: Page = "home"): Metadata {
     },
     twitter: { card: "summary_large_image", title, description, creator: "@AndyClemente6", images: [preview] },
     formatDetection: { telephone: false },
+  };
+}
+
+export function caseMetadata(locale: Locale, item: Case): Metadata {
+  const base = buildMetadata(locale, "projects");
+  const title = `${item.project} | ${locale === "es" ? "Caso de Andy Clemente Gago" : "Case study by Andy Clemente Gago"}`;
+  const description = item.lead[locale];
+  const url = caseUrl(item.slug, locale);
+  const en = caseUrl(item.slug, "en");
+  const preview = { url: `${SITE_URL}/casos/${item.video}-${locale}.jpg`, width: 1440, height: 810, alt: item.project };
+  return {
+    ...base,
+    title,
+    description,
+    alternates: { canonical: url, languages: { en, es: caseUrl(item.slug, "es"), "x-default": en } },
+    openGraph: { ...base.openGraph, title, description, url, type: "article", images: [preview] },
+    twitter: { ...base.twitter, title, description, images: [preview] },
   };
 }
 
@@ -168,5 +190,46 @@ export function projectsJsonLd(locale: Locale, items: Project[]) {
         },
       })),
     },
+  };
+}
+
+/** One case study: the work, its video and where it sits in the site. */
+export function caseJsonLd(locale: Locale, item: Case) {
+  const url = caseUrl(item.slug, locale);
+  const media = `${SITE_URL}/casos/${item.video}-${locale}`;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CreativeWork",
+        "@id": `${url}#case`,
+        url,
+        name: item.project,
+        description: item.lead[locale],
+        inLanguage: locale,
+        keywords: item.stack.join(", "),
+        image: `${media}.jpg`,
+        creator: { "@type": "Person", "@id": `${SITE_URL}/#person`, name: profile.name, url: pageUrls.home[locale] },
+        sameAs: item.links.map((link) => link.href),
+        video: {
+          "@type": "VideoObject",
+          name: item.project,
+          description: item.lead[locale],
+          thumbnailUrl: `${media}.jpg`,
+          contentUrl: `${media}.mp4`,
+          uploadDate: "2026-12-30T12:00:00-06:00",
+          duration: `PT${item.seconds[locale]}S`,
+          inLanguage: locale,
+        },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Andy Clemente", item: pageUrls.home[locale] },
+          { "@type": "ListItem", position: 2, name: dictionaries[locale].nav.projects, item: pageUrls.projects[locale] },
+          { "@type": "ListItem", position: 3, name: item.project, item: url },
+        ],
+      },
+    ],
   };
 }

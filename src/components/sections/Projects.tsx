@@ -2,7 +2,8 @@
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useState, useCallback } from "react";
-import { TbArrowUpRight, TbArrowLeft, TbPlus, TbSearch } from "react-icons/tb";
+import { TbArrowRight, TbArrowUpRight, TbArrowLeft, TbPlus, TbSearch } from "react-icons/tb";
+import { casePath } from "@/content/cases";
 import { projectCategories, type Project } from "@/content/projects";
 import { profile } from "@/content/profile";
 import { useI18n } from "@/i18n/I18nProvider";
@@ -161,6 +162,13 @@ export function Projects({
               <span className="projectExcerpt">{l(p.desc)}</span>
               <TbPlus aria-hidden />
             </button>
+            {casePath(p.name, locale) && (
+              <a className="caseLink" href={casePath(p.name, locale)}>
+                {es ? "Ver el caso" : "Read the case study"}
+                <span className="srOnly">: {p.name}</span>
+                <TbArrowRight aria-hidden />
+              </a>
+            )}
           </article>
         ))}
       </div>
