@@ -376,7 +376,6 @@ summary {
 .filters label,
 .skillsC,
 .skillsC span,
-.caption,
 .pill {
   display: flex;
   align-items: center;
@@ -425,18 +424,6 @@ summary {
 .menuC {
   display: none;
 }
-.heroC {
-  display: grid;
-  grid-template-columns: 49% 51%;
-  align-items: center;
-  padding: clamp(64px, 6vw, 98px) 0 clamp(72px, 7vw, 118px);
-}
-.caption {
-  gap: 10px;
-  color: var(--color-fg-muted);
-  font-size: 14px;
-}
-.heroC h1,
 .archive h1,
 .blockC h2 {
   font-size: clamp(55px, 7.7vw, 114px);
@@ -444,14 +431,6 @@ summary {
   font-weight: 600;
   letter-spacing: -0.062em;
   margin: 28px 0;
-}
-.heroC p {
-  max-width: 20em;
-  font-size: clamp(19px, 1.76vw, 27px);
-  line-height: 1.32;
-  color: var(--color-fg-muted);
-  letter-spacing: -0.033em;
-  text-wrap: balance;
 }
 .actions {
   gap: 18px 28px;
@@ -715,23 +694,11 @@ summary {
   .switches {
     gap: 12px;
   }
-  .heroC,
   .aboutC,
   .blockC article,
   .info {
     grid-template-columns: 1fr;
     gap: 20px;
-  }
-  .heroC {
-    padding: 48px 0 38px;
-    gap: 32px;
-  }
-  .heroC h1 {
-    font-size: clamp(44px, 14.4vw, 88px);
-    margin: 21px 0;
-  }
-  .heroC p {
-    font-size: 18px;
   }
   .drawing {
     width: min(93%, 420px);
@@ -1000,15 +967,6 @@ summary {
     transition: none;
   }
 }
-.rhythm {
-  font-size: clamp(25px, 2.4vw, 40px);
-  font-weight: 600;
-  letter-spacing: -0.05em;
-  margin: 0 0 10px;
-}
-.heroC p {
-  font-size: clamp(17px, 1.45vw, 23px);
-}
 .echoC {
   opacity: 0.23;
   transform: translate(-14px, 12px);
@@ -1042,9 +1000,6 @@ summary {
       }
     }
   }
-}
-.heroC h1 {
-  margin-top: 0;
 }
 .assistantTrigger {
   position: fixed;
@@ -1198,15 +1153,88 @@ summary {
   clip-path: inset(50%);
   white-space: nowrap;
 }
+/* Cover. Every size is bounded by the width and the height of the window, so it always fits on one screen. */
 .heroC {
+  --nav: 82px;
+  --pad: clamp(12px, 4svh, 56px);
+  --step: clamp(9px, 2.8svh, 30px);
+  --name: clamp(40px, min(7.7vw, 13.4svh), 124px);
   position: relative;
+  display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-  gap: clamp(32px, 5vw, 88px);
-  min-height: calc(100svh - 82px);
-  padding: clamp(40px, 5vw, 72px) 0 clamp(64px, 7vw, 96px);
+  gap: clamp(24px, 5vw, 88px);
+  align-items: center;
+  min-height: calc(100svh - var(--nav));
+  padding: var(--pad) 0;
 }
 .heroC h1 {
-  margin: 22px 0 26px;
+  margin: 0 0 var(--step);
+  font-size: var(--name);
+  line-height: 0.99;
+  font-weight: 600;
+  letter-spacing: -0.062em;
+}
+.heroC p {
+  max-width: 24em;
+  font-size: clamp(16px, min(1.5vw, 2.7svh), 25px);
+  line-height: 1.32;
+  color: var(--color-fg-muted);
+  letter-spacing: -0.033em;
+  text-wrap: balance;
+}
+.rhythm {
+  margin-bottom: calc(var(--step) * 0.4);
+  font-size: clamp(22px, min(2.5vw, 4.4svh), 42px);
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: -0.05em;
+}
+.heroOffer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+  margin-top: var(--step);
+  font-size: 15px;
+}
+.heroOffer ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.heroOffer li {
+  padding: clamp(3px, 0.8svh, 7px) 14px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+}
+.heroOffer > span {
+  color: var(--color-fg-muted);
+}
+.heroC .actions {
+  margin-top: var(--step);
+}
+.heroC .pill {
+  padding-block: clamp(8px, 1.6svh, 14px);
+}
+.heroSocial {
+  display: flex;
+  gap: 8px;
+  margin-top: var(--step);
+}
+.heroSocial a {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  font-size: 18px;
+  color: var(--color-fg-muted);
+}
+.heroSocial a:hover,
+.heroSocial a:focus-visible {
+  color: var(--color-ink-900);
+  background: var(--color-fg);
 }
 .heroLine {
   display: block;
@@ -1220,13 +1248,13 @@ summary {
 .heroPhoto {
   position: relative;
   justify-self: end;
-  width: min(100%, 470px);
+  /* 4:5, as tall as the space under the menu allows. */
+  width: min(100%, 520px, (100svh - var(--nav) - var(--pad) * 2) * 0.8);
   margin: 0;
 }
 .heroPhoto img {
   width: 100%;
   height: auto;
-  max-height: calc(100svh - 82px - 120px);
   aspect-ratio: 4/5;
   object-fit: cover;
   object-position: 50% 14%;
@@ -1248,12 +1276,6 @@ summary {
   opacity: .32;
   pointer-events: none;
 }
-@media (max-width: 760px) {
-  .heroPhoto::before {
-    inset: 10% -15px 10% auto;
-    transform: scaleX(-1);
-  }
-}
 .heroPhoto::after {
   content: "";
   position: absolute;
@@ -1265,23 +1287,105 @@ summary {
   border-radius: 0 0 26px 0;
   pointer-events: none;
 }
-.heroScroll {
-  position: absolute;
-  left: 0;
-  bottom: 26px;
-  width: 22px;
-  height: 36px;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  display: flex;
-  justify-content: center;
-  padding-top: 7px;
+@media (max-width: 970px) {
+  .heroC {
+    --nav: 68px;
+  }
 }
-.heroScroll span {
-  width: 2px;
-  height: 7px;
-  border-radius: 2px;
-  background: currentColor;
+/* Upright tablets have height to spare: larger name. */
+@media (min-width: 761px) and (orientation: portrait) {
+  .heroC {
+    --name: min(10.6vw, 124px);
+  }
+}
+/* Upright phones: one column. The name and the photo share a row when there is little height. */
+@media (max-width: 760px) and (orientation: portrait) {
+  .heroC {
+    --pad: clamp(12px, 2.6svh, 28px);
+    --step: clamp(8px, 7svh - 24px, 26px);
+    --name: clamp(36px, min(13.6vw, 9svh), 88px);
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0 14px;
+    align-content: center;
+  }
+  .heroText {
+    display: contents;
+  }
+  .rhythm {
+    font-size: clamp(18px, 6vw, 34px);
+  }
+  .heroText > * {
+    grid-column: 1/-1;
+  }
+  .heroC h1 {
+    grid-area: 1/1;
+    align-self: center;
+  }
+  .heroPhoto {
+    grid-area: 1/2;
+    width: calc(var(--name) * 1.8);
+    margin-bottom: var(--step);
+  }
+  .heroPhoto img {
+    border-radius: 16px;
+  }
+  .heroPhoto::before,
+  .heroPhoto::after {
+    display: none;
+  }
+}
+@media (max-width: 760px) and (orientation: portrait) and (min-height: 740px) {
+  .heroC {
+    --step: clamp(14px, 2.2svh, 24px);
+    --name: clamp(40px, min(14.4vw, 9svh), 88px);
+  }
+  .heroPhoto {
+    grid-area: 1/1/2/-1;
+    justify-self: start;
+    /* What is left once the text has its room. */
+    width: min(66%, 340px, (100svh - var(--nav) - var(--pad) * 2 - var(--name) * 2 - var(--step) * 5.4 - 250px) * 0.8);
+  }
+  .heroC h1 {
+    grid-area: 2/1/3/-1;
+  }
+}
+/* Phones held sideways and very low windows: the name fits on one line. */
+@media (max-height: 576px) and (orientation: landscape) {
+  .heroC {
+    --pad: clamp(8px, 3svh, 20px);
+    --step: clamp(5px, 2.6svh, 15px);
+    --name: clamp(32px, min(6.4vw, 13svh), 72px);
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .rhythm {
+    font-size: clamp(18px, 5.4svh, 26px);
+  }
+  .heroPhoto {
+    width: min(30vw, (100svh - var(--nav) - var(--pad) * 2) * 0.8);
+  }
+  .heroC p {
+    font-size: clamp(14px, 3.4svh, 18px);
+  }
+  .heroOffer {
+    font-size: 13px;
+  }
+  .heroOffer li {
+    padding: 2px 10px;
+  }
+  .heroLine {
+    display: inline-block;
+    vertical-align: bottom;
+  }
+  .heroSocial a {
+    width: 36px;
+    height: 36px;
+    font-size: 16px;
+  }
+}
+@media (max-height: 370px) and (orientation: landscape) {
+  .heroSocial {
+    display: none;
+  }
 }
 .heroPhoto,
 .heroLine > span,
@@ -1308,8 +1412,11 @@ html:not([data-booted]) :is(.heroPhoto, .heroLine > span, .heroIn) {
     animation: heroZoom 1.8s cubic-bezier(0.22, 1, 0.36, 1) both;
     animation-delay: calc(var(--start) + 120ms);
   }
-  .heroScroll span {
-    animation: heroWheel 1.8s ease-in-out infinite;
+  .heroSocial a {
+    transition: color 0.25s, background-color 0.25s, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .heroSocial a:hover {
+    transform: translateY(-2px);
   }
 }
 @keyframes heroRise {
@@ -1346,20 +1453,6 @@ html:not([data-booted]) :is(.heroPhoto, .heroLine > span, .heroIn) {
     scale: 1;
   }
 }
-@keyframes heroWheel {
-  0% {
-    transform: translateY(0);
-    opacity: 1;
-  }
-  70% {
-    transform: translateY(12px);
-    opacity: 0;
-  }
-  100% {
-    transform: translateY(0);
-    opacity: 0;
-  }
-}
 @keyframes dotPulse {
   0%,
   100% {
@@ -1367,46 +1460,6 @@ html:not([data-booted]) :is(.heroPhoto, .heroLine > span, .heroIn) {
   }
   60% {
     box-shadow: 0 0 0 7px transparent;
-  }
-}
-@media (max-width: 970px) {
-  .heroC {
-    min-height: calc(100svh - 68px);
-  }
-}
-@media (max-width: 760px) {
-  .heroC {
-    grid-template-columns: 1fr;
-    align-content: center;
-    gap: 26px;
-    padding: 28px 0 72px;
-  }
-  .heroPhoto {
-    grid-row: 1;
-    justify-self: start;
-    width: min(62%, 300px);
-  }
-  .heroPhoto img {
-    max-height: 36svh;
-    aspect-ratio: 4/4.6;
-    border-radius: 18px;
-  }
-  .heroPhoto::after {
-    display: none;
-  }
-  .heroC h1 {
-    margin: 14px 0 16px;
-  }
-  .heroScroll {
-    bottom: 18px;
-  }
-}
-@media (max-height: 560px) and (min-width: 761px) {
-  .heroC {
-    min-height: auto;
-  }
-  .heroScroll {
-    display: none;
   }
 }
 
@@ -2054,41 +2107,6 @@ html[data-booted] .loaderC {
   }
 }
 
-/* Hero social links */
-.heroSocial {
-  display: flex;
-  gap: 8px;
-  margin-top: 26px;
-}
-.heroSocial a {
-  display: grid;
-  place-items: center;
-  width: 42px;
-  height: 42px;
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  font-size: 18px;
-  color: var(--color-fg-muted);
-}
-@media (prefers-reduced-motion: no-preference) {
-  .heroSocial a {
-    transition: color 0.25s, background-color 0.25s, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .heroSocial a:hover {
-    transform: translateY(-2px);
-  }
-}
-.heroSocial a:hover,
-.heroSocial a:focus-visible {
-  color: var(--color-ink-900);
-  background: var(--color-fg);
-}
-@media (max-width: 760px) {
-  .heroSocial {
-    margin-top: 20px;
-  }
-}
-
 /* Nav arrows: one per item, only in the mobile drawer (all links are in-page anchors) */
 .navArrow {
   display: none;
@@ -2579,44 +2597,6 @@ html[data-booted] .loaderC {
     gap: 2px;
     height: 100%;
     align-content: start;
-  }
-}
-
-/* Services on the cover, next to the availability line. */
-.heroOffer {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px 18px;
-  margin-top: 26px;
-  font-size: 15px;
-}
-.heroOffer ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-.heroOffer li {
-  padding: 7px 14px;
-  border: 1px solid var(--line);
-  border-radius: 20px;
-}
-.heroOffer > span {
-  color: var(--color-fg-muted);
-}
-@media (max-width: 760px) {
-  .heroOffer {
-    margin-top: 18px;
-    gap: 10px 16px;
-  }
-  .heroOffer li {
-    padding: 5px 12px;
-  }
-  .heroOffer + .actions {
-    margin-top: 22px;
-  }
-  .heroC .heroPhoto {
-    width: min(50%, 300px);
   }
 }
 
