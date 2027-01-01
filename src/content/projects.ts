@@ -164,14 +164,14 @@ export const projects: Project[] = [
   },
   {
     repo: "al_toque_app",
-    name: "Al Toque",
-    image: { src: "/projects/al-toque.webp", fit: "contain", animated: true },
+    name: "alTOQUE",
+    image: { src: "/projects/card-altoque.webp" },
     categories: ["mobile"],
     lang: "Dart",
     stars: 3,
     desc: {
-      en: "The go-to app for Cuba's informal exchange rates, fed by elTOQUE data, with a companion NestJS API. Fast conversions — just the number you need.",
-      es: "La app para consultar las tasas del mercado informal en Cuba con datos de elTOQUE y una API propia en NestJS. Conversiones rápidas — solo el número que necesitas.",
+      en: "Cuba's exchange rates at a glance: the informal market, the central bank and commercial banks, with elTOQUE data served through my own NestJS API. It includes a calculator, up to 90 days of history and Android widgets.",
+      es: "Las tasas de cambio de Cuba de un vistazo: mercado informal, Banco Central y bancos, con datos de elTOQUE y una API propia en NestJS. Incluye calculadora, histórico de hasta 90 días y widgets para Android.",
     },
     tags: ["Flutter", "NestJS", "Finance"],
   },

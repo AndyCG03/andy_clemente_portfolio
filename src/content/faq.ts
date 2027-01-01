@@ -67,8 +67,8 @@ export const faq: FaqCategory[] = [
       {
         q: { en: "Does he know Flutter?", es: "¿Sabe Flutter?" },
         a: {
-          en: "Very well — Flutter is his main mobile tool. He has shipped apps like Ritmografía (desktop, Microsoft Store and Linux), al_toque_app, QRfri, Comprimimus, Zafra and Fogata.",
-          es: "Muy bien — Flutter es su herramienta principal en mobile. Ha publicado apps como Ritmografía (escritorio, en Microsoft Store y Linux), al_toque_app, QRfri, Comprimimus, Zafra y Fogata.",
+          en: "Very well — Flutter is his main mobile tool. He has shipped apps like Ritmografía (desktop, Microsoft Store and Linux), alTOQUE, QRfri, Comprimimus, Zafra and Fogata.",
+          es: "Muy bien — Flutter es su herramienta principal en mobile. Ha publicado apps como Ritmografía (escritorio, en Microsoft Store y Linux), alTOQUE, QRfri, Comprimimus, Zafra y Fogata.",
         },
       },
     ],
